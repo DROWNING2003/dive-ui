@@ -122,10 +122,10 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
             </Link>
           </CardFrameAction>
         </CardFrameHeader>
-        <Card className="flex-1">
-          <CardPanel className="flex h-full items-stretch p-3 sm:p-4">
+        <Card className="flex-1 overflow-hidden">
+          <CardPanel className="p-3 sm:p-4">
             <AIChat
-              className="h-[540px] max-w-none lg:h-full lg:min-h-[540px]"
+              className="h-[540px] max-w-none lg:h-[640px]"
               model={isZh ? "DIVE · AGENT" : "DIVE · AGENT"}
               initialMessages={isZh ? ZH_CHAT_HISTORY : undefined}
               initialDraft={isZh ? "怎么把 @dive 注册表接到项目里？" : undefined}
