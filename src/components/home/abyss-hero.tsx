@@ -39,12 +39,12 @@ export function AbyssHero({
     };
   }, []);
 
-  const translateY = scrollY * 0.16;
-  const scale = 1.06 + scrollY * 0.00008;
+  const translateY = scrollY * 0.08;
+  const scale = 1.18 + scrollY * 0.00008;
 
   return (
     <section className="relative isolate flex min-h-[82svh] w-full items-center overflow-hidden bg-[#0c0c0e] text-white sm:min-h-[88svh]">
-      {/* Monochrome 35mm underwater statue still — shifted right to frame the left editorial block */}
+      {/* Monochrome 35mm underwater statue still — full-bleed with right-shifted framing */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-20 overflow-hidden"
@@ -53,9 +53,9 @@ export function AbyssHero({
           src="/brand/dive-hero-still.jpg"
           alt=""
           style={{
-            transform: `translate3d(10%, ${translateY}px, 0) scale(${scale})`,
+            transform: `translate3d(6%, ${translateY}px, 0) scale(${scale})`,
           }}
-          className="size-full object-cover object-[58%_38%] grayscale contrast-[1.08] brightness-[0.9] will-change-transform sm:object-[54%_38%]"
+          className="size-full object-cover object-[42%_38%] grayscale contrast-[1.08] brightness-[0.9] will-change-transform"
         />
       </div>
 
