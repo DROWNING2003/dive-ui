@@ -1085,10 +1085,8 @@ export default function AI_Prompt({
             // No aria-expanded: a textbox does not support it. The menu is
             // announced through aria-controls and the active option.
             aria-controls={menuOpen ? menuId : undefined}
-            // shadow-none and md:text-[15px] beat the shadow-xs and
-            // md:text-sm of the current shadcn Textarea. Touch screens get 16px so
-            // iOS does not zoom into the field on focus.
-            className="min-h-[56px] w-full resize-none rounded-none border-none bg-transparent px-4 pt-3.5 pb-1 text-[15px] text-foreground leading-relaxed caret-foreground shadow-none placeholder:text-muted-foreground focus-visible:ring-0 focus-visible:ring-offset-0 md:text-[14px] dark:bg-transparent [@media(pointer:coarse)]:text-base"
+            unstyled
+            className="block w-full [&_textarea]:min-h-[52px] [&_textarea]:w-full [&_textarea]:resize-none [&_textarea]:border-0 [&_textarea]:bg-transparent [&_textarea]:px-4 [&_textarea]:pt-3.5 [&_textarea]:pb-1 [&_textarea]:text-[14px] [&_textarea]:leading-relaxed [&_textarea]:text-foreground [&_textarea]:caret-foreground [&_textarea]:shadow-none [&_textarea]:outline-none [&_textarea]:placeholder:text-muted-foreground [&_textarea]:[scrollbar-width:thin] [&_textarea]:[@media(pointer:coarse)]:text-base"
             id={textareaId}
             onBlur={() => setMenuDismissed(true)}
             onChange={(e) => {
