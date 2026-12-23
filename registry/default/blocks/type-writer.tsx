@@ -418,7 +418,7 @@ export default function TypewriterTitle({
           {kept}
           <Caret caretRef={caretRef} />
           {selected && (
-            <span className="rounded-[0.08em] bg-sky-500/25 dark:bg-sky-400/30">
+            <span className="rounded-[0.08em] bg-foreground/20">
               {selected}
             </span>
           )}
