@@ -2,19 +2,22 @@
 
 /**
  * @author: @drowning
- * @description: AI Chat — monochrome editorial streaming conversation component
- * @version: 1.1.0
+ * @description: AI Chat — monochrome editorial streaming conversation block with model composer & A2UI slot
+ * @version: 1.2.0
  * @license: MIT
  * @website: https://dive-ui.top
  * @github: https://github.com/DROWNING2003/dive-ui
  */
 
+import { Menu } from "@base-ui/react/menu";
 import {
   ArrowDown,
   ArrowUp,
   Check,
+  ChevronDown,
   Copy,
   RotateCcw,
+  SlidersHorizontal,
   ThumbsDown,
   ThumbsUp,
 } from "lucide-react";
@@ -36,6 +39,14 @@ export interface ChatMessage {
   role: "user" | "assistant";
   /** The message's text. For AI SDK messages, join the text parts. */
   text: string;
+  /** Optional inline A2UI / generative UI element rendered beneath an assistant reply. */
+  ui?: ReactNode;
+}
+
+export interface ChatModelOption {
+  id: string;
+  label: string;
+  meta?: string;
 }
 
 /** The AI SDK's `useChat` status, so it can be passed straight in. */
@@ -48,15 +59,26 @@ export interface AIChatProps {
   messages?: ChatMessage[];
   /** Where the latest reply is. Defaults to "ready". */
   status?: ChatStatus;
-  /** Called with the text when the person sends a message. */
-  onSend?: (text: string) => void;
+  /** Called with the text (and active model/effort) when the person sends a message. */
+  onSend?: (
+    text: string,
+    meta?: { model: string; effort: string },
+  ) => void;
   /** Called when Stop is pressed while a reply streams. */
   onStop?: () => void;
   /** Called with a reply's id when Retry is pressed under it. */
   onRetry?: (id: string) => void;
   /** Called when a reply is rated, or the rating is taken back (null). */
   onFeedback?: (id: string, value: Feedback) => void;
-  /** Header label shown in the top instrument bar. Set to empty string to hide header. */
+  /** Available models shown in the composer selector. Pass [] to hide selector. */
+  models?: ChatModelOption[];
+  /** Initially selected model id. */
+  defaultModel?: string;
+  /** Effort presets shown in the composer toggle. Pass [] to hide effort control. */
+  efforts?: string[];
+  /** Initially selected effort preset. */
+  defaultEffort?: string;
+  /** Optional header label override. Defaults to active model label. Pass "" to hide header. */
   model?: string;
   /** Optional initial messages when running in uncontrolled demo mode. */
   initialMessages?: ChatMessage[];
@@ -72,6 +94,15 @@ const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const AT_BOTTOM = 8;
 const PAD = 16;
 const WORDS = /(\s+)/;
+
+const DEFAULT_MODELS: ChatModelOption[] = [
+  { id: "claude-sonnet-4", label: "Claude Sonnet 4", meta: "Balanced" },
+  { id: "gpt-5", label: "GPT-5", meta: "Reasoning" },
+  { id: "gemini-2.5-pro", label: "Gemini 2.5 Pro", meta: "Long context" },
+  { id: "deepseek-r1", label: "DeepSeek R1", meta: "Open weights" },
+];
+
+const DEFAULT_EFFORTS = ["Standard", "High"];
 
 const DEMO_HISTORY: ChatMessage[] = [
   {
@@ -130,6 +161,16 @@ function useDemoChat(
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const sent = useRef(0);
 
+  // Keep inline A2UI ReactNodes in sync with parent state updates while preserving appended turns
+  useEffect(() => {
+    setMessages((prev) => {
+      const uiMap = new Map(initialMessages.map((m) => [m.id, m.ui]));
+      return prev.map((m) =>
+        uiMap.has(m.id) ? { ...m, ui: uiMap.get(m.id) } : m,
+      );
+    });
+  }, [initialMessages]);
+
   const clear = useCallback(() => {
     if (timer.current) {
       clearTimeout(timer.current);
@@ -140,9 +181,7 @@ function useDemoChat(
   useEffect(() => clear, [clear]);
 
   const stream = useCallback((id: string, full: string) => {
-    const tokens = full.includes(" ")
-      ? full.split(WORDS)
-      : Array.from(full);
+    const tokens = full.includes(" ") ? full.split(WORDS) : Array.from(full);
     const stepBase = full.includes(" ") ? 2 : 3;
     let shown = 0;
     setStatus("submitted");
@@ -238,7 +277,11 @@ export default function AIChat({
   onStop,
   onRetry,
   onFeedback,
-  model = "DIVE · AGENT",
+  models = DEFAULT_MODELS,
+  defaultModel,
+  efforts = DEFAULT_EFFORTS,
+  defaultEffort,
+  model: modelHeaderProp,
   initialMessages = DEMO_HISTORY,
   initialDraft = DEMO_DRAFT,
   demoReplies = DEMO_REPLIES,
@@ -250,6 +293,20 @@ export default function AIChat({
   const messages = messagesProp ?? demo.messages;
   const status = isDemo ? demo.status : (statusProp ?? "ready");
   const responding = status === "submitted" || status === "streaming";
+
+  const [selectedModelId, setSelectedModelId] = useState(
+    () => defaultModel ?? models[0]?.id ?? "dive-agent",
+  );
+  const [effort, setEffort] = useState(
+    () => defaultEffort ?? efforts[0] ?? "Standard",
+  );
+
+  const activeModel =
+    models.find((m) => m.id === selectedModelId) ?? models[0];
+  const headerLabel =
+    modelHeaderProp !== undefined
+      ? modelHeaderProp
+      : (activeModel?.label ?? "DIVE · AGENT");
 
   const viewport = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
@@ -293,7 +350,7 @@ export default function AIChat({
     if (isDemo) {
       demo.send(text);
     } else {
-      onSend?.(text);
+      onSend?.(text, { model: selectedModelId, effort });
     }
   };
   const stop = () => (isDemo ? demo.stop() : onStop?.());
@@ -310,13 +367,13 @@ export default function AIChat({
     <MotionConfig reducedMotion="user">
       <div
         className={cn(
-          "relative flex h-[520px] w-full flex-col overflow-hidden rounded-xl border border-border/60 bg-background/60",
+          "relative flex h-[540px] w-full flex-col overflow-hidden rounded-xl border border-border/60 bg-background/60",
           className,
         )}
         data-status={status}
       >
         {/* Minimal monochrome instrument header */}
-        {model ? (
+        {headerLabel ? (
           <div className="flex shrink-0 items-center justify-between border-b border-border/50 px-4 py-2.5 font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
             <div className="flex items-center gap-2">
               <span
@@ -327,13 +384,20 @@ export default function AIChat({
                     : "bg-muted-foreground/45",
                 )}
               />
-              <span className="text-foreground/85">{model}</span>
+              <span className="text-foreground/85">{headerLabel}</span>
             </div>
-            <span className="tabular-nums">
-              {responding
-                ? "STREAMING"
-                : `${String(turns.length).padStart(2, "0")} TURNS`}
-            </span>
+            <div className="flex items-center gap-2.5 tabular-nums">
+              {efforts.length > 0 ? (
+                <span className="hidden text-muted-foreground/75 sm:inline">
+                  {effort}
+                </span>
+              ) : null}
+              <span>
+                {responding
+                  ? "STREAMING"
+                  : `${String(turns.length).padStart(2, "0")} TURNS`}
+              </span>
+            </div>
           </div>
         ) : null}
 
@@ -412,11 +476,17 @@ export default function AIChat({
         </div>
 
         <Composer
+          effort={effort}
+          efforts={efforts}
           initial={isDemo ? initialDraft : ""}
+          models={models}
+          onEffortChange={setEffort}
+          onModelChange={setSelectedModelId}
           onSend={send}
           onStop={stop}
           placeholder={placeholder}
           responding={responding}
+          selectedModel={activeModel}
         />
         <p aria-live="polite" className="sr-only">
           {status === "streaming" ? "Replying" : ""}
@@ -501,13 +571,16 @@ function Reply({
   onFeedback?: (id: string, value: Feedback) => void;
 }) {
   return (
-    <div className="group/reply flex flex-col gap-1.5">
+    <div className="group/reply flex flex-col gap-2">
       <span className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground/70 uppercase tabular-nums">
         {String(index).padStart(2, "0")} · RESPONSE
       </span>
       <div className="text-pretty text-[14px] leading-7 text-foreground/90">
         <StreamedText streaming={streaming} text={message.text} />
       </div>
+      {message.ui && !streaming ? (
+        <div className="pt-1">{message.ui}</div>
+      ) : null}
       <AnimatePresence initial={false}>
         {streaming ? null : (
           <motion.div
@@ -808,12 +881,24 @@ function Composer({
   initial,
   placeholder,
   responding,
+  models,
+  selectedModel,
+  onModelChange,
+  efforts,
+  effort,
+  onEffortChange,
   onSend,
   onStop,
 }: {
   initial: string;
   placeholder: string;
   responding: boolean;
+  models: ChatModelOption[];
+  selectedModel?: ChatModelOption;
+  onModelChange: (id: string) => void;
+  efforts: string[];
+  effort: string;
+  onEffortChange: (value: string) => void;
   onSend: (text: string) => void;
   onStop: () => void;
 }) {
@@ -826,7 +911,7 @@ function Composer({
     const el = ref.current;
     if (!el) return;
     el.style.height = "0px";
-    el.style.height = `${Math.min(el.scrollHeight, 112)}px`;
+    el.style.height = `${Math.min(el.scrollHeight, 96)}px`;
   }, [value]);
 
   const submit = () => {
@@ -846,48 +931,116 @@ function Composer({
     }
   };
 
+  const cycleEffort = () => {
+    if (efforts.length < 2) return;
+    const next = efforts[(efforts.indexOf(effort) + 1) % efforts.length];
+    onEffortChange(next);
+  };
+
   return (
     <div className="shrink-0 border-t border-border/50 bg-background/70 p-3">
-      <div className="flex items-end gap-2 rounded-xl border border-border/75 bg-card/70 py-1.5 pr-1.5 pl-3.5 transition-[border-color,box-shadow] duration-150 has-[textarea:focus-visible]:border-foreground/30 has-[textarea:focus-visible]:ring-1 has-[textarea:focus-visible]:ring-foreground/15">
-        <textarea
-          aria-label="Message"
-          className="min-h-8 flex-1 resize-none bg-transparent py-[5px] text-[14px] leading-[22px] text-foreground caret-foreground outline-hidden placeholder:text-muted-foreground"
-          onChange={(e) => setValue(e.target.value)}
-          onKeyDown={onKeyDown}
-          placeholder={placeholder}
-          ref={ref}
-          rows={1}
-          value={value}
-        />
-        <span
-          aria-hidden="true"
-          className={cn(
-            "mb-[7px] hidden h-[18px] items-center rounded border border-border/70 bg-secondary/70 px-1.5 font-mono text-[10px] text-muted-foreground transition-opacity duration-150 sm:flex [@media(pointer:coarse)]:hidden",
-            canSend ? "opacity-100" : "opacity-0",
-          )}
-        >
-          ↵
-        </span>
-        <button
-          aria-label={responding ? "Stop response" : "Send message"}
-          className={cn(
-            "relative size-8 shrink-0 cursor-pointer rounded-lg",
-            "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
-            "transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96]",
-            responding || canSend
-              ? "bg-foreground text-background hover:opacity-90"
-              : "bg-secondary text-muted-foreground/50",
-          )}
-          disabled={!(responding || canSend)}
-          onClick={responding ? onStop : submit}
-          type="button"
-        >
-          <Swap
-            active={responding}
-            off={<ArrowUp className="size-4" strokeWidth={2.25} />}
-            on={<span className="size-2.5 rounded-[2px] bg-current" />}
+      <div className="rounded-xl border border-border/75 bg-card/70 transition-[border-color,box-shadow] duration-150 has-[textarea:focus-visible]:border-foreground/30 has-[textarea:focus-visible]:ring-1 has-[textarea:focus-visible]:ring-foreground/15">
+        <div className="px-3.5 pt-2.5 pb-1.5">
+          <textarea
+            aria-label="Message"
+            className="min-h-7 w-full resize-none bg-transparent text-[14px] leading-[22px] text-foreground caret-foreground outline-hidden placeholder:text-muted-foreground"
+            onChange={(e) => setValue(e.target.value)}
+            onKeyDown={onKeyDown}
+            placeholder={placeholder}
+            ref={ref}
+            rows={1}
+            value={value}
           />
-        </button>
+        </div>
+
+        {/* Unified model & effort toolbar */}
+        <div className="flex items-center justify-between gap-2 px-2 pb-2">
+          <div className="flex items-center gap-1">
+            {models.length > 0 && selectedModel ? (
+              <Menu.Root>
+                <Menu.Trigger className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border border-transparent px-2 font-mono text-[11px] text-muted-foreground outline-hidden transition-colors hover:border-border/60 hover:bg-accent/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:border-border/60 data-[popup-open]:bg-accent/60 data-[popup-open]:text-foreground">
+                  <span className="truncate max-w-[140px]">
+                    {selectedModel.label}
+                  </span>
+                  <ChevronDown className="size-3 opacity-70" />
+                </Menu.Trigger>
+                <Menu.Portal>
+                  <Menu.Positioner align="start" side="top" sideOffset={6}>
+                    <Menu.Popup className="z-50 min-w-48 origin-[var(--transform-origin)] rounded-xl border border-border/80 bg-popover p-1 text-popover-foreground shadow-lg outline-hidden transition-[transform,opacity] duration-150 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0">
+                      {models.map((item) => {
+                        const active = item.id === selectedModel.id;
+                        return (
+                          <Menu.Item
+                            key={item.id}
+                            onClick={() => onModelChange(item.id)}
+                            className="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-2.5 py-1.5 text-xs outline-hidden transition-colors data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"
+                          >
+                            <div className="flex flex-col">
+                              <span className="font-medium text-foreground">
+                                {item.label}
+                              </span>
+                              {item.meta ? (
+                                <span className="font-mono text-[10px] text-muted-foreground">
+                                  {item.meta}
+                                </span>
+                              ) : null}
+                            </div>
+                            {active ? (
+                              <Check className="size-3.5 text-foreground" />
+                            ) : null}
+                          </Menu.Item>
+                        );
+                      })}
+                    </Menu.Popup>
+                  </Menu.Positioner>
+                </Menu.Portal>
+              </Menu.Root>
+            ) : null}
+
+            {efforts.length > 0 ? (
+              <button
+                type="button"
+                onClick={cycleEffort}
+                className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border border-transparent px-2 font-mono text-[11px] text-muted-foreground outline-hidden transition-colors hover:border-border/60 hover:bg-accent/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <SlidersHorizontal className="size-3 opacity-75" />
+                <span>{effort}</span>
+              </button>
+            ) : null}
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <span
+              aria-hidden="true"
+              className={cn(
+                "hidden h-[18px] items-center rounded border border-border/70 bg-secondary/70 px-1.5 font-mono text-[10px] text-muted-foreground transition-opacity duration-150 sm:flex [@media(pointer:coarse)]:hidden",
+                canSend ? "opacity-100" : "opacity-0",
+              )}
+            >
+              ↵
+            </span>
+            <button
+              aria-label={responding ? "Stop response" : "Send message"}
+              className={cn(
+                "relative size-7 shrink-0 cursor-pointer rounded-lg",
+                "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+                "transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96]",
+                responding || canSend
+                  ? "bg-foreground text-background hover:opacity-90"
+                  : "bg-secondary text-muted-foreground/50",
+              )}
+              disabled={!(responding || canSend)}
+              onClick={responding ? onStop : submit}
+              type="button"
+            >
+              <Swap
+                active={responding}
+                off={<ArrowUp className="size-3.5" strokeWidth={2.25} />}
+                on={<span className="size-2 rounded-[2px] bg-current" />}
+              />
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );
