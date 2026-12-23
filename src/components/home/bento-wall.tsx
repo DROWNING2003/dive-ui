@@ -1,18 +1,30 @@
 "use client";
 
-import { ArrowUpRight, Check, Copy, Search } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import * as React from "react";
+import { useStoryPhases } from "@/components/docs/demos/_use-demo";
 import type { Locale } from "@/lib/i18n";
 import AIChat, { type ChatMessage } from "@/registry/default/blocks/ai-chat";
+import {
+  type McpServer,
+  McpServerPanel,
+} from "@/registry/default/blocks/mcp-server-panel";
 import MetricCard from "@/registry/default/blocks/metric-card";
 import { OptionList } from "@/registry/default/blocks/option-list";
 import {
   type GrantScope,
   PermissionGrant,
 } from "@/registry/default/blocks/permission-grant";
-import { TokenSwap } from "@/registry/default/blocks/token-swap";
-import { Calendar } from "@/registry/default/ui/calendar";
+import {
+  type DiffHunk,
+  type HunkDecision,
+  ReviewableDiff,
+} from "@/registry/default/blocks/reviewable-diff";
+import {
+  type TraceSpan,
+  TraceWaterfall,
+} from "@/registry/default/blocks/trace-waterfall";
 import {
   Card,
   CardFrame,
@@ -22,48 +34,128 @@ import {
   CardFrameTitle,
   CardPanel,
 } from "@/registry/default/ui/card";
-import { Input } from "@/registry/default/ui/input";
-import { ScrollArea } from "@/registry/default/ui/scroll-area";
-
-const FEATURED_ITEMS = [
-  { name: "button", cat: "components", group: "UI" },
-  { name: "dialog", cat: "components", group: "UI" },
-  { name: "select", cat: "components", group: "UI" },
-  { name: "combobox", cat: "components", group: "UI" },
-  { name: "time-picker", cat: "components", group: "UI" },
-  { name: "color-picker", cat: "components", group: "UI" },
-  { name: "calendar", cat: "components", group: "UI" },
-  { name: "ai-chat", cat: "ai", group: "AI" },
-  { name: "option-list", cat: "ai", group: "A2UI" },
-  { name: "permission-grant", cat: "ai", group: "A2UI" },
-  { name: "subagent-list", cat: "ai", group: "AI" },
-  { name: "mcp-server-panel", cat: "ai", group: "AI" },
-  { name: "computer-use", cat: "ai", group: "AI" },
-  { name: "reviewable-diff", cat: "ai", group: "A2UI" },
-  { name: "metric-card", cat: "blocks", group: "Block" },
-  { name: "token-swap", cat: "web3", group: "Web3" },
-  { name: "connect-wallet", cat: "web3", group: "Web3" },
-  { name: "chain-select", cat: "web3", group: "Web3" },
-  { name: "data-grid", cat: "blocks", group: "Block" },
-  { name: "gantt", cat: "blocks", group: "Block" },
-];
 
 const ZH_CHAT_REPLIES = [
   "在项目根目录 components.json 的 registries 中配置 \"@dive\": \"https://dive-ui.top/r/{name}.json\"，然后运行 pnpm dlx shadcn@latest add @dive/ai-chat，组件源码会直接落盘到你的仓库，零 Radix 依赖。",
   "也可以直接把 https://dive-ui.top/api/mcp 接入你的编辑器或 Agent，按需检索全部 325 个组件并拉取源码。",
 ];
 
+const MCP_SERVERS: readonly McpServer[] = [
+  {
+    id: "dive-ui",
+    name: "dive-ui",
+    transport: "streamable-http",
+    status: "connected",
+    tools: [
+      "list_components",
+      "search_components",
+      "get_component",
+      "get_project_setup",
+    ],
+  },
+  {
+    id: "github",
+    name: "github-mcp",
+    transport: "streamable-http",
+    status: "connected",
+    tools: ["list_issues", "create_pr", "get_diff"],
+  },
+  {
+    id: "linear",
+    name: "linear",
+    transport: "sse",
+    status: "needs-auth",
+    tools: [],
+  },
+];
+
+const TRACE_SPANS: readonly TraceSpan[] = [
+  {
+    id: "run",
+    name: "agent.run",
+    depth: 0,
+    startMs: 0,
+    durationMs: 1620,
+    status: "completed",
+  },
+  {
+    id: "plan",
+    name: "claude.messages",
+    depth: 1,
+    startMs: 40,
+    durationMs: 580,
+    status: "completed",
+  },
+  {
+    id: "mcp",
+    name: "mcp.get_component",
+    depth: 1,
+    startMs: 650,
+    durationMs: 420,
+    status: "completed",
+  },
+  {
+    id: "write",
+    name: "fs.write_file",
+    depth: 2,
+    startMs: 720,
+    durationMs: 280,
+    status: "completed",
+  },
+  {
+    id: "final",
+    name: "claude.messages",
+    depth: 1,
+    startMs: 1100,
+    durationMs: 520,
+    status: "running",
+  },
+];
+
+const TRACE_PHASES = [650, 650, 650, 650, 0] as const;
+
+const DIFF_HUNKS: readonly DiffHunk[] = [
+  {
+    id: "h1",
+    range: "@@ -14,5 +14,6",
+    decision: "pending",
+    lines: [
+      { kind: "context", text: "  <DialogTrigger" },
+      { kind: "removed", text: "    asChild" },
+      { kind: "added", text: '    render={<Button variant="outline" />}' },
+      { kind: "context", text: "  >" },
+    ],
+  },
+  {
+    id: "h2",
+    range: "@@ -32,4 +33,5",
+    decision: "pending",
+    lines: [
+      { kind: "context", text: "  <CollapsiblePanel" },
+      { kind: "removed", text: '    className="data-[state=open]:h-auto"' },
+      { kind: "added", text: '    className="data-[starting-style]:h-0"' },
+      { kind: "context", text: "  />" },
+    ],
+  },
+];
+
 export function BentoWall({ lang = "en" }: { lang?: Locale }) {
   const isZh = lang === "zh";
-  const [date, setDate] = React.useState<Date | undefined>(new Date());
-  const [query, setQuery] = React.useState("");
-  const [copiedPkg, setCopiedPkg] = React.useState<string | null>(null);
   const [grantScope, setGrantScope] = React.useState<GrantScope | "pending">(
     "pending",
   );
   const [selectedKit, setSelectedKit] = React.useState<string[] | undefined>(
     undefined,
   );
+  const [expandedMcp, setExpandedMcp] = React.useState("dive-ui");
+  const [linearAuthed, setLinearAuthed] = React.useState(false);
+  const { phase: tracePhase } = useStoryPhases(TRACE_PHASES);
+  const [diffDecisions, setDiffDecisions] = React.useState<
+    Record<string, HunkDecision>
+  >({});
+
+  const decideHunk = (id: string, decision: HunkDecision) =>
+    setDiffDecisions((current) => ({ ...current, [id]: decision }));
 
   const initialMessages = React.useMemo<ChatMessage[]>(() => {
     if (isZh) {
@@ -110,7 +202,7 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
               options={[
                 {
                   id: "primitives",
-                  label: "Base UI 基础原语",
+                  label: "基础组件",
                   description: "button · dialog · select · scroll-area",
                 },
                 {
@@ -135,7 +227,7 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
       {
         id: "u1",
         role: "user",
-        text: "Register the @dive namespace in components.json and scaffold starter primitives.",
+        text: "Register the @dive namespace in components.json and scaffold starter components.",
       },
       {
         id: "a1",
@@ -174,7 +266,7 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
             options={[
               {
                 id: "primitives",
-                label: "Base UI Primitives",
+                label: "Core Components",
                 description: "button · dialog · select · scroll-area",
               },
               {
@@ -194,28 +286,6 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
       },
     ];
   }, [isZh, grantScope, selectedKit]);
-
-  const filtered = React.useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return FEATURED_ITEMS;
-    return FEATURED_ITEMS.filter(
-      (i) => i.name.includes(q) || i.group.toLowerCase().includes(q),
-    );
-  }, [query]);
-
-  const copyCmd = async (e: React.MouseEvent, pkg: string) => {
-    e.preventDefault();
-    e.stopPropagation();
-    try {
-      await navigator.clipboard.writeText(
-        `pnpm dlx shadcn@latest add @dive/${pkg}`,
-      );
-      setCopiedPkg(pkg);
-      setTimeout(() => setCopiedPkg(null), 1500);
-    } catch {
-      setCopiedPkg(null);
-    }
-  };
 
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
@@ -246,26 +316,28 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
               initialDraft={isZh ? "怎么把 @dive 注册表接到项目里？" : undefined}
               demoReplies={isZh ? ZH_CHAT_REPLIES : undefined}
               placeholder={
-                isZh ? "输入问题，切换模型或按 Enter 发送..." : "Ask anything..."
+                isZh
+                  ? "输入问题、按 / 呼出命令或切换模型..."
+                  : "Ask anything. Type / for commands"
               }
             />
           </CardPanel>
         </Card>
       </CardFrame>
 
-      {/* Row 1 Right: Real Interactive Calendar + Registry Search */}
+      {/* Row 1 Right: MCP Server Panel + Agent Trace Waterfall */}
       <div className="flex flex-col gap-6 lg:col-span-5 lg:gap-8">
         <CardFrame className="w-full after:pointer-events-none after:absolute after:-inset-[5px] after:-z-1 after:rounded-[calc(var(--radius-2xl)+4px)] after:border after:border-border/55">
           <CardFrameHeader>
             <CardFrameTitle>
-              {isZh ? "日历选择器" : "Calendar"}
+              {isZh ? "MCP 服务连接面板" : "MCP Server Panel"}
             </CardFrameTitle>
             <CardFrameDescription className="font-mono text-xs">
-              @dive/calendar
+              @dive/mcp-server-panel
             </CardFrameDescription>
             <CardFrameAction>
               <Link
-                href={`/${lang}/docs/components/calendar`}
+                href={`/${lang}/docs/ai/mcp-server-panel`}
                 className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
               >
                 {isZh ? "查看源码" : "View code"}
@@ -274,8 +346,24 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
             </CardFrameAction>
           </CardFrameHeader>
           <Card>
-            <CardPanel className="flex items-center justify-center py-4">
-              <Calendar mode="single" selected={date} onSelect={setDate} />
+            <CardPanel className="p-3 sm:p-4">
+              <McpServerPanel
+                className="max-w-none border-0 bg-transparent p-0 shadow-none ring-0"
+                servers={MCP_SERVERS.map((server) =>
+                  linearAuthed && server.id === "linear"
+                    ? {
+                        ...server,
+                        status: "connected" as const,
+                        tools: ["list_issues", "save_issue"],
+                      }
+                    : server,
+                )}
+                expandedId={expandedMcp}
+                onToggle={(id) =>
+                  setExpandedMcp((current) => (current === id ? "" : id))
+                }
+                onAuthorize={() => setLinearAuthed(true)}
+              />
             </CardPanel>
           </Card>
         </CardFrame>
@@ -283,68 +371,29 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
         <CardFrame className="w-full flex-1 after:pointer-events-none after:absolute after:-inset-[5px] after:-z-1 after:rounded-[calc(var(--radius-2xl)+4px)] after:border after:border-border/55">
           <CardFrameHeader>
             <CardFrameTitle>
-              {isZh ? "快速检索组件" : "Quick Registry Lookup"}
+              {isZh ? "执行链路耗时瀑布" : "Trace Waterfall"}
             </CardFrameTitle>
             <CardFrameDescription className="font-mono text-xs">
-              325 items · @dive/*
+              @dive/trace-waterfall
             </CardFrameDescription>
+            <CardFrameAction>
+              <Link
+                href={`/${lang}/docs/ai/trace-waterfall`}
+                className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {isZh ? "查看源码" : "View code"}
+                <ArrowUpRight className="size-3.5" />
+              </Link>
+            </CardFrameAction>
           </CardFrameHeader>
           <Card className="flex-1">
-            <CardPanel className="flex flex-col gap-3 p-4">
-              <div className="relative">
-                <Search className="pointer-events-none absolute top-1/2 left-3 z-10 size-3.5 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  value={query}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                    setQuery(e.target.value)
-                  }
-                  placeholder={
-                    isZh ? "过滤组件名称..." : "Filter components..."
-                  }
-                  className="pl-8 font-mono text-xs"
-                />
-              </div>
-
-              <ScrollArea scrollFade scrollbarGutter className="h-44">
-                <div className="divide-y divide-border/40 pr-1">
-                  {filtered.map((item) => (
-                    <div
-                      key={item.name}
-                      className="flex items-center justify-between rounded-lg px-2 py-1.5 text-xs transition-colors hover:bg-accent/60"
-                    >
-                      <Link
-                        href={`/${lang}/docs/${item.cat}/${item.name}`}
-                        className="flex min-w-0 flex-1 items-center gap-2 font-mono text-foreground"
-                      >
-                        <span className="truncate">@dive/{item.name}</span>
-                        <span className="rounded bg-secondary px-1.5 py-0.5 text-[10px] text-muted-foreground">
-                          {item.group}
-                        </span>
-                      </Link>
-                      <div className="flex items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={(e) => copyCmd(e, item.name)}
-                          aria-label={`Copy @dive/${item.name}`}
-                          className="inline-flex size-6 cursor-pointer items-center justify-center rounded text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
-                        >
-                          {copiedPkg === item.name ? (
-                            <Check className="size-3 text-foreground" />
-                          ) : (
-                            <Copy className="size-3" />
-                          )}
-                        </button>
-                        <Link
-                          href={`/${lang}/docs/${item.cat}/${item.name}`}
-                          className="inline-flex size-6 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
-                        >
-                          <ArrowUpRight className="size-3.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </ScrollArea>
+            <CardPanel className="flex h-full items-start p-3 sm:p-4">
+              <TraceWaterfall
+                className="w-full max-w-none border-0 bg-transparent p-0 shadow-none ring-0"
+                spans={TRACE_SPANS}
+                totalMs={1620}
+                visibleCount={Math.min(tracePhase + 1, TRACE_SPANS.length)}
+              />
             </CardPanel>
           </Card>
         </CardFrame>
@@ -385,18 +434,18 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
         </Card>
       </CardFrame>
 
-      {/* Row 2 Right: Web3 Multichain Token Swap */}
+      {/* Row 2 Right: Reviewable Code Diff */}
       <CardFrame className="w-full after:pointer-events-none after:absolute after:-inset-[5px] after:-z-1 after:rounded-[calc(var(--radius-2xl)+4px)] after:border after:border-border/55 lg:col-span-5">
         <CardFrameHeader>
           <CardFrameTitle>
-            {isZh ? "多链代币兑换" : "Multichain Token Swap"}
+            {isZh ? "可审批代码变更" : "Reviewable Code Diff"}
           </CardFrameTitle>
           <CardFrameDescription className="font-mono text-xs">
-            @dive/token-swap
+            @dive/reviewable-diff
           </CardFrameDescription>
           <CardFrameAction>
             <Link
-              href={`/${lang}/docs/web3/token-swap`}
+              href={`/${lang}/docs/ai/reviewable-diff`}
               className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
             >
               {isZh ? "查看源码" : "View code"}
@@ -405,8 +454,18 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
           </CardFrameAction>
         </CardFrameHeader>
         <Card className="flex-1">
-          <CardPanel className="flex h-full items-center justify-center p-3 sm:p-4">
-            <TokenSwap className="border-0 bg-transparent p-1 shadow-none" />
+          <CardPanel className="flex h-full items-center p-3 sm:p-4">
+            <ReviewableDiff
+              className="w-full max-w-none border-0 bg-transparent p-0 shadow-none ring-0"
+              filename="dialog-trigger.tsx"
+              hunks={DIFF_HUNKS.map((hunk) => ({
+                ...hunk,
+                decision: diffDecisions[hunk.id] ?? "pending",
+              }))}
+              onKeep={(id) => decideHunk(id, "kept")}
+              onDiscard={(id) => decideHunk(id, "discarded")}
+              onApply={() => setDiffDecisions({})}
+            />
           </CardPanel>
         </Card>
       </CardFrame>
