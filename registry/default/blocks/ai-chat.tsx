@@ -2,12 +2,11 @@
 
 /**
  * @author: @drowning
- * @description: AI Chat
- * @version: 1.0.0
- * @date: 2026-12-07
+ * @description: AI Chat — monochrome editorial streaming conversation component
+ * @version: 1.1.0
  * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * @website: https://dive-ui.top
+ * @github: https://github.com/DROWNING2003/dive-ui
  */
 
 import {
@@ -45,7 +44,7 @@ export type ChatStatus = "ready" | "submitted" | "streaming" | "error";
 export type Feedback = "up" | "down" | null;
 
 export interface AIChatProps {
-  /** The conversation, oldest first. A demo chat runs when omitted. */
+  /** Controlled conversation, oldest first. When omitted, runs in interactive demo mode. */
   messages?: ChatMessage[];
   /** Where the latest reply is. Defaults to "ready". */
   status?: ChatStatus;
@@ -57,6 +56,14 @@ export interface AIChatProps {
   onRetry?: (id: string) => void;
   /** Called when a reply is rated, or the rating is taken back (null). */
   onFeedback?: (id: string, value: Feedback) => void;
+  /** Header label shown in the top instrument bar. Set to empty string to hide header. */
+  model?: string;
+  /** Optional initial messages when running in uncontrolled demo mode. */
+  initialMessages?: ChatMessage[];
+  /** Optional pre-filled composer draft in demo mode. */
+  initialDraft?: string;
+  /** Optional canned replies cycled in demo mode. */
+  demoReplies?: string[];
   placeholder?: string;
   className?: string;
 }
@@ -70,33 +77,33 @@ const DEMO_HISTORY: ChatMessage[] = [
   {
     id: "u1",
     role: "user",
-    text: "I have one free Saturday in Seoul. I want it slow, no big sights.",
+    text: "How should I compose a Dialog trigger with a Dive UI Button without asChild?",
   },
   {
     id: "a1",
     role: "assistant",
-    text: "Then stay on the west side of Gyeongbokgung, in Seochon. Start late with coffee at a hanok café on Nuha-ro, walk up to Suseong-dong Valley before lunch while it is still quiet, and spend the afternoon in the small bookshops along Jahamun-ro. It is a neighbourhood you can cross on foot in twenty minutes, so nothing needs a plan.",
+    text: "Pass the Button directly through Base UI's render prop: <DialogTrigger render={<Button variant=\"outline\" />}>Open</DialogTrigger>. Props, refs, and ARIA attributes merge cleanly without an extra Slot wrapper.",
   },
   {
     id: "u2",
     role: "user",
-    text: "And if it rains?",
+    text: "What about enter and exit transitions?",
   },
   {
     id: "a2",
     role: "assistant",
-    text: "Swap the valley for the Park No-soo house, a 1930s villa turned gallery, and the Daelim Museum a few streets south. Both are ten minutes apart and the walk between them is mostly under eaves.",
+    text: "Drive them with Tailwind transitions and Base UI's native data-[starting-style] and data-[ending-style] attributes. The popup animates from opacity-0 scale-95 on mount and reverses cleanly before unmounting.",
   },
 ];
 
-const DEMO_DRAFT = "Where should I eat at the end of the day?";
+const DEMO_DRAFT = "How do I pull components from @dive?";
 
 const DEMO_REPLIES = [
-  "Walk ten minutes east to Tongin Market before it closes at six and buy a tray of small dishes with the old brass coins they sell at the door. For dinner, go back toward Sajik-ro for Korean barbecue: most places there grill pork neck over charcoal, and the side dishes keep coming without asking. Book nothing. On a Saturday the wait is short before seven, and the street gets quieter once the market shuts. If you still have room, the hotteok stand at the corner of Jahamun-ro stays open late, and it is the only queue worth joining all day. End on the bench by the Sajik Park gate: the lanterns come on around half past seven and it is the slowest part of the neighbourhood.",
-  "Take the 7022 bus up to Buam-dong and ride it to the last stop for the view back over the city. The cafés up there stay open late and are almost empty after dark.",
+  "Register \"@dive\": \"https://dive-ui.top/r/{name}.json\" under registries in components.json, then run pnpm dlx shadcn@latest add @dive/ai-chat. Every primitive lands directly in your repository with zero Radix dependencies.",
+  "You can also connect your editor or coding agent to https://dive-ui.top/api/mcp to search all 325 components and fetch source code on demand.",
 ];
 
-/** A message's turns: each starts with a person's message. */
+/** Group messages into turns, each starting with a user prompt. */
 function toTurns(messages: ChatMessage[]) {
   const turns: ChatMessage[][] = [];
   for (const message of messages) {
@@ -111,11 +118,14 @@ function toTurns(messages: ChatMessage[]) {
 }
 
 /**
- * The demo's own chat: replies stream word by word, Stop and Retry work, and
- * every send gets the next canned reply.
+ * Interactive demo state: streams replies word by word, supports Stop and Retry.
  */
-function useDemoChat(active: boolean) {
-  const [messages, setMessages] = useState(DEMO_HISTORY);
+function useDemoChat(
+  active: boolean,
+  initialMessages: ChatMessage[],
+  demoReplies: string[],
+) {
+  const [messages, setMessages] = useState(initialMessages);
   const [status, setStatus] = useState<ChatStatus>("ready");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const sent = useRef(0);
@@ -130,31 +140,35 @@ function useDemoChat(active: boolean) {
   useEffect(() => clear, [clear]);
 
   const stream = useCallback((id: string, full: string) => {
-    const words = full.split(WORDS);
+    const tokens = full.includes(" ")
+      ? full.split(WORDS)
+      : Array.from(full);
+    const stepBase = full.includes(" ") ? 2 : 3;
     let shown = 0;
     setStatus("submitted");
     const tick = () => {
-      shown = Math.min(words.length, shown + 2 + Math.floor(Math.random() * 4));
-      const text = words.slice(0, shown).join("");
-      setStatus(shown >= words.length ? "ready" : "streaming");
+      shown = Math.min(
+        tokens.length,
+        shown + stepBase + Math.floor(Math.random() * 3),
+      );
+      const text = tokens.slice(0, shown).join("");
+      setStatus(shown >= tokens.length ? "ready" : "streaming");
       setMessages((list) => {
         const rest = list.filter((m) => m.id !== id);
         return [...rest, { id, role: "assistant", text }];
       });
-      if (shown < words.length) {
-        timer.current = setTimeout(tick, 45 + Math.random() * 50);
+      if (shown < tokens.length) {
+        timer.current = setTimeout(tick, 38 + Math.random() * 42);
       }
     };
-    timer.current = setTimeout(tick, 700);
+    timer.current = setTimeout(tick, 550);
   }, []);
 
   const send = (text: string) => {
-    if (!active) {
-      return;
-    }
+    if (!active) return;
     clear();
     const n = sent.current++;
-    const reply = DEMO_REPLIES[n % DEMO_REPLIES.length];
+    const reply = demoReplies[n % demoReplies.length];
     setMessages((list) => [...list, { id: `u-${n}`, role: "user", text }]);
     stream(`a-${n}`, reply);
   };
@@ -166,11 +180,8 @@ function useDemoChat(active: boolean) {
 
   const retry = (id: string) => {
     const old = messages.find((m) => m.id === id);
-    if (!old) {
-      return;
-    }
+    if (!old) return;
     clear();
-    // A new id, as a regenerated message gets one, so it streams in afresh.
     setMessages((list) => list.filter((m) => m.id !== id));
     stream(`${id}~`, old.text);
   };
@@ -178,29 +189,23 @@ function useDemoChat(active: boolean) {
   return { messages, status, send, stop, retry };
 }
 
-/**
- * Whether the bottom of the thread is in view, kept up to date as the
- * person scrolls and as the reply grows under them.
- */
 function useAtBottom(
   viewport: React.RefObject<HTMLDivElement | null>,
-  content: React.RefObject<HTMLDivElement | null>
+  content: React.RefObject<HTMLDivElement | null>,
 ) {
   const [atBottom, setAtBottom] = useState(true);
   const check = useCallback(() => {
     const el = viewport.current;
     if (el) {
       setAtBottom(
-        el.scrollHeight - el.scrollTop - el.clientHeight <= AT_BOTTOM
+        el.scrollHeight - el.scrollTop - el.clientHeight <= AT_BOTTOM,
       );
     }
   }, [viewport]);
 
   useEffect(() => {
     const el = content.current;
-    if (!el) {
-      return;
-    }
+    if (!el) return;
     const observer = new ResizeObserver(check);
     observer.observe(el);
     return () => observer.disconnect();
@@ -209,14 +214,11 @@ function useAtBottom(
   return { atBottom, check };
 }
 
-/** The viewport's inner height, so the newest turn can fill it. */
 function useViewportHeight(viewport: React.RefObject<HTMLDivElement | null>) {
   const [height, setHeight] = useState(0);
   useEffect(() => {
     const el = viewport.current;
-    if (!el) {
-      return;
-    }
+    if (!el) return;
     const observer = new ResizeObserver(() => setHeight(el.clientHeight));
     observer.observe(el);
     return () => observer.disconnect();
@@ -236,11 +238,15 @@ export default function AIChat({
   onStop,
   onRetry,
   onFeedback,
-  placeholder = "Ask anything",
+  model = "DIVE · AGENT",
+  initialMessages = DEMO_HISTORY,
+  initialDraft = DEMO_DRAFT,
+  demoReplies = DEMO_REPLIES,
+  placeholder = "Ask anything...",
   className,
 }: AIChatProps) {
   const isDemo = messagesProp === undefined;
-  const demo = useDemoChat(isDemo);
+  const demo = useDemoChat(isDemo, initialMessages, demoReplies);
   const messages = messagesProp ?? demo.messages;
   const status = isDemo ? demo.status : (statusProp ?? "ready");
   const responding = status === "submitted" || status === "streaming";
@@ -251,9 +257,6 @@ export default function AIChat({
   const { atBottom, check } = useAtBottom(viewport, content);
   const viewportHeight = useViewportHeight(viewport);
 
-  // The turn the person started here. It is given the viewport's height and
-  // scrolled to the top, so the reply streams into space that is already
-  // there and nothing under the person's eyes moves.
   const turns = toTurns(messages);
   const lastUser = turns.at(-1)?.[0];
   const [pinned, setPinned] = useState<string | null>(null);
@@ -267,9 +270,7 @@ export default function AIChat({
   }, []);
 
   useLayoutEffect(() => {
-    if (!lastUser || lastUser.id === seen.current) {
-      return;
-    }
+    if (!lastUser || lastUser.id === seen.current) return;
     seen.current = lastUser.id;
     if (lastUser.role === "user") {
       setPinned(lastUser.id);
@@ -279,9 +280,7 @@ export default function AIChat({
   useLayoutEffect(() => {
     const el = viewport.current;
     const turn = lastTurn.current;
-    if (!(pinned && el && turn)) {
-      return;
-    }
+    if (!(pinned && el && turn)) return;
     el.scrollTo({ top: turn.offsetTop - PAD, behavior: smooth() });
   }, [pinned]);
 
@@ -311,18 +310,41 @@ export default function AIChat({
     <MotionConfig reducedMotion="user">
       <div
         className={cn(
-          "relative flex h-[560px] w-full max-w-xl flex-col overflow-hidden",
-          className
+          "relative flex h-[520px] w-full flex-col overflow-hidden rounded-xl border border-border/60 bg-background/60",
+          className,
         )}
-        data-state={status}
+        data-status={status}
       >
+        {/* Minimal monochrome instrument header */}
+        {model ? (
+          <div className="flex shrink-0 items-center justify-between border-b border-border/50 px-4 py-2.5 font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
+            <div className="flex items-center gap-2">
+              <span
+                className={cn(
+                  "size-1.5 rounded-full transition-colors duration-200",
+                  responding
+                    ? "animate-pulse bg-foreground"
+                    : "bg-muted-foreground/45",
+                )}
+              />
+              <span className="text-foreground/85">{model}</span>
+            </div>
+            <span className="tabular-nums">
+              {responding
+                ? "STREAMING"
+                : `${String(turns.length).padStart(2, "0")} TURNS`}
+            </span>
+          </div>
+        ) : null}
+
+        {/* Thread viewport */}
         <div className="relative flex min-h-0 flex-1 flex-col">
           <div
             className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain [mask-image:linear-gradient(to_bottom,black_calc(100%-20px),transparent)] [scrollbar-width:thin]"
             onScroll={check}
             ref={viewport}
           >
-            <div className="flex flex-col gap-6 px-4 pt-4 pb-6" ref={content}>
+            <div className="flex flex-col gap-6 px-4 pt-5 pb-6" ref={content}>
               {turns.map((turn, i) => {
                 const isLast = i === turns.length - 1;
                 const fill =
@@ -347,6 +369,7 @@ export default function AIChat({
                         />
                       ) : (
                         <Reply
+                          index={i + 1}
                           isLatest={message.id === lastReply?.id}
                           key={message.id}
                           message={message}
@@ -358,15 +381,15 @@ export default function AIChat({
                           }
                           streaming={message.id === streamingId}
                         />
-                      )
+                      ),
                     )}
                     {isLast && waiting ? <Thinking /> : null}
                     {isLast && status === "error" ? (
-                      <p className="flex items-center gap-2 text-[13px] text-rose-600 dark:text-rose-400">
+                      <p className="flex items-center gap-2 text-[13px] text-destructive">
                         Something went wrong.
                         {lastReply ? (
                           <button
-                            className="rounded-full px-2 py-0.5 font-medium underline-offset-2 outline-hidden hover:underline focus-visible:ring-2 focus-visible:ring-rose-500/40"
+                            className="rounded-md px-2 py-0.5 font-medium underline-offset-2 outline-hidden hover:underline focus-visible:ring-2 focus-visible:ring-ring"
                             onClick={() => retry(lastReply.id)}
                             type="button"
                           >
@@ -389,7 +412,7 @@ export default function AIChat({
         </div>
 
         <Composer
-          initial={isDemo ? DEMO_DRAFT : ""}
+          initial={isDemo ? initialDraft : ""}
           onSend={send}
           onStop={stop}
           placeholder={placeholder}
@@ -407,19 +430,15 @@ function UserBubble({ text, fresh }: { text: string; fresh: boolean }) {
   return (
     <motion.p
       animate={{ opacity: 1, transform: "translateY(0px)" }}
-      className="max-w-[85%] self-end whitespace-pre-wrap text-pretty rounded-[20px] rounded-br-md bg-gradient-to-b from-zinc-50 to-zinc-100 px-3.5 py-2 text-[14px] text-zinc-800 leading-snug shadow-[inset_0_1px_0_rgb(255_255_255),0_1px_2px_rgb(0_0_0/0.04)] ring-1 ring-black/[0.05] dark:from-zinc-800 dark:to-zinc-800/80 dark:text-zinc-100 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] dark:ring-white/[0.06]"
+      className="max-w-[84%] self-end whitespace-pre-wrap text-pretty rounded-2xl rounded-br-sm border border-border/70 bg-secondary/75 px-3.5 py-2 text-[13.5px] leading-relaxed text-foreground"
       initial={fresh ? { opacity: 0, transform: "translateY(8px)" } : false}
-      transition={{ duration: 0.25, ease: EASE_OUT }}
+      transition={{ duration: 0.24, ease: EASE_OUT }}
     >
       {text}
     </motion.p>
   );
 }
 
-/**
- * Words that arrive while streaming fade in; the text that was already
- * there never re-renders its animation.
- */
 function StreamedText({
   text,
   streaming,
@@ -428,34 +447,35 @@ function StreamedText({
   streaming: boolean;
 }) {
   const [settled] = useState(() => (streaming ? 0 : text.length));
-  const words = text.split(WORDS);
+  const tokens = text.includes(" ") ? text.split(WORDS) : Array.from(text);
   let offset = 0;
+
   return (
     <>
-      {words.map((word) => {
+      {tokens.map((token) => {
         const start = offset;
-        offset += word.length;
+        offset += token.length;
         if (start < settled) {
-          return word;
+          return token;
         }
         return (
           <motion.span
             animate={{ opacity: 1, filter: "blur(0px)" }}
-            initial={{ opacity: 0, filter: "blur(3px)" }}
+            initial={{ opacity: 0, filter: "blur(2px)" }}
             key={start}
-            transition={{ duration: 0.35, ease: "easeOut" }}
+            transition={{ duration: 0.28, ease: "easeOut" }}
           >
-            {word}
+            {token}
           </motion.span>
         );
       })}
       {streaming ? (
         <motion.span
-          animate={{ opacity: [1, 0.45, 1] }}
+          animate={{ opacity: [1, 0.2, 1] }}
           aria-hidden="true"
-          className="ml-1 inline-block size-2 translate-y-[-1px] rounded-full bg-gradient-to-br from-indigo-400 to-fuchsia-500 align-middle shadow-[0_0_8px_rgb(139_92_246/0.6)]"
+          className="ml-0.5 inline-block h-[14px] w-[2px] translate-y-[2px] bg-foreground/80 align-baseline"
           transition={{
-            duration: 1,
+            duration: 0.9,
             ease: "easeInOut",
             repeat: Number.POSITIVE_INFINITY,
           }}
@@ -466,12 +486,14 @@ function StreamedText({
 }
 
 function Reply({
+  index,
   message,
   streaming,
   isLatest,
   onRetry,
   onFeedback,
 }: {
+  index: number;
   message: ChatMessage;
   streaming: boolean;
   isLatest: boolean;
@@ -480,7 +502,10 @@ function Reply({
 }) {
   return (
     <div className="group/reply flex flex-col gap-1.5">
-      <div className="text-pretty text-[15px] text-zinc-800 leading-7 dark:text-zinc-200">
+      <span className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground/70 uppercase tabular-nums">
+        {String(index).padStart(2, "0")} · RESPONSE
+      </span>
+      <div className="text-pretty text-[14px] leading-7 text-foreground/90">
         <StreamedText streaming={streaming} text={message.text} />
       </div>
       <AnimatePresence initial={false}>
@@ -488,7 +513,7 @@ function Reply({
           <motion.div
             animate={{ opacity: 1 }}
             initial={{ opacity: 0 }}
-            transition={{ duration: 0.2, delay: 0.1 }}
+            transition={{ duration: 0.18, delay: 0.08 }}
           >
             <Actions
               alwaysShown={isLatest}
@@ -505,19 +530,17 @@ function Reply({
 }
 
 const iconButton = cn(
-  "group/tip relative flex size-7 items-center justify-center rounded-full text-zinc-400 outline-hidden",
+  "group/tip relative flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-hidden",
   "transition-[background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
-  "hover:bg-zinc-100 hover:text-zinc-700 focus-visible:ring-2 focus-visible:ring-indigo-500/40",
-  "disabled:pointer-events-none disabled:opacity-40",
-  "dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
+  "hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+  "disabled:pointer-events-none disabled:opacity-35",
 );
 
-/** A small label that shows after a beat when the pointer rests on a button. */
 function Tip({ children }: { children: string }) {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute bottom-full left-1/2 mb-1.5 -translate-x-1/2 translate-y-0.5 whitespace-nowrap rounded-md bg-zinc-900 px-1.5 py-0.5 text-[11px] text-white opacity-0 shadow-[0_4px_12px_rgb(0_0_0/0.15)] transition-[opacity,translate] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] dark:bg-zinc-100 dark:text-zinc-900 [@media(hover:hover)]:group-hover/tip:translate-y-0 [@media(hover:hover)]:group-hover/tip:opacity-100 [@media(hover:hover)]:group-hover/tip:delay-300"
+      className="pointer-events-none absolute bottom-full left-1/2 mb-1.5 -translate-x-1/2 translate-y-0.5 whitespace-nowrap rounded-md border border-border/70 bg-popover px-1.5 py-0.5 font-mono text-[10px] text-popover-foreground opacity-0 shadow-sm transition-[opacity,translate] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover/tip:translate-y-0 [@media(hover:hover)]:group-hover/tip:opacity-100 [@media(hover:hover)]:group-hover/tip:delay-250"
     >
       {children}
     </span>
@@ -527,7 +550,6 @@ function Tip({ children }: { children: string }) {
 const face =
   "absolute inset-0 flex items-center justify-center transition-[opacity,filter] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]";
 
-/** Two icons in one slot that crossfade, so the button reads as one control. */
 function Swap({
   on,
   off,
@@ -572,9 +594,7 @@ function Actions({
   const [rating, setRating] = useState<Feedback>(null);
 
   useEffect(() => {
-    if (!copied) {
-      return;
-    }
+    if (!copied) return;
     const reset = setTimeout(() => setCopied(false), 1600);
     return () => clearTimeout(reset);
   }, [copied]);
@@ -589,9 +609,8 @@ function Actions({
     <div
       className={cn(
         "-ml-1.5 flex items-center gap-0.5 transition-opacity duration-150",
-        // Older replies keep their row out of the way until hovered.
         !alwaysShown &&
-          "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:focus-within:opacity-100 [@media(hover:hover)]:group-hover/reply:opacity-100"
+          "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:focus-within:opacity-100 [@media(hover:hover)]:group-hover/reply:opacity-100",
       )}
     >
       <button
@@ -606,40 +625,29 @@ function Actions({
         <Swap
           active={copied}
           off={<Copy className="size-3.5" />}
-          on={
-            <Check
-              className="size-3.5 text-indigo-600 dark:text-indigo-400"
-              strokeWidth={2.5}
-            />
-          }
+          on={<Check className="size-3.5 text-foreground" strokeWidth={2.25} />}
         />
         <Tip>Copy</Tip>
       </button>
       <button
         aria-label="Good reply"
         aria-pressed={rating === "up"}
-        className={cn(
-          iconButton,
-          rating === "up" && "text-indigo-600 dark:text-indigo-400"
-        )}
+        className={cn(iconButton, rating === "up" && "text-foreground")}
         onClick={() => rate("up")}
         type="button"
       >
         <ThumbUp filled={rating === "up"} />
-        <Tip>Good reply</Tip>
+        <Tip>Good</Tip>
       </button>
       <button
         aria-label="Bad reply"
         aria-pressed={rating === "down"}
-        className={cn(
-          iconButton,
-          rating === "down" && "text-rose-600 dark:text-rose-400"
-        )}
+        className={cn(iconButton, rating === "down" && "text-foreground")}
         onClick={() => rate("down")}
         type="button"
       >
         <ThumbDown filled={rating === "down"} />
-        <Tip>Bad reply</Tip>
+        <Tip>Bad</Tip>
       </button>
       <button
         aria-label="Retry"
@@ -655,10 +663,10 @@ function Actions({
         {copied ? (
           <motion.span
             animate={{ opacity: 1, filter: "blur(0px)" }}
-            className="pl-1 text-[12px] text-zinc-500 dark:text-zinc-400"
+            className="pl-1 font-mono text-[11px] text-muted-foreground"
             exit={{ opacity: 0, filter: "blur(2px)" }}
             initial={{ opacity: 0, filter: "blur(2px)" }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: 0.16 }}
           >
             Copied
           </motion.span>
@@ -668,7 +676,6 @@ function Actions({
   );
 }
 
-/** The thumb fills from its base when chosen and empties when taken back. */
 function ThumbUp({ filled }: { filled: boolean }) {
   return (
     <span className="relative size-3.5">
@@ -678,7 +685,7 @@ function ThumbUp({ filled }: { filled: boolean }) {
           "absolute inset-0 size-3.5 fill-current transition-[clip-path] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
           filled
             ? "[clip-path:inset(0_0_0_0)]"
-            : "[clip-path:inset(100%_0_0_0)]"
+            : "[clip-path:inset(100%_0_0_0)]",
         )}
       />
     </span>
@@ -694,14 +701,13 @@ function ThumbDown({ filled }: { filled: boolean }) {
           "absolute inset-0 size-3.5 fill-current transition-[clip-path] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
           filled
             ? "[clip-path:inset(0_0_0_0)]"
-            : "[clip-path:inset(0_0_100%_0)]"
+            : "[clip-path:inset(0_0_100%_0)]",
         )}
       />
     </span>
   );
 }
 
-/** Before the first word: a small orb that turns, and the word Thinking. */
 function Thinking() {
   return (
     <motion.div
@@ -710,25 +716,14 @@ function Thinking() {
       className="flex h-7 items-center gap-2"
       initial={{ opacity: 0 }}
       role="status"
-      transition={{ duration: 0.2, delay: 0.15 }}
+      transition={{ duration: 0.18, delay: 0.12 }}
     >
-      <span className="relative size-3.5">
-        <motion.span
-          animate={{ rotate: 360 }}
-          className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#818cf8,#e879f9,#38bdf8,#818cf8)] blur-[0.5px] [mask:radial-gradient(circle,transparent_52%,#000_56%)]"
-          transition={{
-            duration: 1.6,
-            ease: "linear",
-            repeat: Number.POSITIVE_INFINITY,
-          }}
-        />
-      </span>
+      <span className="size-3.5 animate-spin rounded-full border-[1.5px] border-border border-t-foreground" />
       <Shimmer>Thinking</Shimmer>
     </motion.div>
   );
 }
 
-/** Sweeps a light across text while it runs; off for reduced motion. */
 function Shimmer({ children }: { children: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -738,13 +733,14 @@ function Shimmer({ children }: { children: string }) {
     }
     const sweep = el.animate(
       [{ backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0" }],
-      { duration: 1600, iterations: Number.POSITIVE_INFINITY, easing: "linear" }
+      { duration: 1500, iterations: Number.POSITIVE_INFINITY, easing: "linear" },
     );
     return () => sweep.cancel();
   }, []);
+
   return (
     <span
-      className="bg-[length:250%_100%] bg-[position:100%_0] bg-clip-text text-[14px] text-transparent [--base:#a1a1aa] [background-image:linear-gradient(90deg,var(--base)_38%,#6366f1_50%,var(--base)_62%)] dark:[--base:#71717a] dark:[background-image:linear-gradient(90deg,var(--base)_38%,#c7d2fe_50%,var(--base)_62%)]"
+      className="bg-[length:250%_100%] bg-[position:100%_0] bg-clip-text font-mono text-xs tracking-[0.12em] text-transparent uppercase [background-image:linear-gradient(90deg,var(--muted-foreground)_35%,var(--foreground)_50%,var(--muted-foreground)_65%)]"
       ref={ref}
     >
       {children}
@@ -752,10 +748,6 @@ function Shimmer({ children }: { children: string }) {
   );
 }
 
-/**
- * Shown when the person is not at the bottom. While a reply is still being
- * written below the fold it widens to say so.
- */
 function JumpPill({
   show,
   streaming,
@@ -772,12 +764,7 @@ function JumpPill({
           <motion.button
             animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
             aria-label={streaming ? "Jump to the new reply" : "Jump to latest"}
-            className={cn(
-              "pointer-events-auto flex h-8 items-center gap-1.5 overflow-hidden rounded-full bg-white px-2 text-[12.5px] text-zinc-700 outline-hidden",
-              "shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_16px_-6px_rgb(0_0_0/0.18)] ring-1 ring-black/[0.08]",
-              "transition-colors duration-150 hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-indigo-500/50",
-              "dark:bg-zinc-800 dark:text-zinc-200 dark:ring-white/10 dark:hover:text-white"
-            )}
+            className="pointer-events-auto flex h-7 cursor-pointer items-center gap-1.5 overflow-hidden rounded-full border border-border/80 bg-popover px-2.5 font-mono text-[11px] text-popover-foreground shadow-sm outline-hidden transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
             exit={{ opacity: 0, transform: "translateY(6px) scale(0.96)" }}
             initial={{ opacity: 0, transform: "translateY(6px) scale(0.96)" }}
             layout
@@ -789,26 +776,26 @@ function JumpPill({
               {streaming ? (
                 <motion.span
                   animate={{ opacity: 1 }}
-                  className="flex items-center gap-1.5 pl-1 font-medium"
+                  className="flex items-center gap-1.5 pl-0.5"
                   exit={{ opacity: 0 }}
                   initial={{ opacity: 0 }}
                   key="new"
                   transition={{ duration: 0.15 }}
                 >
                   <motion.span
-                    animate={{ opacity: [1, 0.3, 1] }}
-                    className="size-1.5 rounded-full bg-indigo-500 dark:bg-indigo-400"
+                    animate={{ opacity: [1, 0.25, 1] }}
+                    className="size-1.5 rounded-full bg-foreground"
                     transition={{
                       duration: 1,
                       repeat: Number.POSITIVE_INFINITY,
                     }}
                   />
-                  New reply
+                  NEW
                 </motion.span>
               ) : null}
             </AnimatePresence>
             <motion.span layout="position">
-              <ArrowDown className="size-4" />
+              <ArrowDown className="size-3.5" />
             </motion.span>
           </motion.button>
         ) : null}
@@ -834,21 +821,16 @@ function Composer({
   const ref = useRef<HTMLTextAreaElement>(null);
   const canSend = value.trim().length > 0 && !responding;
 
-  // Grow with the text, up to five lines, then scroll.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: re-measure when the text changes
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-measure when text changes
   useLayoutEffect(() => {
     const el = ref.current;
-    if (!el) {
-      return;
-    }
+    if (!el) return;
     el.style.height = "0px";
-    el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
+    el.style.height = `${Math.min(el.scrollHeight, 112)}px`;
   }, [value]);
 
   const submit = () => {
-    if (!canSend) {
-      return;
-    }
+    if (!canSend) return;
     onSend(value.trim());
     setValue("");
   };
@@ -865,55 +847,47 @@ function Composer({
   };
 
   return (
-    <div className="shrink-0 px-3 pt-2 pb-3">
-      <div className="rounded-[22px] bg-zinc-950/[0.035] p-1 ring-1 ring-black/[0.03] transition-[background-color,box-shadow] duration-200 has-[textarea:focus-visible]:bg-indigo-500/[0.07] has-[textarea:focus-visible]:ring-indigo-500/20 dark:bg-white/[0.035] dark:ring-white/[0.04] dark:has-[textarea:focus-visible]:bg-indigo-400/[0.08] dark:has-[textarea:focus-visible]:ring-indigo-400/25">
-        <div
+    <div className="shrink-0 border-t border-border/50 bg-background/70 p-3">
+      <div className="flex items-end gap-2 rounded-xl border border-border/75 bg-card/70 py-1.5 pr-1.5 pl-3.5 transition-[border-color,box-shadow] duration-150 has-[textarea:focus-visible]:border-foreground/30 has-[textarea:focus-visible]:ring-1 has-[textarea:focus-visible]:ring-foreground/15">
+        <textarea
+          aria-label="Message"
+          className="min-h-8 flex-1 resize-none bg-transparent py-[5px] text-[14px] leading-[22px] text-foreground caret-foreground outline-hidden placeholder:text-muted-foreground"
+          onChange={(e) => setValue(e.target.value)}
+          onKeyDown={onKeyDown}
+          placeholder={placeholder}
+          ref={ref}
+          rows={1}
+          value={value}
+        />
+        <span
+          aria-hidden="true"
           className={cn(
-            "flex items-end gap-2 rounded-[18px] bg-white py-1.5 pr-1.5 pl-4 ring-1 ring-black/[0.06] dark:bg-zinc-900 dark:ring-white/[0.08]",
-            "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.18)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_12px_32px_-16px_rgb(0_0_0/0.7)]",
-            "transition-shadow duration-150 has-[textarea:focus-visible]:ring-indigo-500/30 dark:has-[textarea:focus-visible]:ring-indigo-400/30"
+            "mb-[7px] hidden h-[18px] items-center rounded border border-border/70 bg-secondary/70 px-1.5 font-mono text-[10px] text-muted-foreground transition-opacity duration-150 sm:flex [@media(pointer:coarse)]:hidden",
+            canSend ? "opacity-100" : "opacity-0",
           )}
         >
-          <textarea
-            aria-label="Message"
-            className="min-h-8 flex-1 resize-none bg-transparent py-[5px] text-[16px] text-zinc-900 leading-[22px] caret-indigo-500 outline-hidden placeholder:text-zinc-400 sm:text-[14px] dark:text-zinc-100 dark:placeholder:text-zinc-500"
-            onChange={(e) => setValue(e.target.value)}
-            onKeyDown={onKeyDown}
-            placeholder={placeholder}
-            ref={ref}
-            rows={1}
-            value={value}
+          ↵
+        </span>
+        <button
+          aria-label={responding ? "Stop response" : "Send message"}
+          className={cn(
+            "relative size-8 shrink-0 cursor-pointer rounded-lg",
+            "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+            "transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96]",
+            responding || canSend
+              ? "bg-foreground text-background hover:opacity-90"
+              : "bg-secondary text-muted-foreground/50",
+          )}
+          disabled={!(responding || canSend)}
+          onClick={responding ? onStop : submit}
+          type="button"
+        >
+          <Swap
+            active={responding}
+            off={<ArrowUp className="size-4" strokeWidth={2.25} />}
+            on={<span className="size-2.5 rounded-[2px] bg-current" />}
           />
-          <span
-            aria-hidden="true"
-            className={cn(
-              "mb-[7px] hidden h-[18px] items-center rounded-[5px] bg-zinc-50 px-1.5 font-sans text-[10.5px] text-zinc-400 shadow-[0_0_0_1px_rgb(0_0_0/0.07),0_1px_0_rgb(0_0_0/0.06)] transition-opacity duration-150 sm:flex dark:bg-white/[0.05] dark:text-zinc-500 dark:shadow-[0_0_0_1px_rgb(255_255_255/0.08)] [@media(pointer:coarse)]:hidden",
-              canSend ? "opacity-100" : "opacity-0"
-            )}
-          >
-            ↵ send
-          </span>
-          <button
-            aria-label={responding ? "Stop response" : "Send message"}
-            className={cn(
-              "relative size-8 shrink-0 rounded-full",
-              "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500/60",
-              "transition-[background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
-              responding || canSend
-                ? "bg-zinc-900 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_rgb(0_0_0/0.16)] hover:bg-zinc-800 active:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
-                : "bg-black/5 text-black/30 dark:bg-white/10 dark:text-white/30"
-            )}
-            disabled={!(responding || canSend)}
-            onClick={responding ? onStop : submit}
-            type="button"
-          >
-            <Swap
-              active={responding}
-              off={<ArrowUp className="size-4" strokeWidth={2.25} />}
-              on={<span className="size-2.5 rounded-[2px] bg-current" />}
-            />
-          </button>
-        </div>
+        </button>
       </div>
     </div>
   );
