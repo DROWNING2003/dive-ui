@@ -5,14 +5,6 @@ import * as React from "react";
 import { HeroCliPill } from "@/components/home/hero-cli-pill";
 import type { Locale } from "@/lib/i18n";
 import { TextShimmer } from "@/registry/default/blocks/text-shimmer";
-import TypewriterTitle from "@/registry/default/blocks/type-writer";
-
-const HERO_TITLE_SEQUENCES = [
-  { text: "DIVE", deleteAfter: true, pauseAfter: 2600 },
-  { text: "BASE UI", deleteAfter: true, pauseAfter: 2000 },
-  { text: "A2UI", deleteAfter: true, pauseAfter: 2000 },
-  { text: "DIVE UI", deleteAfter: true, pauseAfter: 2400 },
-];
 
 interface AbyssHeroProps {
   locale: Locale;
@@ -81,18 +73,9 @@ export function AbyssHero({
       {/* Left-aligned editorial poster block */}
       <div className="mx-auto w-full max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
         <div className="flex max-w-lg flex-col items-start">
-          <TypewriterTitle
-            as="h1"
-            sequences={HERO_TITLE_SEQUENCES}
-            autoLoop
-            deleteMode="select"
-            naturalVariance
-            typingSpeed={95}
-            startDelay={200}
-            loopDelay={600}
-            className="w-auto justify-start font-[family-name:var(--font-display)] text-white/95 dark:text-white/95"
-            textClassName="pr-0 text-[clamp(4.5rem,3.1rem+5.8vw,7.25rem)] leading-[0.9] font-light tracking-[0.12em]"
-          />
+          <h1 className="font-[family-name:var(--font-display)] text-[clamp(5rem,3.4rem+6.5vw,8rem)] leading-[0.88] font-light tracking-[0.12em] text-white/95">
+            DIVE
+          </h1>
 
           <TextShimmer
             as="p"
