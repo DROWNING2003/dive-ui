@@ -19,20 +19,30 @@ export function AbyssHero({
   ctaPrimary,
   copiedLabel,
 }: AbyssHeroProps) {
-  const [scrollY, setScrollY] = React.useState(0);
+  const lightImgRef = React.useRef<HTMLImageElement>(null);
+  const darkImgRef = React.useRef<HTMLImageElement>(null);
 
   React.useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches) return;
+    // Skip JS scroll parallax on reduced motion or touch/mobile devices so iOS
+    // momentum scrolling stays locked on the native compositor.
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    if (reduced.matches || !finePointer.matches) return;
 
     let raf = 0;
+    const applyTransform = () => {
+      const y = Math.min(window.scrollY, 900);
+      const tx = `translate3d(6%, ${y * 0.08}px, 0) scale(${1.18 + y * 0.00008})`;
+      if (lightImgRef.current) lightImgRef.current.style.transform = tx;
+      if (darkImgRef.current) darkImgRef.current.style.transform = tx;
+      raf = 0;
+    };
+
     const onScroll = () => {
       if (raf) return;
-      raf = requestAnimationFrame(() => {
-        setScrollY(Math.min(window.scrollY, 900));
-        raf = 0;
-      });
+      raf = requestAnimationFrame(applyTransform);
     };
+
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
@@ -40,8 +50,7 @@ export function AbyssHero({
     };
   }, []);
 
-  const translateY = scrollY * 0.08;
-  const scale = 1.18 + scrollY * 0.00008;
+  const initialTransform = "translate3d(6%, 0px, 0) scale(1.18)";
 
   return (
     <section className="relative isolate flex min-h-[72svh] w-full items-center overflow-hidden bg-[#ececee] text-zinc-950 sm:min-h-[88svh] dark:bg-[#0c0c0e] dark:text-white">
@@ -51,20 +60,18 @@ export function AbyssHero({
         className="pointer-events-none absolute inset-0 -z-20 overflow-hidden"
       >
         <img
+          ref={lightImgRef}
           src="/brand/dive-hero-still-light.jpg"
           alt=""
-          style={{
-            transform: `translate3d(6%, ${translateY}px, 0) scale(${scale})`,
-          }}
-          className="size-full object-cover object-[42%_38%] grayscale contrast-[1.04] brightness-[1.02] will-change-transform dark:hidden"
+          style={{ transform: initialTransform }}
+          className="size-full object-cover object-[42%_38%] grayscale contrast-[1.04] brightness-[1.02] dark:hidden"
         />
         <img
+          ref={darkImgRef}
           src="/brand/dive-hero-still.jpg"
           alt=""
-          style={{
-            transform: `translate3d(6%, ${translateY}px, 0) scale(${scale})`,
-          }}
-          className="hidden size-full object-cover object-[42%_38%] grayscale contrast-[1.08] brightness-[0.9] will-change-transform dark:block"
+          style={{ transform: initialTransform }}
+          className="hidden size-full object-cover object-[42%_38%] grayscale contrast-[1.08] brightness-[0.9] dark:block"
         />
       </div>
 

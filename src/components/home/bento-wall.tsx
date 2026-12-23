@@ -3,7 +3,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import * as React from "react";
-import { useStoryPhases } from "@/components/docs/demos/_use-demo";
 import type { Locale } from "@/lib/i18n";
 import AIChat, { type ChatMessage } from "@/registry/default/blocks/ai-chat";
 import {
@@ -112,8 +111,6 @@ const TRACE_SPANS: readonly TraceSpan[] = [
   },
 ];
 
-const TRACE_PHASES = [650, 650, 650, 650, 0] as const;
-
 const DIFF_HUNKS: readonly DiffHunk[] = [
   {
     id: "h1",
@@ -149,7 +146,6 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
   );
   const [expandedMcp, setExpandedMcp] = React.useState("dive-ui");
   const [linearAuthed, setLinearAuthed] = React.useState(false);
-  const { phase: tracePhase } = useStoryPhases(TRACE_PHASES);
   const [diffDecisions, setDiffDecisions] = React.useState<
     Record<string, HunkDecision>
   >({});
@@ -393,7 +389,7 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
                 className="w-full max-w-none border-0 bg-transparent p-0 shadow-none ring-0"
                 spans={TRACE_SPANS}
                 totalMs={1620}
-                visibleCount={Math.min(tracePhase + 1, TRACE_SPANS.length)}
+                visibleCount={TRACE_SPANS.length}
               />
             </CardPanel>
           </Card>
