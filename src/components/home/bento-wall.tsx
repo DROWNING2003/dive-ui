@@ -420,7 +420,7 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
           </CardFrameAction>
         </CardFrameHeader>
         <Card className="min-w-0 flex-1 overflow-hidden">
-          <CardPanel className="flex h-full min-w-0 items-center justify-center p-3 sm:p-6">
+          <CardPanel className="flex h-full min-w-0 items-center justify-center overflow-hidden p-3 sm:p-6">
             <MetricCard
               label={isZh ? "Registry 调用量" : "Registry Requests"}
               format="number"

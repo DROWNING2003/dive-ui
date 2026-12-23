@@ -28,15 +28,19 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={displayFont.variable}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${displayFont.variable} overflow-x-clip`}
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-background text-foreground">
-        <div className="dive-root isolate flex min-h-screen flex-col">
+      <body className="min-h-screen overflow-x-clip bg-background text-foreground">
+        <div className="dive-root isolate flex min-h-screen flex-col overflow-x-clip">
           <ThemeProvider
             attribute="class"
             defaultTheme="dark"
