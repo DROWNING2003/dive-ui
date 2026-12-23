@@ -86,6 +86,13 @@ export interface AIChatProps {
   initialDraft?: string;
   /** Optional canned replies cycled in demo mode. */
   demoReplies?: string[];
+  /**
+   * Controls when the message viewport captures vertical scroll.
+   * - `"always"` (default): standalone chat viewport scrolls immediately.
+   * - `"on-focus"`: ideal for embedded landing-page showcases; page scroll passes
+   *   through smoothly until the user clicks or focuses inside the chat.
+   */
+  interactiveScroll?: "always" | "on-focus";
   placeholder?: string;
   className?: string;
 }
@@ -270,6 +277,7 @@ export default function AIChat({
   initialMessages = DEMO_HISTORY,
   initialDraft = DEMO_DRAFT,
   demoReplies = DEMO_REPLIES,
+  interactiveScroll = "always",
   placeholder = "Ask anything. Type / for commands",
   className,
 }: AIChatProps) {
@@ -278,6 +286,11 @@ export default function AIChat({
   const messages = messagesProp ?? demo.messages;
   const status = isDemo ? demo.status : (statusProp ?? "ready");
   const responding = status === "submitted" || status === "streaming";
+  const [scrollEngaged, setScrollEngaged] = useState(
+    interactiveScroll === "always",
+  );
+  const canScrollInternally =
+    interactiveScroll === "always" || scrollEngaged || responding;
 
   const [activeModel, setActiveModel] = useState(defaultModel);
   const headerLabel =
@@ -335,26 +348,37 @@ export default function AIChat({
     <MotionConfig reducedMotion="user">
       <div
         className={cn(
-          "relative flex h-[540px] w-full flex-col overflow-hidden rounded-xl border border-border/60 bg-background/60",
+          "relative flex h-[540px] w-full min-w-0 flex-col overflow-hidden rounded-xl border border-border/60 bg-background/60",
           className,
         )}
         data-status={status}
+        onFocusCapture={() => {
+          if (interactiveScroll === "on-focus") setScrollEngaged(true);
+        }}
+        onPointerDownCapture={() => {
+          if (interactiveScroll === "on-focus") setScrollEngaged(true);
+        }}
+        onPointerLeave={() => {
+          if (interactiveScroll === "on-focus" && !responding) {
+            setScrollEngaged(false);
+          }
+        }}
       >
         {/* Minimal monochrome instrument header */}
         {headerLabel ? (
-          <div className="flex shrink-0 items-center justify-between border-b border-border/50 px-4 py-2.5 font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
-            <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-border/50 px-3 py-2.5 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase sm:px-4 sm:tracking-[0.16em]">
+            <div className="flex min-w-0 items-center gap-2">
               <span
                 className={cn(
-                  "size-1.5 rounded-full transition-colors duration-200",
+                  "size-1.5 shrink-0 rounded-full transition-colors duration-200",
                   responding
                     ? "animate-pulse bg-foreground"
                     : "bg-muted-foreground/45",
                 )}
               />
-              <span className="text-foreground/85">{headerLabel}</span>
+              <span className="truncate text-foreground/85">{headerLabel}</span>
             </div>
-            <span className="tabular-nums">
+            <span className="shrink-0 tabular-nums">
               {responding
                 ? "STREAMING"
                 : `${String(turns.length).padStart(2, "0")} TURNS`}
@@ -366,12 +390,17 @@ export default function AIChat({
         <div className="relative flex min-h-0 flex-1 flex-col">
           <ScrollAreaPrimitive.Root className="relative min-h-0 flex-1">
             <ScrollAreaPrimitive.Viewport
-              className="h-full overscroll-contain outline-none [mask-image:linear-gradient(to_bottom,black_calc(100%-20px),transparent)]"
+              className={cn(
+                "h-full outline-none [mask-image:linear-gradient(to_bottom,black_calc(100%-20px),transparent)]",
+                canScrollInternally
+                  ? "overflow-y-auto overscroll-auto"
+                  : "overflow-y-hidden",
+              )}
               onScroll={check}
               ref={viewport}
             >
               <ScrollAreaPrimitive.Content
-                className="flex flex-col gap-6 px-4 pt-5 pb-6"
+                className="flex flex-col gap-5 px-3 pt-4 pb-6 sm:gap-6 sm:px-4 sm:pt-5"
                 ref={content}
                 style={{ minWidth: 0 }}
               >
@@ -444,7 +473,7 @@ export default function AIChat({
         </div>
 
         {/* Composed @dive/ai-prompt */}
-        <div className="shrink-0 border-t border-border/50 bg-background/70 px-3 py-2.5">
+        <div className="shrink-0 border-t border-border/50 bg-background/70 px-2.5 py-2 sm:px-3 sm:py-2.5">
           <AI_Prompt
             className="max-w-none py-0"
             commands={commands}

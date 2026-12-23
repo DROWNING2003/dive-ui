@@ -1110,7 +1110,7 @@ export default function AI_Prompt({
             value={value}
           />
 
-          <div className="flex items-center gap-1 px-2.5 pt-1 pb-2.5">
+          <div className="flex flex-wrap items-center gap-1 px-2 pt-1 pb-2 sm:flex-nowrap sm:px-2.5 sm:pb-2.5">
             <label
               className={cn(
                 "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full ring-1 ring-black/10 dark:ring-white/15",

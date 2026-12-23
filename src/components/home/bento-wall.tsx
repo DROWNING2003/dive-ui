@@ -288,30 +288,31 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
   }, [isZh, grantScope, selectedKit]);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+    <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12 lg:gap-8">
       {/* Row 1 Left: Unified AI Chat + Model Composer + A2UI Block */}
-      <CardFrame className="flex w-full flex-col after:pointer-events-none after:absolute after:-inset-[5px] after:-z-1 after:rounded-[calc(var(--radius-2xl)+4px)] after:border after:border-border/55 lg:col-span-7">
-        <CardFrameHeader>
-          <CardFrameTitle>
+      <CardFrame className="flex w-full min-w-0 flex-col after:pointer-events-none after:absolute after:-inset-[4px] after:-z-1 after:rounded-[calc(var(--radius-2xl)+4px)] after:border after:border-border/55 lg:col-span-7">
+        <CardFrameHeader className="px-4 py-3.5 sm:px-6 sm:py-4">
+          <CardFrameTitle className="min-w-0 truncate">
             {isZh ? "AI 对话与 A2UI 工作区" : "AI Chat & A2UI Workspace"}
           </CardFrameTitle>
-          <CardFrameDescription className="font-mono text-xs">
+          <CardFrameDescription className="min-w-0 truncate font-mono text-xs">
             @dive/ai-chat · @dive/ai-prompt · A2UI
           </CardFrameDescription>
           <CardFrameAction>
             <Link
               href={`/${lang}/docs/ai/ai-chat`}
-              className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-muted-foreground transition-colors hover:text-foreground"
             >
               {isZh ? "查看源码" : "View code"}
               <ArrowUpRight className="size-3.5" />
             </Link>
           </CardFrameAction>
         </CardFrameHeader>
-        <Card className="flex-1 overflow-hidden">
-          <CardPanel className="p-3 sm:p-4">
+        <Card className="min-w-0 flex-1 overflow-hidden">
+          <CardPanel className="min-w-0 p-2.5 sm:p-4">
             <AIChat
-              className="h-[560px] max-w-none lg:h-[640px]"
+              className="h-[480px] max-w-none sm:h-[560px] lg:h-[640px]"
+              interactiveScroll="on-focus"
               initialMessages={initialMessages}
               initialDraft={isZh ? "怎么把 @dive 注册表接到项目里？" : undefined}
               demoReplies={isZh ? ZH_CHAT_REPLIES : undefined}
@@ -326,27 +327,27 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
       </CardFrame>
 
       {/* Row 1 Right: MCP Server Panel + Agent Trace Waterfall */}
-      <div className="flex flex-col gap-6 lg:col-span-5 lg:gap-8">
-        <CardFrame className="w-full after:pointer-events-none after:absolute after:-inset-[5px] after:-z-1 after:rounded-[calc(var(--radius-2xl)+4px)] after:border after:border-border/55">
-          <CardFrameHeader>
-            <CardFrameTitle>
+      <div className="flex min-w-0 flex-col gap-5 sm:gap-6 lg:col-span-5 lg:gap-8">
+        <CardFrame className="w-full min-w-0 after:pointer-events-none after:absolute after:-inset-[4px] after:-z-1 after:rounded-[calc(var(--radius-2xl)+4px)] after:border after:border-border/55">
+          <CardFrameHeader className="px-4 py-3.5 sm:px-6 sm:py-4">
+            <CardFrameTitle className="min-w-0 truncate">
               {isZh ? "MCP 服务连接面板" : "MCP Server Panel"}
             </CardFrameTitle>
-            <CardFrameDescription className="font-mono text-xs">
+            <CardFrameDescription className="min-w-0 truncate font-mono text-xs">
               @dive/mcp-server-panel
             </CardFrameDescription>
             <CardFrameAction>
               <Link
                 href={`/${lang}/docs/ai/mcp-server-panel`}
-                className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-muted-foreground transition-colors hover:text-foreground"
               >
                 {isZh ? "查看源码" : "View code"}
                 <ArrowUpRight className="size-3.5" />
               </Link>
             </CardFrameAction>
           </CardFrameHeader>
-          <Card>
-            <CardPanel className="p-3 sm:p-4">
+          <Card className="min-w-0 overflow-hidden">
+            <CardPanel className="min-w-0 p-3 sm:p-4">
               <McpServerPanel
                 className="max-w-none border-0 bg-transparent p-0 shadow-none ring-0"
                 servers={MCP_SERVERS.map((server) =>
@@ -368,26 +369,26 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
           </Card>
         </CardFrame>
 
-        <CardFrame className="w-full flex-1 after:pointer-events-none after:absolute after:-inset-[5px] after:-z-1 after:rounded-[calc(var(--radius-2xl)+4px)] after:border after:border-border/55">
-          <CardFrameHeader>
-            <CardFrameTitle>
+        <CardFrame className="w-full min-w-0 flex-1 after:pointer-events-none after:absolute after:-inset-[4px] after:-z-1 after:rounded-[calc(var(--radius-2xl)+4px)] after:border after:border-border/55">
+          <CardFrameHeader className="px-4 py-3.5 sm:px-6 sm:py-4">
+            <CardFrameTitle className="min-w-0 truncate">
               {isZh ? "执行链路耗时瀑布" : "Trace Waterfall"}
             </CardFrameTitle>
-            <CardFrameDescription className="font-mono text-xs">
+            <CardFrameDescription className="min-w-0 truncate font-mono text-xs">
               @dive/trace-waterfall
             </CardFrameDescription>
             <CardFrameAction>
               <Link
                 href={`/${lang}/docs/ai/trace-waterfall`}
-                className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-muted-foreground transition-colors hover:text-foreground"
               >
                 {isZh ? "查看源码" : "View code"}
                 <ArrowUpRight className="size-3.5" />
               </Link>
             </CardFrameAction>
           </CardFrameHeader>
-          <Card className="flex-1">
-            <CardPanel className="flex h-full items-start p-3 sm:p-4">
+          <Card className="min-w-0 flex-1 overflow-hidden">
+            <CardPanel className="flex h-full min-w-0 items-start p-3 sm:p-4">
               <TraceWaterfall
                 className="w-full max-w-none border-0 bg-transparent p-0 shadow-none ring-0"
                 spans={TRACE_SPANS}
@@ -400,26 +401,26 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
       </div>
 
       {/* Row 2 Left: Monochrome Interactive Metric Card */}
-      <CardFrame className="w-full after:pointer-events-none after:absolute after:-inset-[5px] after:-z-1 after:rounded-[calc(var(--radius-2xl)+4px)] after:border after:border-border/55 lg:col-span-7">
-        <CardFrameHeader>
-          <CardFrameTitle>
+      <CardFrame className="w-full min-w-0 after:pointer-events-none after:absolute after:-inset-[4px] after:-z-1 after:rounded-[calc(var(--radius-2xl)+4px)] after:border after:border-border/55 lg:col-span-7">
+        <CardFrameHeader className="px-4 py-3.5 sm:px-6 sm:py-4">
+          <CardFrameTitle className="min-w-0 truncate">
             {isZh ? "交互式指标趋势卡" : "Interactive Metric Card"}
           </CardFrameTitle>
-          <CardFrameDescription className="font-mono text-xs">
+          <CardFrameDescription className="min-w-0 truncate font-mono text-xs">
             @dive/metric-card
           </CardFrameDescription>
           <CardFrameAction>
             <Link
               href={`/${lang}/docs/blocks/metric-card`}
-              className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-muted-foreground transition-colors hover:text-foreground"
             >
               {isZh ? "查看源码" : "View code"}
               <ArrowUpRight className="size-3.5" />
             </Link>
           </CardFrameAction>
         </CardFrameHeader>
-        <Card className="flex-1">
-          <CardPanel className="flex h-full items-center justify-center p-4 sm:p-6">
+        <Card className="min-w-0 flex-1 overflow-hidden">
+          <CardPanel className="flex h-full min-w-0 items-center justify-center p-3 sm:p-6">
             <MetricCard
               label={isZh ? "Registry 调用量" : "Registry Requests"}
               format="number"
@@ -435,26 +436,26 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
       </CardFrame>
 
       {/* Row 2 Right: Reviewable Code Diff */}
-      <CardFrame className="w-full after:pointer-events-none after:absolute after:-inset-[5px] after:-z-1 after:rounded-[calc(var(--radius-2xl)+4px)] after:border after:border-border/55 lg:col-span-5">
-        <CardFrameHeader>
-          <CardFrameTitle>
+      <CardFrame className="w-full min-w-0 after:pointer-events-none after:absolute after:-inset-[4px] after:-z-1 after:rounded-[calc(var(--radius-2xl)+4px)] after:border after:border-border/55 lg:col-span-5">
+        <CardFrameHeader className="px-4 py-3.5 sm:px-6 sm:py-4">
+          <CardFrameTitle className="min-w-0 truncate">
             {isZh ? "可审批代码变更" : "Reviewable Code Diff"}
           </CardFrameTitle>
-          <CardFrameDescription className="font-mono text-xs">
+          <CardFrameDescription className="min-w-0 truncate font-mono text-xs">
             @dive/reviewable-diff
           </CardFrameDescription>
           <CardFrameAction>
             <Link
               href={`/${lang}/docs/ai/reviewable-diff`}
-              className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-muted-foreground transition-colors hover:text-foreground"
             >
               {isZh ? "查看源码" : "View code"}
               <ArrowUpRight className="size-3.5" />
             </Link>
           </CardFrameAction>
         </CardFrameHeader>
-        <Card className="flex-1">
-          <CardPanel className="flex h-full items-center p-3 sm:p-4">
+        <Card className="min-w-0 flex-1 overflow-hidden">
+          <CardPanel className="flex h-full min-w-0 items-center p-3 sm:p-4">
             <ReviewableDiff
               className="w-full max-w-none border-0 bg-transparent p-0 shadow-none ring-0"
               filename="dialog-trigger.tsx"

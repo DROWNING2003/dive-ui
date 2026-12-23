@@ -26,7 +26,7 @@ export default async function HomePage({
   const t = msg.home;
 
   return (
-    <div className="relative flex-1">
+    <div className="relative flex-1 overflow-x-clip">
       <AbyssBackdrop />
 
       {/* Full-bleed monochrome 35mm left-text / right-statue Hero */}
@@ -39,7 +39,7 @@ export default async function HomePage({
 
       {/* Production Component Showcase + Domain Directory */}
       <div className="relative border-t border-border/45">
-        <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-20 sm:px-10 sm:pt-20 sm:pb-24">
+        <div className="mx-auto w-full max-w-6xl px-4 pt-12 pb-16 sm:px-10 sm:pt-20 sm:pb-24">
           <div className="mb-10 flex items-end justify-between gap-4 border-b border-border/45 pb-5">
             <div>
               <p className="font-mono text-[11px] tracking-[0.22em] text-muted-foreground uppercase">
@@ -77,11 +77,11 @@ export default async function HomePage({
               </div>
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8">
               {t.categories.map((cat) => (
                 <CardFrame
                   key={cat.title}
-                  className="group w-full transition-colors after:pointer-events-none after:absolute after:-inset-[5px] after:-z-1 after:rounded-[calc(var(--radius-2xl)+4px)] after:border after:border-border/55"
+                  className="group w-full min-w-0 transition-colors after:pointer-events-none after:absolute after:-inset-[4px] after:-z-1 after:rounded-[calc(var(--radius-2xl)+4px)] after:border after:border-border/55"
                 >
                   <CardFrameHeader>
                     <CardFrameTitle>

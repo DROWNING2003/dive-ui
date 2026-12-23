@@ -44,7 +44,7 @@ export function AbyssHero({
   const scale = 1.18 + scrollY * 0.00008;
 
   return (
-    <section className="relative isolate flex min-h-[82svh] w-full items-center overflow-hidden bg-[#ececee] text-zinc-950 sm:min-h-[88svh] dark:bg-[#0c0c0e] dark:text-white">
+    <section className="relative isolate flex min-h-[72svh] w-full items-center overflow-hidden bg-[#ececee] text-zinc-950 sm:min-h-[88svh] dark:bg-[#0c0c0e] dark:text-white">
       {/* Monochrome 35mm underwater statue still — theme-paired light & dark plates */}
       <div
         aria-hidden="true"
@@ -79,9 +79,9 @@ export function AbyssHero({
       </div>
 
       {/* Left-aligned editorial poster block */}
-      <div className="mx-auto w-full max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
+      <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-10 sm:py-32">
         <div className="flex max-w-lg flex-col items-start">
-          <h1 className="font-[family-name:var(--font-display)] text-[clamp(5rem,3.4rem+6.5vw,8rem)] leading-[0.88] font-light tracking-[0.12em] text-zinc-950/92 dark:text-white/95">
+          <h1 className="font-[family-name:var(--font-display)] text-[clamp(4rem,2.6rem+7vw,8rem)] leading-[0.88] font-light tracking-[0.12em] text-zinc-950/92 dark:text-white/95">
             DIVE
           </h1>
 
@@ -89,12 +89,12 @@ export function AbyssHero({
             as="p"
             duration={5.5}
             spread={20}
-            className="mt-5 max-w-md text-pretty text-[15px] leading-relaxed font-normal [--foreground:rgba(9,9,11,0.92)] [--muted-foreground:rgba(9,9,11,0.52)] sm:text-base dark:[--foreground:rgba(255,255,255,0.96)] dark:[--muted-foreground:rgba(255,255,255,0.58)]"
+            className="mt-4 max-w-md text-pretty text-sm leading-relaxed font-normal [--foreground:rgba(9,9,11,0.92)] [--muted-foreground:rgba(9,9,11,0.52)] sm:mt-5 sm:text-base dark:[--foreground:rgba(255,255,255,0.96)] dark:[--muted-foreground:rgba(255,255,255,0.58)]"
           >
             {subtitle}
           </TextShimmer>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex w-full flex-wrap items-center gap-2.5 sm:mt-8 sm:w-auto sm:gap-3">
             <Link
               href={`/${locale}/docs/components/button`}
               className="inline-flex h-10 items-center justify-center rounded-md bg-zinc-950 px-5 text-sm font-medium text-white transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98] dark:bg-white dark:text-zinc-950"
@@ -105,6 +105,7 @@ export function AbyssHero({
               locale={locale}
               copiedLabel={copiedLabel}
               variant="hero-adaptive"
+              className="max-w-full"
             />
           </div>
         </div>
