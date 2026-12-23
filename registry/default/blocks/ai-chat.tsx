@@ -31,6 +31,10 @@ import AI_Prompt, {
   type PromptCommand,
   type PromptModel,
 } from "@/registry/default/blocks/ai-prompt";
+import {
+  ScrollAreaPrimitive,
+  ScrollBar,
+} from "@/registry/default/ui/scroll-area";
 
 export interface ChatMessage {
   /** Stable across renders, e.g. the AI SDK message id. */
@@ -358,72 +362,79 @@ export default function AIChat({
           </div>
         ) : null}
 
-        {/* Thread viewport */}
+        {/* Thread viewport — @dive/scroll-area floating scrollbar */}
         <div className="relative flex min-h-0 flex-1 flex-col">
-          <div
-            className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain [mask-image:linear-gradient(to_bottom,black_calc(100%-20px),transparent)] [scrollbar-width:thin]"
-            onScroll={check}
-            ref={viewport}
-          >
-            <div className="flex flex-col gap-6 px-4 pt-5 pb-6" ref={content}>
-              {turns.map((turn, i) => {
-                const isLast = i === turns.length - 1;
-                const fill =
-                  isLast && pinned === turn[0].id && viewportHeight > 0;
-                return (
-                  <div
-                    className="flex flex-col gap-4"
-                    key={turn[0].id}
-                    ref={isLast ? lastTurn : undefined}
-                    style={
-                      fill
-                        ? { minHeight: viewportHeight - PAD - 24 }
-                        : undefined
-                    }
-                  >
-                    {turn.map((message) =>
-                      message.role === "user" ? (
-                        <UserBubble
-                          fresh={pinned === message.id}
-                          key={message.id}
-                          text={message.text}
-                        />
-                      ) : (
-                        <Reply
-                          index={i + 1}
-                          isLatest={message.id === lastReply?.id}
-                          key={message.id}
-                          message={message}
-                          onFeedback={onFeedback}
-                          onRetry={
-                            responding || message.id !== lastReply?.id
-                              ? undefined
-                              : retry
-                          }
-                          streaming={message.id === streamingId}
-                        />
-                      ),
-                    )}
-                    {isLast && waiting ? <Thinking /> : null}
-                    {isLast && status === "error" ? (
-                      <p className="flex items-center gap-2 text-[13px] text-destructive">
-                        Something went wrong.
-                        {lastReply ? (
-                          <button
-                            className="rounded-md px-2 py-0.5 font-medium underline-offset-2 outline-hidden hover:underline focus-visible:ring-2 focus-visible:ring-ring"
-                            onClick={() => retry(lastReply.id)}
-                            type="button"
-                          >
-                            Retry
-                          </button>
-                        ) : null}
-                      </p>
-                    ) : null}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+          <ScrollAreaPrimitive.Root className="relative min-h-0 flex-1">
+            <ScrollAreaPrimitive.Viewport
+              className="h-full overscroll-contain outline-none [mask-image:linear-gradient(to_bottom,black_calc(100%-20px),transparent)]"
+              onScroll={check}
+              ref={viewport}
+            >
+              <ScrollAreaPrimitive.Content
+                className="flex flex-col gap-6 px-4 pt-5 pb-6"
+                ref={content}
+                style={{ minWidth: 0 }}
+              >
+                {turns.map((turn, i) => {
+                  const isLast = i === turns.length - 1;
+                  const fill =
+                    isLast && pinned === turn[0].id && viewportHeight > 0;
+                  return (
+                    <div
+                      className="flex flex-col gap-4"
+                      key={turn[0].id}
+                      ref={isLast ? lastTurn : undefined}
+                      style={
+                        fill
+                          ? { minHeight: viewportHeight - PAD - 24 }
+                          : undefined
+                      }
+                    >
+                      {turn.map((message) =>
+                        message.role === "user" ? (
+                          <UserBubble
+                            fresh={pinned === message.id}
+                            key={message.id}
+                            text={message.text}
+                          />
+                        ) : (
+                          <Reply
+                            index={i + 1}
+                            isLatest={message.id === lastReply?.id}
+                            key={message.id}
+                            message={message}
+                            onFeedback={onFeedback}
+                            onRetry={
+                              responding || message.id !== lastReply?.id
+                                ? undefined
+                                : retry
+                            }
+                            streaming={message.id === streamingId}
+                          />
+                        ),
+                      )}
+                      {isLast && waiting ? <Thinking /> : null}
+                      {isLast && status === "error" ? (
+                        <p className="flex items-center gap-2 text-[13px] text-destructive">
+                          Something went wrong.
+                          {lastReply ? (
+                            <button
+                              className="rounded-md px-2 py-0.5 font-medium underline-offset-2 outline-hidden hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                              onClick={() => retry(lastReply.id)}
+                              type="button"
+                            >
+                              Retry
+                            </button>
+                          ) : null}
+                        </p>
+                      ) : null}
+                    </div>
+                  );
+                })}
+              </ScrollAreaPrimitive.Content>
+            </ScrollAreaPrimitive.Viewport>
+            <ScrollBar orientation="vertical" />
+          </ScrollAreaPrimitive.Root>
 
           <JumpPill
             onClick={toBottom}

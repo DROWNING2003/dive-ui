@@ -2247,6 +2247,7 @@
       ],
       "registryDependencies": [
         "@dive/ai-prompt",
+        "@dive/scroll-area",
         "@dive/utils"
       ],
       "files": [
