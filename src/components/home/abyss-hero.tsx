@@ -5,6 +5,9 @@ import * as React from "react";
 import { HeroCliPill } from "@/components/home/hero-cli-pill";
 import type { Locale } from "@/lib/i18n";
 import { TextShimmer } from "@/registry/default/blocks/text-shimmer";
+import TypewriterTitle from "@/registry/default/blocks/type-writer";
+
+const HERO_TITLE_SEQUENCES = [{ text: "DIVE", deleteAfter: false }];
 
 interface AbyssHeroProps {
   locale: Locale;
@@ -73,18 +76,24 @@ export function AbyssHero({
       {/* Left-aligned editorial poster block */}
       <div className="mx-auto w-full max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
         <div className="flex max-w-lg flex-col items-start">
-          <TextShimmer
+          <TypewriterTitle
             as="h1"
-            duration={5.5}
-            spread={22}
-            className="font-[family-name:var(--font-display)] text-[clamp(5rem,3.4rem+6.5vw,8rem)] leading-[0.88] font-light tracking-[0.12em] [--foreground:rgba(255,255,255,0.98)] [--muted-foreground:rgba(255,255,255,0.56)]"
-          >
-            DIVE
-          </TextShimmer>
+            sequences={HERO_TITLE_SEQUENCES}
+            autoLoop={false}
+            typingSpeed={130}
+            startDelay={180}
+            className="w-auto justify-start font-[family-name:var(--font-display)] text-white/95 dark:text-white/95"
+            textClassName="pr-0 text-[clamp(5rem,3.4rem+6.5vw,8rem)] leading-[0.9] font-light tracking-[0.12em]"
+          />
 
-          <p className="mt-5 max-w-md text-pretty text-[15px] leading-relaxed text-white/66 sm:text-base">
+          <TextShimmer
+            as="p"
+            duration={5.5}
+            spread={20}
+            className="mt-5 max-w-md text-pretty text-[15px] leading-relaxed font-normal [--foreground:rgba(255,255,255,0.96)] [--muted-foreground:rgba(255,255,255,0.58)] sm:text-base"
+          >
             {subtitle}
-          </p>
+          </TextShimmer>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
