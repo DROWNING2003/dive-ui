@@ -32,7 +32,7 @@ export function HeroCliPill({
 }: {
   locale?: Locale;
   copiedLabel?: string;
-  variant?: "hero" | "surface";
+  variant?: "hero" | "hero-adaptive" | "surface";
   className?: string;
 }) {
   const [copied, setCopied] = useState(false);
@@ -59,9 +59,12 @@ export function HeroCliPill({
       title={prompt}
       className={cn(
         "group relative inline-flex h-10 cursor-pointer items-center gap-2.5 rounded-md border px-4 font-mono text-xs backdrop-blur-md transition-[transform,border-color,background-color,color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98]",
-        variant === "hero"
-          ? "border-white/16 bg-black/45 text-white/78 hover:border-white/35 hover:bg-black/65 hover:text-white"
-          : "border-border/80 bg-card/70 text-muted-foreground hover:border-foreground/30 hover:bg-card hover:text-foreground",
+        variant === "hero" &&
+          "border-white/16 bg-black/45 text-white/78 hover:border-white/35 hover:bg-black/65 hover:text-white",
+        variant === "hero-adaptive" &&
+          "border-zinc-950/15 bg-white/70 text-zinc-800 hover:border-zinc-950/35 hover:bg-white/90 hover:text-zinc-950 dark:border-white/16 dark:bg-black/45 dark:text-white/78 dark:hover:border-white/35 dark:hover:bg-black/65 dark:hover:text-white",
+        variant === "surface" &&
+          "border-border/80 bg-card/70 text-muted-foreground hover:border-foreground/30 hover:bg-card hover:text-foreground",
         className,
       )}
     >
@@ -69,7 +72,7 @@ export function HeroCliPill({
       <span className="truncate">{copied ? doneLabel : idleLabel}</span>
       <span className="ml-0.5 inline-flex size-4 items-center justify-center">
         {copied ? (
-          <Check className="size-3.5 text-white dark:text-foreground" />
+          <Check className="size-3.5 text-current" />
         ) : (
           <Copy className="size-3.5 opacity-60 transition-opacity group-hover:opacity-100" />
         )}
