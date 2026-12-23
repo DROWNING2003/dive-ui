@@ -226,7 +226,7 @@ export function BentoWall({ lang = "en" }: { lang?: Locale }) {
             {isZh ? "AI 对话与 A2UI 工作区" : "AI Chat & A2UI Workspace"}
           </CardFrameTitle>
           <CardFrameDescription className="font-mono text-xs">
-            @dive/ai-chat · @dive/permission-grant · @dive/option-list
+            @dive/ai-chat · @dive/ai-prompt · A2UI
           </CardFrameDescription>
           <CardFrameAction>
             <Link

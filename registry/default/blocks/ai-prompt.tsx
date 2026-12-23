@@ -89,6 +89,12 @@ interface AIPromptProps {
   onStop?: () => void;
   /** Called with the files picked, dropped or pasted into the prompt. */
   onAttach?: (files: FileList | File[]) => void;
+  /** Optional external responding state when composed inside AIChat. */
+  responding?: boolean;
+  /** Optional initial text value for the prompt. */
+  defaultValue?: string;
+  /** Called whenever the selected model changes. */
+  onModelChange?: (model: string) => void;
   className?: string;
 }
 
@@ -767,16 +773,20 @@ export default function AI_Prompt({
   onSubmit,
   onStop,
   onAttach,
+  responding: respondingProp,
+  defaultValue = "",
+  onModelChange,
   commands = DEFAULT_COMMANDS,
   className,
 }: AIPromptProps) {
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState(defaultValue);
   const [command, setCommand] = useState<PromptCommand | null>(null);
   const [menuIndex, setMenuIndex] = useState(0);
   const [menuDismissed, setMenuDismissed] = useState(false);
   const menuId = useId();
   const [attachments, setAttachments] = useState<PromptAttachment[]>([]);
-  const [responding, setResponding] = useState(false);
+  const [internalResponding, setInternalResponding] = useState(false);
+  const responding = respondingProp ?? internalResponding;
   const [isDragging, setIsDragging] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const nextIdRef = useRef(0);
@@ -802,6 +812,7 @@ export default function AI_Prompt({
   const pickModel = (next: PromptModel) => {
     setEffort(carryEffort(currentModel, next, effort));
     setSelectedModel(next.name);
+    onModelChange?.(next.name);
   };
 
   const addFiles = (files: FileList | File[]) => {
@@ -861,7 +872,9 @@ export default function AI_Prompt({
     setAttachments([]);
     setCommand(null);
     adjustHeight(true);
-    setResponding(true);
+    if (respondingProp === undefined) {
+      setInternalResponding(true);
+    }
     try {
       await (onSubmit
         ? onSubmit(value, selectedModel, {
@@ -874,7 +887,9 @@ export default function AI_Prompt({
     } finally {
       if (abortRef.current === controller) {
         abortRef.current = null;
-        setResponding(false);
+        if (respondingProp === undefined) {
+          setInternalResponding(false);
+        }
       }
     }
   };
@@ -882,7 +897,9 @@ export default function AI_Prompt({
   const stop = () => {
     abortRef.current?.abort();
     abortRef.current = null;
-    setResponding(false);
+    if (respondingProp === undefined) {
+      setInternalResponding(false);
+    }
     onStop?.();
     textareaRef.current?.focus();
   };
@@ -981,10 +998,10 @@ export default function AI_Prompt({
         {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/noNoninteractiveElementInteractions: drop target for files; keyboard users have the attach button */}
         <div
           className={cn(
-            "relative flex flex-col rounded-[18px] bg-white ring-1 ring-black/[0.08] dark:bg-zinc-900 dark:ring-white/10",
+            "relative flex flex-col rounded-[18px] bg-card ring-1 ring-border/80",
             "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_6px_20px_-10px_rgb(0_0_0/0.12)]",
-            "transition-shadow duration-150 has-[textarea:focus-visible]:ring-black/20 dark:has-[textarea:focus-visible]:ring-white/25",
-            isDragging && "ring-blue-500/60 dark:ring-blue-400/60"
+            "transition-shadow duration-150 has-[textarea:focus-visible]:ring-foreground/30",
+            isDragging && "ring-foreground/50"
           )}
           onDragLeave={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
@@ -1071,7 +1088,7 @@ export default function AI_Prompt({
             // shadow-none and md:text-[15px] beat the shadow-xs and
             // md:text-sm of the current shadcn Textarea. Touch screens get 16px so
             // iOS does not zoom into the field on focus.
-            className="min-h-[56px] w-full resize-none rounded-none border-none bg-transparent px-4 pt-3.5 pb-1 text-[15px] text-black leading-relaxed caret-orange-500 shadow-none placeholder:text-black/35 focus-visible:ring-0 focus-visible:ring-offset-0 md:text-[15px] dark:bg-transparent dark:text-white dark:caret-orange-400 dark:placeholder:text-white/35 [@media(pointer:coarse)]:text-base"
+            className="min-h-[56px] w-full resize-none rounded-none border-none bg-transparent px-4 pt-3.5 pb-1 text-[15px] text-foreground leading-relaxed caret-foreground shadow-none placeholder:text-muted-foreground focus-visible:ring-0 focus-visible:ring-offset-0 md:text-[14px] dark:bg-transparent [@media(pointer:coarse)]:text-base"
             id={textareaId}
             onBlur={() => setMenuDismissed(true)}
             onChange={(e) => {
@@ -1145,7 +1162,7 @@ export default function AI_Prompt({
           <div
             aria-hidden="true"
             className={cn(
-              "pointer-events-none absolute inset-0 flex items-center justify-center rounded-[18px] border border-blue-500/50 border-dashed bg-white/85 text-blue-600 text-xs transition-opacity duration-150 dark:bg-zinc-900/85 dark:text-blue-400",
+              "pointer-events-none absolute inset-0 flex items-center justify-center rounded-[18px] border border-foreground/35 border-dashed bg-card/90 text-foreground text-xs transition-opacity duration-150",
               isDragging ? "opacity-100" : "opacity-0"
             )}
           >

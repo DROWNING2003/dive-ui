@@ -2,28 +2,23 @@
 
 /**
  * @author: @drowning
- * @description: AI Chat — monochrome editorial streaming conversation block with model composer & A2UI slot
- * @version: 1.2.0
+ * @description: AI Chat — monochrome editorial streaming conversation block composed with @dive/ai-prompt & A2UI slot
+ * @version: 1.3.0
  * @license: MIT
  * @website: https://dive-ui.top
  * @github: https://github.com/DROWNING2003/dive-ui
  */
 
-import { Menu } from "@base-ui/react/menu";
 import {
   ArrowDown,
-  ArrowUp,
   Check,
-  ChevronDown,
   Copy,
   RotateCcw,
-  SlidersHorizontal,
   ThumbsDown,
   ThumbsUp,
 } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {
-  type KeyboardEvent,
   type ReactNode,
   useCallback,
   useEffect,
@@ -32,6 +27,10 @@ import {
   useState,
 } from "react";
 import { cn } from "@/lib/utils";
+import AI_Prompt, {
+  type PromptCommand,
+  type PromptModel,
+} from "@/registry/default/blocks/ai-prompt";
 
 export interface ChatMessage {
   /** Stable across renders, e.g. the AI SDK message id. */
@@ -41,12 +40,6 @@ export interface ChatMessage {
   text: string;
   /** Optional inline A2UI / generative UI element rendered beneath an assistant reply. */
   ui?: ReactNode;
-}
-
-export interface ChatModelOption {
-  id: string;
-  label: string;
-  meta?: string;
 }
 
 /** The AI SDK's `useChat` status, so it can be passed straight in. */
@@ -59,10 +52,15 @@ export interface AIChatProps {
   messages?: ChatMessage[];
   /** Where the latest reply is. Defaults to "ready". */
   status?: ChatStatus;
-  /** Called with the text (and active model/effort) when the person sends a message. */
+  /** Called when the user submits a message via @dive/ai-prompt. */
   onSend?: (
     text: string,
-    meta?: { model: string; effort: string },
+    meta?: {
+      model: string;
+      effort: string | null;
+      files: File[];
+      command: PromptCommand | null;
+    },
   ) => void;
   /** Called when Stop is pressed while a reply streams. */
   onStop?: () => void;
@@ -70,14 +68,12 @@ export interface AIChatProps {
   onRetry?: (id: string) => void;
   /** Called when a reply is rated, or the rating is taken back (null). */
   onFeedback?: (id: string, value: Feedback) => void;
-  /** Available models shown in the composer selector. Pass [] to hide selector. */
-  models?: ChatModelOption[];
-  /** Initially selected model id. */
+  /** Models forwarded to @dive/ai-prompt. */
+  models?: PromptModel[];
+  /** Default model forwarded to @dive/ai-prompt. */
   defaultModel?: string;
-  /** Effort presets shown in the composer toggle. Pass [] to hide effort control. */
-  efforts?: string[];
-  /** Initially selected effort preset. */
-  defaultEffort?: string;
+  /** Slash commands forwarded to @dive/ai-prompt. */
+  commands?: PromptCommand[];
   /** Optional header label override. Defaults to active model label. Pass "" to hide header. */
   model?: string;
   /** Optional initial messages when running in uncontrolled demo mode. */
@@ -94,15 +90,6 @@ const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const AT_BOTTOM = 8;
 const PAD = 16;
 const WORDS = /(\s+)/;
-
-const DEFAULT_MODELS: ChatModelOption[] = [
-  { id: "claude-sonnet-4", label: "Claude Sonnet 4", meta: "Balanced" },
-  { id: "gpt-5", label: "GPT-5", meta: "Reasoning" },
-  { id: "gemini-2.5-pro", label: "Gemini 2.5 Pro", meta: "Long context" },
-  { id: "deepseek-r1", label: "DeepSeek R1", meta: "Open weights" },
-];
-
-const DEFAULT_EFFORTS = ["Standard", "High"];
 
 const DEMO_HISTORY: ChatMessage[] = [
   {
@@ -134,7 +121,6 @@ const DEMO_REPLIES = [
   "You can also connect your editor or coding agent to https://dive-ui.top/api/mcp to search all 325 components and fetch source code on demand.",
 ];
 
-/** Group messages into turns, each starting with a user prompt. */
 function toTurns(messages: ChatMessage[]) {
   const turns: ChatMessage[][] = [];
   for (const message of messages) {
@@ -148,9 +134,6 @@ function toTurns(messages: ChatMessage[]) {
   return turns;
 }
 
-/**
- * Interactive demo state: streams replies word by word, supports Stop and Retry.
- */
 function useDemoChat(
   active: boolean,
   initialMessages: ChatMessage[],
@@ -161,7 +144,6 @@ function useDemoChat(
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const sent = useRef(0);
 
-  // Keep inline A2UI ReactNodes in sync with parent state updates while preserving appended turns
   useEffect(() => {
     setMessages((prev) => {
       const uiMap = new Map(initialMessages.map((m) => [m.id, m.ui]));
@@ -277,15 +259,14 @@ export default function AIChat({
   onStop,
   onRetry,
   onFeedback,
-  models = DEFAULT_MODELS,
-  defaultModel,
-  efforts = DEFAULT_EFFORTS,
-  defaultEffort,
+  models,
+  defaultModel = "Claude Opus 5.6",
+  commands,
   model: modelHeaderProp,
   initialMessages = DEMO_HISTORY,
   initialDraft = DEMO_DRAFT,
   demoReplies = DEMO_REPLIES,
-  placeholder = "Ask anything...",
+  placeholder = "Ask anything. Type / for commands",
   className,
 }: AIChatProps) {
   const isDemo = messagesProp === undefined;
@@ -294,19 +275,9 @@ export default function AIChat({
   const status = isDemo ? demo.status : (statusProp ?? "ready");
   const responding = status === "submitted" || status === "streaming";
 
-  const [selectedModelId, setSelectedModelId] = useState(
-    () => defaultModel ?? models[0]?.id ?? "dive-agent",
-  );
-  const [effort, setEffort] = useState(
-    () => defaultEffort ?? efforts[0] ?? "Standard",
-  );
-
-  const activeModel =
-    models.find((m) => m.id === selectedModelId) ?? models[0];
+  const [activeModel, setActiveModel] = useState(defaultModel);
   const headerLabel =
-    modelHeaderProp !== undefined
-      ? modelHeaderProp
-      : (activeModel?.label ?? "DIVE · AGENT");
+    modelHeaderProp !== undefined ? modelHeaderProp : activeModel;
 
   const viewport = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
@@ -346,13 +317,6 @@ export default function AIChat({
     el?.scrollTo({ top: el.scrollHeight, behavior: smooth() });
   };
 
-  const send = (text: string) => {
-    if (isDemo) {
-      demo.send(text);
-    } else {
-      onSend?.(text, { model: selectedModelId, effort });
-    }
-  };
   const stop = () => (isDemo ? demo.stop() : onStop?.());
   const retry = (id: string) => (isDemo ? demo.retry(id) : onRetry?.(id));
 
@@ -386,18 +350,11 @@ export default function AIChat({
               />
               <span className="text-foreground/85">{headerLabel}</span>
             </div>
-            <div className="flex items-center gap-2.5 tabular-nums">
-              {efforts.length > 0 ? (
-                <span className="hidden text-muted-foreground/75 sm:inline">
-                  {effort}
-                </span>
-              ) : null}
-              <span>
-                {responding
-                  ? "STREAMING"
-                  : `${String(turns.length).padStart(2, "0")} TURNS`}
-              </span>
-            </div>
+            <span className="tabular-nums">
+              {responding
+                ? "STREAMING"
+                : `${String(turns.length).padStart(2, "0")} TURNS`}
+            </span>
           </div>
         ) : null}
 
@@ -475,19 +432,38 @@ export default function AIChat({
           />
         </div>
 
-        <Composer
-          effort={effort}
-          efforts={efforts}
-          initial={isDemo ? initialDraft : ""}
-          models={models}
-          onEffortChange={setEffort}
-          onModelChange={setSelectedModelId}
-          onSend={send}
-          onStop={stop}
-          placeholder={placeholder}
-          responding={responding}
-          selectedModel={activeModel}
-        />
+        {/* Composed @dive/ai-prompt */}
+        <div className="shrink-0 border-t border-border/50 bg-background/70 px-3 py-2.5">
+          <AI_Prompt
+            className="max-w-none py-0"
+            commands={commands}
+            defaultModel={defaultModel}
+            defaultValue={isDemo ? initialDraft : ""}
+            headerText=""
+            models={models}
+            onModelChange={setActiveModel}
+            onStop={stop}
+            onSubmit={(text, model, options) => {
+              const formatted = options.command
+                ? `/${options.command.label.toLowerCase()} ${text}`.trim()
+                : text.trim() ||
+                  options.files.map((f) => `[${f.name}]`).join(" ");
+              if (!formatted) return;
+              if (isDemo) {
+                demo.send(formatted);
+              } else {
+                onSend?.(formatted, {
+                  model,
+                  effort: options.effort,
+                  files: options.files,
+                  command: options.command,
+                });
+              }
+            }}
+            placeholder={placeholder}
+            responding={responding}
+          />
+        </div>
         <p aria-live="polite" className="sr-only">
           {status === "streaming" ? "Replying" : ""}
         </p>
@@ -873,175 +849,6 @@ function JumpPill({
           </motion.button>
         ) : null}
       </AnimatePresence>
-    </div>
-  );
-}
-
-function Composer({
-  initial,
-  placeholder,
-  responding,
-  models,
-  selectedModel,
-  onModelChange,
-  efforts,
-  effort,
-  onEffortChange,
-  onSend,
-  onStop,
-}: {
-  initial: string;
-  placeholder: string;
-  responding: boolean;
-  models: ChatModelOption[];
-  selectedModel?: ChatModelOption;
-  onModelChange: (id: string) => void;
-  efforts: string[];
-  effort: string;
-  onEffortChange: (value: string) => void;
-  onSend: (text: string) => void;
-  onStop: () => void;
-}) {
-  const [value, setValue] = useState(initial);
-  const ref = useRef<HTMLTextAreaElement>(null);
-  const canSend = value.trim().length > 0 && !responding;
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: re-measure when text changes
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    el.style.height = "0px";
-    el.style.height = `${Math.min(el.scrollHeight, 96)}px`;
-  }, [value]);
-
-  const submit = () => {
-    if (!canSend) return;
-    onSend(value.trim());
-    setValue("");
-  };
-
-  const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (
-      event.key === "Enter" &&
-      !event.shiftKey &&
-      !event.nativeEvent.isComposing
-    ) {
-      event.preventDefault();
-      submit();
-    }
-  };
-
-  const cycleEffort = () => {
-    if (efforts.length < 2) return;
-    const next = efforts[(efforts.indexOf(effort) + 1) % efforts.length];
-    onEffortChange(next);
-  };
-
-  return (
-    <div className="shrink-0 border-t border-border/50 bg-background/70 p-3">
-      <div className="rounded-xl border border-border/75 bg-card/70 transition-[border-color,box-shadow] duration-150 has-[textarea:focus-visible]:border-foreground/30 has-[textarea:focus-visible]:ring-1 has-[textarea:focus-visible]:ring-foreground/15">
-        <div className="px-3.5 pt-2.5 pb-1.5">
-          <textarea
-            aria-label="Message"
-            className="min-h-7 w-full resize-none bg-transparent text-[14px] leading-[22px] text-foreground caret-foreground outline-hidden placeholder:text-muted-foreground"
-            onChange={(e) => setValue(e.target.value)}
-            onKeyDown={onKeyDown}
-            placeholder={placeholder}
-            ref={ref}
-            rows={1}
-            value={value}
-          />
-        </div>
-
-        {/* Unified model & effort toolbar */}
-        <div className="flex items-center justify-between gap-2 px-2 pb-2">
-          <div className="flex items-center gap-1">
-            {models.length > 0 && selectedModel ? (
-              <Menu.Root>
-                <Menu.Trigger className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border border-transparent px-2 font-mono text-[11px] text-muted-foreground outline-hidden transition-colors hover:border-border/60 hover:bg-accent/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:border-border/60 data-[popup-open]:bg-accent/60 data-[popup-open]:text-foreground">
-                  <span className="truncate max-w-[140px]">
-                    {selectedModel.label}
-                  </span>
-                  <ChevronDown className="size-3 opacity-70" />
-                </Menu.Trigger>
-                <Menu.Portal>
-                  <Menu.Positioner align="start" side="top" sideOffset={6}>
-                    <Menu.Popup className="z-50 min-w-48 origin-[var(--transform-origin)] rounded-xl border border-border/80 bg-popover p-1 text-popover-foreground shadow-lg outline-hidden transition-[transform,opacity] duration-150 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0">
-                      {models.map((item) => {
-                        const active = item.id === selectedModel.id;
-                        return (
-                          <Menu.Item
-                            key={item.id}
-                            onClick={() => onModelChange(item.id)}
-                            className="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-2.5 py-1.5 text-xs outline-hidden transition-colors data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"
-                          >
-                            <div className="flex flex-col">
-                              <span className="font-medium text-foreground">
-                                {item.label}
-                              </span>
-                              {item.meta ? (
-                                <span className="font-mono text-[10px] text-muted-foreground">
-                                  {item.meta}
-                                </span>
-                              ) : null}
-                            </div>
-                            {active ? (
-                              <Check className="size-3.5 text-foreground" />
-                            ) : null}
-                          </Menu.Item>
-                        );
-                      })}
-                    </Menu.Popup>
-                  </Menu.Positioner>
-                </Menu.Portal>
-              </Menu.Root>
-            ) : null}
-
-            {efforts.length > 0 ? (
-              <button
-                type="button"
-                onClick={cycleEffort}
-                className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border border-transparent px-2 font-mono text-[11px] text-muted-foreground outline-hidden transition-colors hover:border-border/60 hover:bg-accent/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <SlidersHorizontal className="size-3 opacity-75" />
-                <span>{effort}</span>
-              </button>
-            ) : null}
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <span
-              aria-hidden="true"
-              className={cn(
-                "hidden h-[18px] items-center rounded border border-border/70 bg-secondary/70 px-1.5 font-mono text-[10px] text-muted-foreground transition-opacity duration-150 sm:flex [@media(pointer:coarse)]:hidden",
-                canSend ? "opacity-100" : "opacity-0",
-              )}
-            >
-              ↵
-            </span>
-            <button
-              aria-label={responding ? "Stop response" : "Send message"}
-              className={cn(
-                "relative size-7 shrink-0 cursor-pointer rounded-lg",
-                "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
-                "transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96]",
-                responding || canSend
-                  ? "bg-foreground text-background hover:opacity-90"
-                  : "bg-secondary text-muted-foreground/50",
-              )}
-              disabled={!(responding || canSend)}
-              onClick={responding ? onStop : submit}
-              type="button"
-            >
-              <Swap
-                active={responding}
-                off={<ArrowUp className="size-3.5" strokeWidth={2.25} />}
-                on={<span className="size-2 rounded-[2px] bg-current" />}
-              />
-            </button>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

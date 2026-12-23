@@ -2246,6 +2246,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "@dive/ai-prompt",
         "@dive/utils"
       ],
       "files": [
