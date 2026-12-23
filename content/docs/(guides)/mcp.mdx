@@ -1,0 +1,72 @@
+---
+title: MCP & AI Agents
+description: Connect Claude Code, Cursor, Antigravity, and coding agents directly to Dive UI via MCP, .mdx endpoints, and llms.txt.
+---
+
+Dive UI is built from the ground up to be **Agent-Native**, giving AI coding assistants direct, zero-hallucination access to all 234 registry items, TypeScript source code, and Base UI composition rules.
+
+## 1. Dive UI MCP Server
+
+Dive UI ships both a **Remote Streamable HTTP MCP endpoint** (`/api/mcp`) and a **Local Stdio MCP server** (`mcp/index.mjs`).
+
+### Option A: Remote HTTP MCP (Recommended once deployed)
+
+Add `/api/mcp` to your IDE or agent's MCP configuration (`mcp_config.json` / `.cursor/mcp.json`):
+
+```json title="mcp_config.json"
+{
+  "mcpServers": {
+    "dive-ui": {
+      "url": "https://dive-ui.top/api/mcp"
+    }
+  }
+}
+```
+
+### Option B: Local Stdio MCP
+
+Run directly from a local clone of the `dive` repository:
+
+```json title="mcp_config.json"
+{
+  "mcpServers": {
+    "dive-ui": {
+      "command": "node",
+      "args": ["/absolute/path/to/dive/mcp/index.mjs"]
+    }
+  }
+}
+```
+
+### Available MCP Tools
+
+| Tool | Purpose |
+| --- | --- |
+| `list_components` | List all 234 `@dive/*` items or filter by category (`ui`, `ai`, `blocks`, `hooks`, `lib`, `style`). |
+| `search_components` | Keyword search across component names, descriptions, and npm dependencies. |
+| `get_component` | Fetch complete TypeScript source code, usage demo, dependencies, and `shadcn add` install command. |
+| `get_project_setup` | Fetch `components.json` namespace config, Tailwind CSS v4 tokens, `isolation: isolate`, and Base UI `render` prop conventions. |
+
+---
+
+## 2. Raw `.mdx` URLs & Markdown Content Negotiation
+
+Every documentation page supports two agent-friendly retrieval modes:
+
+1. **Append `.mdx` (or `.md`) to any doc URL**:
+   - `/en/docs/components/button.mdx`
+   - `/en/docs/ai/ai-plan.mdx`
+   - `/en/docs/blocks/data-grid.mdx`
+2. **Send `Accept: text/markdown`** on any documentation request:
+   ```bash
+   curl -H "Accept: text/markdown" https://dive-ui.top/en/docs/components/button
+   ```
+
+Unlike plain prose dumps, Dive UI's `.mdx` responses **inline the complete TypeScript source code** from `registry/default/` alongside exact `dependencies` and `registryDependencies`.
+
+---
+
+## 3. `llms.txt` & `llms-full.txt`
+
+- **`/llms.txt`** (and **`/.well-known/llms.txt`**): Structured index of all documentation `.mdx` URLs, `/api/mcp` endpoint, and all 234 `/r/<name>.json` registry artifacts.
+- **`/llms-full.txt`**: Complete single-file Markdown corpus containing documentation and full component source code across the entire library.

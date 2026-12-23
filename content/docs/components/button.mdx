@@ -1,0 +1,30 @@
+---
+title: Button
+description: Polymorphic button primitive built on Base UI useRender and class-variance-authority.
+---
+
+<ComponentPreview name="button" />
+
+## Installation
+
+<InstallCommand name="@dive/button" />
+
+## Usage
+
+```tsx
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-3">
+      <Button>Primary Action</Button>
+      <Button variant="outline" render={<Link href="/docs">Read Docs</Link>} />
+    </div>
+  );
+}
+```
+
+## Polymorphic Composition
+
+`Button` uses `@base-ui/react/use-render` under the hood. Pass any React element to the `render` prop to render a link or custom element while merging classes, event handlers, and refs.

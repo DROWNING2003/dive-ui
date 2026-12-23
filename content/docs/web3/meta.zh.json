@@ -1,0 +1,26 @@
+{
+  "title": "Web3 组件",
+  "description": "钱包连接、链上身份、代币行情与多链兑换",
+  "root": true,
+  "pages": [
+    "index",
+    "---钱包与链上身份---",
+    "connect-wallet",
+    "wallet-button",
+    "connector-list",
+    "address-identity",
+    "address-display",
+    "chain-select",
+    "---代币与行情展示---",
+    "token-logo",
+    "network-logo",
+    "token-stack",
+    "token-price",
+    "token-balance",
+    "asset-row",
+    "---交易与金额输入---",
+    "amount-input",
+    "asset-input",
+    "token-swap"
+  ]
+}

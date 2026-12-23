@@ -1,0 +1,11 @@
+{
+  "title": "快速开始",
+  "description": "简介、安装接入与 MCP",
+  "root": true,
+  "pages": [
+    "---快速开始---",
+    "index",
+    "installation",
+    "mcp"
+  ]
+}

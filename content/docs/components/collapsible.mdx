@@ -1,0 +1,38 @@
+---
+title: Collapsible
+description: Smooth height-animated collapsible panel built on @base-ui/react/collapsible.
+---
+
+<ComponentPreview name="collapsible" />
+
+## Installation
+
+<InstallCommand name="@dive/collapsible" />
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+
+export function Example() {
+  return (
+    <Collapsible defaultOpen>
+      <CollapsibleTrigger render={<Button variant="outline">Toggle</Button>} />
+      <CollapsiblePanel>
+        <div className="pt-3 text-sm text-muted-foreground">
+          Smoothly animated with --collapsible-panel-height.
+        </div>
+      </CollapsiblePanel>
+    </Collapsible>
+  );
+}
+```
+
+## Transitions
+
+`CollapsiblePanel` animates height smoothly via `--collapsible-panel-height` together with `data-[starting-style]` and `data-[ending-style]`.

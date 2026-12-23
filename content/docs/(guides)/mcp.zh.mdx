@@ -1,0 +1,72 @@
+---
+title: MCP 与 Agent 接入
+description: 通过官方 MCP Server、.mdx 原文接口与 llms.txt，让 Cursor、Claude Code、Antigravity 等编码智能体零幻觉调用 Dive UI。
+---
+
+Dive UI 原生面向 **AI Coding Agent** 设计，内置 **MCP Server**、**Markdown 内容协商（Content Negotiation）** 与 **`llms.txt` 全量知识导出**，让智能体可以直接检索全部 234 个注册表条目、读取完整 TypeScript 源码并自动生成符合 Base UI 规范的代码。
+
+## 1. Dive UI 官方 MCP Server
+
+仓库同时内置了 **远程 Streamable HTTP MCP 接口**（`/api/mcp`）与 **本地 Stdio MCP 服务**（`mcp/index.mjs`）。
+
+### 方式 A：远程 HTTP MCP（部署后推荐）
+
+在 Cursor、Claude Code、Antigravity 或 Windsurf 的 `mcp_config.json` 中添加：
+
+```json title="mcp_config.json"
+{
+  "mcpServers": {
+    "dive-ui": {
+      "url": "https://dive-ui.top/api/mcp"
+    }
+  }
+}
+```
+
+### 方式 B：本地 Stdio MCP（本地开发直连）
+
+直接指向本机仓库内的 `mcp/index.mjs`（零额外运行时依赖）：
+
+```json title="mcp_config.json"
+{
+  "mcpServers": {
+    "dive-ui": {
+      "command": "node",
+      "args": ["/Users/your-name/path/to/dive/mcp/index.mjs"]
+    }
+  }
+}
+```
+
+### MCP 提供的工具列表
+
+| 工具名 | 功能说明 |
+| --- | --- |
+| `list_components` | 按分类（`ui` / `ai` / `blocks` / `hooks` / `lib` / `style`）列出全部 234 个 `@dive/*` 条目。 |
+| `search_components` | 按关键词检索组件名、描述与外部 npm 依赖。 |
+| `get_component` | 获取指定组件的**完整 TypeScript 源码**、交互示例、内外依赖清单与 `shadcn add` 安装命令。 |
+| `get_project_setup` | 获取下游 `components.json` 配置、Tailwind CSS v4 变量、根容器 `isolation: isolate` 与 Base UI `render` prop 规范。 |
+
+---
+
+## 2. `.mdx` 后缀直读与 `Accept: text/markdown` 内容协商
+
+任一文档页面均支持两种无 HTML 噪音的纯 Markdown 拉取方式（响应内已**自动内联 `registry/default/` 下的真实组件源码与依赖元数据**）：
+
+1. **在任意文档 URL 末尾直接加上 `.mdx` 或 `.md`**：
+   - `/zh/docs/components/button.mdx`
+   - `/zh/docs/ai/ai-plan.mdx`
+   - `/zh/docs/blocks/data-grid.mdx`
+2. **发送 `Accept: text/markdown` 请求头**：
+   ```bash
+   curl -H "Accept: text/markdown" https://dive-ui.top/zh/docs/components/button
+   ```
+
+每个文档页标题下方也内置了 **「复制 Markdown（含源码）」**、**`.mdx` 原文链接** 与 **「在 Claude 中打开」** 快捷操作栏。
+
+---
+
+## 3. `llms.txt` 与 `llms-full.txt`
+
+- **`/llms.txt`**（兼容 **`/.well-known/llms.txt`**）：结构化索引全部文档 `.mdx` 地址、`/api/mcp` 入口及 234 个 `/r/<name>.json` 组件分发源。
+- **`/llms-full.txt`**：单文件导出全库完整文档与组件源码语料。

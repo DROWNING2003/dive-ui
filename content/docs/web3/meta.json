@@ -1,0 +1,26 @@
+{
+  "title": "Web3",
+  "description": "Wallet, identity, tokens, and swap UI",
+  "root": true,
+  "pages": [
+    "index",
+    "---Wallet & Identity---",
+    "connect-wallet",
+    "wallet-button",
+    "connector-list",
+    "address-identity",
+    "address-display",
+    "chain-select",
+    "---Tokens & Market---",
+    "token-logo",
+    "network-logo",
+    "token-stack",
+    "token-price",
+    "token-balance",
+    "asset-row",
+    "---Inputs & Swap---",
+    "amount-input",
+    "asset-input",
+    "token-swap"
+  ]
+}

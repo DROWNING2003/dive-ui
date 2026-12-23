@@ -1,0 +1,70 @@
+---
+title: 安装与接入
+description: 在你的前端仓库中配置 @dive 命名空间，通过 shadcn CLI 直接拉取 Dive UI 组件源码。
+---
+
+## 1. 在 `components.json` 中配置 `@dive`
+
+在下游项目的根目录 `components.json` 中添加 `registries` 字段：
+
+```json title="components.json"
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-nova",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/app/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "iconLibrary": "lucide",
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  },
+  "registries": {
+    "@dive": "https://dive-ui.top/r/{name}.json"
+  }
+}
+```
+
+如果部署在私有内网或需要 Token 鉴权，可通过环境变量注入请求头：
+
+```json title="components.json"
+{
+  "registries": {
+    "@dive": {
+      "url": "https://dive-ui.internal.example.com/r/{name}.json",
+      "headers": {
+        "Authorization": "Bearer ${DIVE_REGISTRY_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+## 2. 为根布局容器加上 `isolation: isolate`
+
+Base UI 浮层依赖独立的层叠上下文，避免与页面元素发生 `z-index` 冲突：
+
+```tsx title="src/app/layout.tsx"
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="zh" suppressHydrationWarning>
+      <body>
+        <div className="isolate flex min-h-screen flex-col">{children}</div>
+      </body>
+    </html>
+  );
+}
+```
+
+## 3. 安装主题变量与基础组件
+
+<InstallCommand name="@dive/dive-theme" />
+<InstallCommand name="@dive/button" />

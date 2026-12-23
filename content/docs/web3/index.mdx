@@ -1,0 +1,12 @@
+---
+title: Web3 Overview
+description: Onchain identity, wallet connection, token marks, pricing, and multichain swap components built on Base UI and viem.
+---
+
+The **Web3** collection provides composable interface components for EVM and multichain applications — covering wallet connection, ENS & Basename identity, chain selection, token logos & stacks, decimal-safe amount inputs, and swap flows.
+
+## Design Principles
+
+1. **Presentational first**: Components like `ConnectWalletView`, `WalletButton`, `ConnectorList`, `ChainSelect`, `AssetInput`, `AssetRow`, and `TokenSwap` accept plain data and callbacks so they work with `wagmi`, custom wallet SDKs, or mock state.
+2. **Configurable chain & icon seams**: Chain metadata (`@dive/onchain-config`) and token/network icons (`@dive/crypto-icons`) live in standalone registry modules you own and customize directly.
+3. **Decimal-exact inputs**: `AmountInput` and `AssetInput` validate fractional precision as strings without IEEE-754 floating-point rounding.

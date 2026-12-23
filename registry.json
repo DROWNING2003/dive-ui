@@ -1,0 +1,6354 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "dive-ui",
+  "homepage": "https://dive-ui.top",
+  "items": [
+    {
+      "name": "ai-collapsible-root",
+      "type": "registry:lib",
+      "title": "AI Collapsible Root",
+      "description": "Dive UI utility module: AI Collapsible Root.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/lib/ai-collapsible-root.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "ai-duration",
+      "type": "registry:lib",
+      "title": "AI Duration",
+      "description": "Dive UI utility module: AI Duration.",
+      "registryDependencies": [
+        "@dive/ai-range"
+      ],
+      "files": [
+        {
+          "path": "registry/default/lib/ai-duration.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "ai-href",
+      "type": "registry:lib",
+      "title": "AI Href",
+      "description": "Dive UI utility module: AI Href.",
+      "files": [
+        {
+          "path": "registry/default/lib/ai-href.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "ai-portal-container",
+      "type": "registry:lib",
+      "title": "AI Portal Container",
+      "description": "Dive UI utility module: AI Portal Container.",
+      "files": [
+        {
+          "path": "registry/default/lib/ai-portal-container.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "ai-range",
+      "type": "registry:lib",
+      "title": "AI Range",
+      "description": "Dive UI utility module: AI Range.",
+      "files": [
+        {
+          "path": "registry/default/lib/ai-range.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "ai-receipt-focus",
+      "type": "registry:lib",
+      "title": "AI Receipt Focus",
+      "description": "Dive UI utility module: AI Receipt Focus.",
+      "registryDependencies": [
+        "@dive/ai-surfaces"
+      ],
+      "files": [
+        {
+          "path": "registry/default/lib/ai-receipt-focus.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "ai-surfaces",
+      "type": "registry:lib",
+      "title": "AI Surfaces",
+      "description": "Dive UI utility module: AI Surfaces.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/lib/ai-surfaces.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "ai-tokens",
+      "type": "registry:lib",
+      "title": "AI Tokens",
+      "description": "Dive UI utility module: AI Tokens.",
+      "files": [
+        {
+          "path": "registry/default/lib/ai-tokens.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "composer-clipboard",
+      "type": "registry:lib",
+      "title": "Composer Clipboard",
+      "description": "Dive UI utility module: Composer Clipboard.",
+      "files": [
+        {
+          "path": "registry/default/lib/composer-clipboard.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "composer-document",
+      "type": "registry:lib",
+      "title": "Composer Document",
+      "description": "Dive UI utility module: Composer Document.",
+      "registryDependencies": [
+        "@dive/composer-query"
+      ],
+      "files": [
+        {
+          "path": "registry/default/lib/composer-document.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "composer-editor",
+      "type": "registry:lib",
+      "title": "Composer Editor",
+      "description": "Dive UI utility module: Composer Editor.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/use-composer-editor"
+      ],
+      "files": [
+        {
+          "path": "registry/default/lib/composer-editor.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "composer-query",
+      "type": "registry:lib",
+      "title": "Composer Query",
+      "description": "Dive UI utility module: Composer Query.",
+      "files": [
+        {
+          "path": "registry/default/lib/composer-query.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "crypto-icons",
+      "type": "registry:lib",
+      "title": "Crypto Icons",
+      "description": "Dive UI utility module: Crypto Icons.",
+      "dependencies": [
+        "viem"
+      ],
+      "files": [
+        {
+          "path": "registry/default/lib/crypto-icons.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "onchain-config",
+      "type": "registry:lib",
+      "title": "Onchain Config",
+      "description": "Dive UI utility module: Onchain Config.",
+      "dependencies": [
+        "@wagmi/core",
+        "viem"
+      ],
+      "files": [
+        {
+          "path": "registry/default/lib/onchain-config.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "onchain-format",
+      "type": "registry:lib",
+      "title": "Onchain Format",
+      "description": "Dive UI utility module: Onchain Format.",
+      "files": [
+        {
+          "path": "registry/default/lib/onchain-format.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "onchain-resolvers",
+      "type": "registry:lib",
+      "title": "Onchain Resolvers",
+      "description": "Dive UI utility module: Onchain Resolvers.",
+      "dependencies": [
+        "the RPC call failed",
+        "viem"
+      ],
+      "registryDependencies": [
+        "@dive/onchain-config"
+      ],
+      "files": [
+        {
+          "path": "registry/default/lib/onchain-resolvers.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "Tailwind class name merge utility (cn) powered by clsx and tailwind-merge.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/default/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "src/lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "dive-theme",
+      "type": "registry:style",
+      "title": "Dive UI Theme",
+      "description": "Restrained dark-first Tailwind CSS v4 semantic tokens for Dive UI.",
+      "dependencies": [
+        "tw-animate-css"
+      ],
+      "cssVars": {
+        "theme": {
+          "radius-sm": "calc(var(--radius) - 4px)",
+          "radius-md": "calc(var(--radius) - 2px)",
+          "radius-lg": "var(--radius)",
+          "radius-xl": "calc(var(--radius) + 4px)"
+        },
+        "light": {
+          "background": "oklch(0.99 0 0)",
+          "foreground": "oklch(0.14 0.005 260)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.14 0.005 260)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.14 0.005 260)",
+          "primary": "oklch(0.18 0.008 260)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.955 0.004 260)",
+          "secondary-foreground": "oklch(0.2 0.006 260)",
+          "muted": "oklch(0.955 0.004 260)",
+          "muted-foreground": "oklch(0.48 0.01 260)",
+          "accent": "oklch(0.945 0.006 260)",
+          "accent-foreground": "oklch(0.18 0.008 260)",
+          "destructive": "oklch(0.577 0.245 27.325)",
+          "destructive-foreground": "oklch(0.985 0 0)",
+          "border": "oklch(0.9 0.005 260)",
+          "input": "oklch(0.9 0.005 260)",
+          "ring": "oklch(0.62 0.015 260)",
+          "radius": "0.625rem"
+        },
+        "dark": {
+          "background": "oklch(0.125 0.005 260)",
+          "foreground": "oklch(0.96 0.004 260)",
+          "card": "oklch(0.155 0.006 260)",
+          "card-foreground": "oklch(0.96 0.004 260)",
+          "popover": "oklch(0.165 0.006 260)",
+          "popover-foreground": "oklch(0.96 0.004 260)",
+          "primary": "oklch(0.96 0.004 260)",
+          "primary-foreground": "oklch(0.14 0.005 260)",
+          "secondary": "oklch(0.21 0.008 260)",
+          "secondary-foreground": "oklch(0.95 0.004 260)",
+          "muted": "oklch(0.2 0.007 260)",
+          "muted-foreground": "oklch(0.65 0.012 260)",
+          "accent": "oklch(0.22 0.008 260)",
+          "accent-foreground": "oklch(0.96 0.004 260)",
+          "destructive": "oklch(0.65 0.22 25)",
+          "destructive-foreground": "oklch(0.98 0 0)",
+          "border": "oklch(1 0 0 / 10%)",
+          "input": "oklch(1 0 0 / 14%)",
+          "ring": "oklch(0.55 0.02 260)"
+        }
+      },
+      "files": []
+    },
+    {
+      "name": "use-auto-resize-textarea",
+      "type": "registry:hook",
+      "title": "Use Auto Resize Textarea",
+      "description": "React hook: use-auto-resize-textarea.",
+      "files": [
+        {
+          "path": "registry/default/hooks/use-auto-resize-textarea.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-available-connectors",
+      "type": "registry:hook",
+      "title": "Use Available Connectors",
+      "description": "React hook: use-available-connectors.",
+      "dependencies": [
+        "wagmi"
+      ],
+      "files": [
+        {
+          "path": "registry/default/hooks/use-available-connectors.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-composer-editor",
+      "type": "registry:hook",
+      "title": "Use Composer Editor",
+      "description": "React hook: use-composer-editor.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/composer-clipboard",
+        "@dive/composer-document",
+        "@dive/composer-query"
+      ],
+      "files": [
+        {
+          "path": "registry/default/hooks/use-composer-editor.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-controllable-state",
+      "type": "registry:hook",
+      "title": "Use Controllable State",
+      "description": "React hook: use-controllable-state.",
+      "files": [
+        {
+          "path": "registry/default/hooks/use-controllable-state.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-copy-to-clipboard",
+      "type": "registry:hook",
+      "title": "Use Copy To Clipboard",
+      "description": "React hook: use-copy-to-clipboard.",
+      "files": [
+        {
+          "path": "registry/default/hooks/use-copy-to-clipboard.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-media-query",
+      "type": "registry:hook",
+      "title": "Use Media Query",
+      "description": "React hook: use-media-query.",
+      "files": [
+        {
+          "path": "registry/default/hooks/use-media-query.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:hook",
+      "title": "Use Mobile",
+      "description": "React hook: use-mobile.",
+      "files": [
+        {
+          "path": "registry/default/hooks/use-mobile.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Accordion component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "Alert Dialog component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Alert component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "Aspect Ratio component built on @base-ui/react and Tailwind CSS v4.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "Autocomplete component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/input",
+        "@dive/scroll-area",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/autocomplete.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Avatar component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Badge component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Breadcrumb component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Button Group component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@dive/separator",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Button component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@dive/spinner",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Calendar component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@daypicker/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Card component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Carousel component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "embla-carousel-react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Chart component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-group",
+      "type": "registry:ui",
+      "title": "Checkbox Group",
+      "description": "Checkbox Group component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/checkbox-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Checkbox component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Code Block component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Collapsible component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "Color Picker component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/dropdown-menu",
+        "@dive/input-group",
+        "@dive/popover",
+        "@dive/separator",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Combobox component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/input",
+        "@dive/scroll-area",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "Command component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/autocomplete",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "composer",
+      "type": "registry:ui",
+      "title": "Composer",
+      "description": "Composer component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/composer-editor",
+        "@dive/scroll-area",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/composer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Context Menu component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-selector",
+      "type": "registry:ui",
+      "title": "Date Selector",
+      "description": "Date Selector component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "date-fns",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/calendar",
+        "@dive/input",
+        "@dive/scroll-area",
+        "@dive/tabs",
+        "@dive/use-mobile",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/date-selector.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Dialog component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/scroll-area",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "direction",
+      "type": "registry:ui",
+      "title": "Direction",
+      "description": "Direction component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/direction.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Drawer component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/scroll-area",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Dropdown Menu component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "emoji-picker",
+      "type": "registry:ui",
+      "title": "Emoji Picker",
+      "description": "Emoji Picker component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/dropdown-menu",
+        "@dive/empty",
+        "@dive/input-group",
+        "@dive/popover",
+        "@dive/skeleton",
+        "@dive/tabs",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/emoji-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Empty component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Field component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fieldset",
+      "type": "registry:ui",
+      "title": "Fieldset",
+      "description": "Fieldset component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/fieldset.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-type",
+      "type": "registry:ui",
+      "title": "File Type",
+      "description": "File Type component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/file-type.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Form component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "frame",
+      "type": "registry:ui",
+      "title": "Frame",
+      "description": "Frame component built on @base-ui/react and Tailwind CSS v4.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/frame.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "group",
+      "type": "registry:ui",
+      "title": "Group",
+      "description": "Group component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@dive/separator",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "Hover Card component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icon-stack",
+      "type": "registry:ui",
+      "title": "Icon Stack",
+      "description": "Icon Stack component built on @base-ui/react and Tailwind CSS v4.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/icon-stack.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icon-tile",
+      "type": "registry:ui",
+      "title": "Icon Tile",
+      "description": "Icon Tile component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/icon-tile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Input Group component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/input",
+        "@dive/textarea",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "Input OTP component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "input-otp",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Input component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "Item component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@dive/separator",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kanban",
+      "type": "registry:ui",
+      "title": "Kanban",
+      "description": "Kanban component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "@dnd-kit/core",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/kanban.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Kbd component built on @base-ui/react and Tailwind CSS v4.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Label component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "Menu component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "Menubar component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/dropdown-menu",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "Meter component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "Native Select component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/native-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "Navigation Menu component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "Number Field component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/label",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "otp-field",
+      "type": "registry:ui",
+      "title": "OTP Field",
+      "description": "OTP Field component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/separator",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/otp-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Pagination component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "Phone Input",
+      "description": "Phone Input component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/combobox",
+        "@dive/input",
+        "@dive/scroll-area",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/phone-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Popover component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "preview-card",
+      "type": "registry:ui",
+      "title": "Preview Card",
+      "description": "Preview Card component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/preview-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Progress component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Radio Group component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Rating component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Resizable component built on @base-ui/react and Tailwind CSS v4.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Scroll Area component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scrollspy",
+      "type": "registry:ui",
+      "title": "Scrollspy",
+      "description": "Scrollspy component built on @base-ui/react and Tailwind CSS v4.",
+      "files": [
+        {
+          "path": "registry/default/ui/scrollspy.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "Segmented Control component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Select component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Separator component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Sheet component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/scroll-area",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Sidebar component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/input",
+        "@dive/scroll-area",
+        "@dive/separator",
+        "@dive/sheet",
+        "@dive/skeleton",
+        "@dive/tooltip",
+        "@dive/use-media-query",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "signature-pad",
+      "type": "registry:ui",
+      "title": "Signature Pad",
+      "description": "Signature Pad component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/signature-pad.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Skeleton component built on @base-ui/react and Tailwind CSS v4.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Slider component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner",
+      "description": "Sonner component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes",
+        "sonner"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/sonner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sortable",
+      "type": "registry:ui",
+      "title": "Sortable",
+      "description": "Sortable component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "@dnd-kit/core",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/sortable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Spinner component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Stepper component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Switch component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Table component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabs component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/segmented-control",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Textarea component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time Picker",
+      "description": "Time Picker component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/input-group",
+        "@dive/popover",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/time-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Timeline component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Toast component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Toggle Group component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@dive/separator",
+        "@dive/toggle",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "Toggle component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "Toolbar component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Tooltip component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "description": "Tree component built on @base-ui/react and Tailwind CSS v4.",
+      "dependencies": [
+        "@base-ui/react",
+        "@headless-tree/core",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/tree.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "action-search-bar",
+      "type": "registry:component",
+      "title": "Action Search Bar",
+      "description": "Action Search Bar component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/action-search-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "address-display",
+      "type": "registry:component",
+      "title": "Address Display",
+      "description": "Address Display component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "sonner",
+        "viem"
+      ],
+      "registryDependencies": [
+        "@dive/onchain-config",
+        "@dive/onchain-format",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/address-display.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "address-identity",
+      "type": "registry:component",
+      "title": "Address Identity",
+      "description": "Address Identity component built on Dive UI primitives.",
+      "dependencies": [
+        "viem"
+      ],
+      "registryDependencies": [
+        "@dive/address-display",
+        "@dive/onchain-format",
+        "@dive/onchain-resolvers",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/address-identity.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agent-card",
+      "type": "registry:component",
+      "title": "Agent Card",
+      "description": "Agent Card component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/agent-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agent-status",
+      "type": "registry:component",
+      "title": "Agent Status",
+      "description": "Agent Status component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/agent-status.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-3d-model",
+      "type": "registry:component",
+      "title": "AI 3d Model",
+      "description": "AI 3d Model component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "three"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-3d-model.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-agent-lanes",
+      "type": "registry:component",
+      "title": "AI Agent Lanes",
+      "description": "AI Agent Lanes component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-agent-lanes.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-attachment",
+      "type": "registry:component",
+      "title": "AI Attachment",
+      "description": "AI Attachment component built on Dive UI primitives.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-attachment.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-autocomplete",
+      "type": "registry:component",
+      "title": "AI Autocomplete",
+      "description": "AI Autocomplete component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-autocomplete.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-branches",
+      "type": "registry:component",
+      "title": "AI Branches",
+      "description": "AI Branches component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-branches.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-chat",
+      "type": "registry:component",
+      "title": "AI Chat",
+      "description": "AI Chat component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-chat.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-checkout",
+      "type": "registry:component",
+      "title": "AI Checkout",
+      "description": "AI Checkout component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-checkout.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-checkpoint",
+      "type": "registry:component",
+      "title": "AI Checkpoint",
+      "description": "AI Checkpoint component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-checkpoint.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-citations",
+      "type": "registry:component",
+      "title": "AI Citations",
+      "description": "AI Citations component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-citations.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-code-block",
+      "type": "registry:component",
+      "title": "AI Code Block",
+      "description": "AI Code Block component built on Dive UI primitives.",
+      "dependencies": [
+        "shiki"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-code-block.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-code-run",
+      "type": "registry:component",
+      "title": "AI Code Run",
+      "description": "AI Code Run component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-code-run.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-composer",
+      "type": "registry:component",
+      "title": "AI Composer",
+      "description": "AI Composer component built on Dive UI primitives.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-composer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-connect",
+      "type": "registry:component",
+      "title": "AI Connect",
+      "description": "AI Connect component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-connect.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-context-meter",
+      "type": "registry:component",
+      "title": "AI Context Meter",
+      "description": "AI Context Meter component built on Dive UI primitives.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-context-meter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-diff-review",
+      "type": "registry:component",
+      "title": "AI Diff Review",
+      "description": "AI Diff Review component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-diff-review.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-file-tree",
+      "type": "registry:component",
+      "title": "AI File Tree",
+      "description": "AI File Tree component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-file-tree.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-handoff",
+      "type": "registry:component",
+      "title": "AI Handoff",
+      "description": "AI Handoff component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-handoff.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-inline-edit",
+      "type": "registry:component",
+      "title": "AI Inline Edit",
+      "description": "AI Inline Edit component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-inline-edit.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-input-search",
+      "type": "registry:component",
+      "title": "AI Input Search",
+      "description": "AI Input Search component built on Dive UI primitives.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/textarea",
+        "@dive/use-auto-resize-textarea",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-input-search.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-loading",
+      "type": "registry:component",
+      "title": "AI Loading",
+      "description": "AI Loading component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-loading.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-memory",
+      "type": "registry:component",
+      "title": "AI Memory",
+      "description": "AI Memory component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-memory.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-message-queue",
+      "type": "registry:component",
+      "title": "AI Message Queue",
+      "description": "AI Message Queue component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-message-queue.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-model-selector",
+      "type": "registry:component",
+      "title": "AI Model Selector",
+      "description": "AI Model Selector component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-model-selector.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-music",
+      "type": "registry:component",
+      "title": "AI Music",
+      "description": "AI Music component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-music.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-order-status",
+      "type": "registry:component",
+      "title": "AI Order Status",
+      "description": "AI Order Status component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-order-status.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-plan",
+      "type": "registry:component",
+      "title": "AI Plan",
+      "description": "AI Plan component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-plan.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-post",
+      "type": "registry:component",
+      "title": "AI Post",
+      "description": "AI Post component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-post.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-prompt",
+      "type": "registry:component",
+      "title": "AI Prompt",
+      "description": "AI Prompt component built on Dive UI primitives.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/textarea",
+        "@dive/use-auto-resize-textarea",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-prompt.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-reasoning",
+      "type": "registry:component",
+      "title": "AI Reasoning",
+      "description": "AI Reasoning component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-reasoning.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-redact",
+      "type": "registry:component",
+      "title": "AI Redact",
+      "description": "AI Redact component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-redact.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-schedule",
+      "type": "registry:component",
+      "title": "AI Schedule",
+      "description": "AI Schedule component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-schedule.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-send",
+      "type": "registry:component",
+      "title": "AI Send",
+      "description": "AI Send component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-send.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-sketch",
+      "type": "registry:component",
+      "title": "AI Sketch",
+      "description": "AI Sketch component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "perfect-freehand"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-sketch.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-sources",
+      "type": "registry:component",
+      "title": "AI Sources",
+      "description": "AI Sources component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-sources.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-stack-trace",
+      "type": "registry:component",
+      "title": "AI Stack Trace",
+      "description": "AI Stack Trace component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-stack-trace.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-suggestions",
+      "type": "registry:component",
+      "title": "AI Suggestions",
+      "description": "AI Suggestions component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-suggestions.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-terminal",
+      "type": "registry:component",
+      "title": "AI Terminal",
+      "description": "AI Terminal component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-terminal.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-test-results",
+      "type": "registry:component",
+      "title": "AI Test Results",
+      "description": "AI Test Results component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-test-results.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-text-loading",
+      "type": "registry:component",
+      "title": "AI Text Loading",
+      "description": "AI Text Loading component built on Dive UI primitives.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-text-loading.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-todo",
+      "type": "registry:component",
+      "title": "AI Todo",
+      "description": "AI Todo component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-todo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-token-alternatives",
+      "type": "registry:component",
+      "title": "AI Token Alternatives",
+      "description": "AI Token Alternatives component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-token-alternatives.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-tool-approval",
+      "type": "registry:component",
+      "title": "AI Tool Approval",
+      "description": "AI Tool Approval component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-tool-approval.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-tool-calls",
+      "type": "registry:component",
+      "title": "AI Tool Calls",
+      "description": "AI Tool Calls component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-tool-calls.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-translate",
+      "type": "registry:component",
+      "title": "AI Translate",
+      "description": "AI Translate component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-translate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-upload",
+      "type": "registry:component",
+      "title": "AI Upload",
+      "description": "AI Upload component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-upload.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-vision",
+      "type": "registry:component",
+      "title": "AI Vision",
+      "description": "AI Vision component built on Dive UI primitives.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-vision.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-voice",
+      "type": "registry:component",
+      "title": "AI Voice",
+      "description": "AI Voice component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ai-voice.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "amount-input",
+      "type": "registry:component",
+      "title": "Amount Input",
+      "description": "Amount Input component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/input",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/amount-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "announcement",
+      "type": "registry:component",
+      "title": "Announcement",
+      "description": "Announcement component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/badge",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/announcement.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "artifact-card",
+      "type": "registry:component",
+      "title": "Artifact Card",
+      "description": "Artifact Card component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/artifact-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "asset-input",
+      "type": "registry:component",
+      "title": "Asset Input",
+      "description": "Asset Input component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/amount-input",
+        "@dive/fieldset",
+        "@dive/label",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/asset-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "asset-row",
+      "type": "registry:component",
+      "title": "Asset Row",
+      "description": "Asset Row component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/network-logo",
+        "@dive/onchain-format",
+        "@dive/token-logo",
+        "@dive/token-price",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/asset-row.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "avatar-stack",
+      "type": "registry:component",
+      "title": "Avatar Stack",
+      "description": "Avatar Stack component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/avatar-stack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "background-inbox",
+      "type": "registry:component",
+      "title": "Background Inbox",
+      "description": "Background Inbox component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/background-inbox.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:component",
+      "title": "Banner",
+      "description": "Banner component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/use-controllable-state",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/banner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bento-grid",
+      "type": "registry:component",
+      "title": "Bento Grid",
+      "description": "Bento Grid component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/bento-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "canvas-split",
+      "type": "registry:component",
+      "title": "Canvas Split",
+      "description": "Canvas Split component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/canvas-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "card-flip",
+      "type": "registry:component",
+      "title": "Card Flip",
+      "description": "Card Flip component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/card-flip.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "card-stack",
+      "type": "registry:component",
+      "title": "Card Stack",
+      "description": "Card Stack component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/card-stack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cascader",
+      "type": "registry:component",
+      "title": "Cascader",
+      "description": "Cascader component built on Dive UI primitives.",
+      "dependencies": [
+        "@base-ui/react",
+        "@tanstack/react-virtual",
+        "lucide-react",
+        "not fetched yet"
+      ],
+      "registryDependencies": [
+        "@dive/scroll-area",
+        "@dive/spinner",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/cascader/cascader-async.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/cascader/cascader-columns.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/cascader/cascader-context.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/cascader/cascader-footer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/cascader/cascader-i18n.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/cascader/cascader-item.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/cascader/cascader-lib.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/cascader/cascader-nav.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/cascader/cascader-types.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/cascader/cascader-virtual.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/cascader/cascader.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chain-of-thought",
+      "type": "registry:component",
+      "title": "Chain Of Thought",
+      "description": "Chain Of Thought component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/collapsible",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/chain-of-thought.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chain-select",
+      "type": "registry:component",
+      "title": "Chain Select",
+      "description": "Chain Select component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/dropdown-menu",
+        "@dive/network-logo",
+        "@dive/onchain-config",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/chain-select.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chat-container",
+      "type": "registry:component",
+      "title": "Chat Container",
+      "description": "Chat Container component built on Dive UI primitives.",
+      "dependencies": [
+        "use-stick-to-bottom"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/chat-container.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "checkpoint-history",
+      "type": "registry:component",
+      "title": "Checkpoint History",
+      "description": "Checkpoint History component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/checkpoint-history.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "choicebox",
+      "type": "registry:component",
+      "title": "Choicebox",
+      "description": "Choicebox component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/field",
+        "@dive/radio-group",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/choicebox.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "code-diff",
+      "type": "registry:component",
+      "title": "Code Diff",
+      "description": "Code Diff component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/code-diff.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "comparison",
+      "type": "registry:component",
+      "title": "Comparison",
+      "description": "Comparison component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/comparison.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "computer-use",
+      "type": "registry:component",
+      "title": "Computer Use",
+      "description": "Computer Use component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/computer-use.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "confidence-marker",
+      "type": "registry:component",
+      "title": "Confidence Marker",
+      "description": "Confidence Marker component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/confidence-marker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "connect-wallet",
+      "type": "registry:component",
+      "title": "Connect Wallet",
+      "description": "Connect Wallet component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "viem",
+        "wagmi"
+      ],
+      "registryDependencies": [
+        "@dive/address-identity",
+        "@dive/connector-list",
+        "@dive/dropdown-menu",
+        "@dive/use-available-connectors",
+        "@dive/utils",
+        "@dive/wallet-button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/connect-wallet.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "connection-state",
+      "type": "registry:component",
+      "title": "Connection State",
+      "description": "Connection State component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/connection-state.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "connector-list",
+      "type": "registry:component",
+      "title": "Connector List",
+      "description": "Connector List component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/connector-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contribution-graph",
+      "type": "registry:component",
+      "title": "Contribution Graph",
+      "description": "Contribution Graph component built on Dive UI primitives.",
+      "dependencies": [
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/contribution-graph.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "conversation-map",
+      "type": "registry:component",
+      "title": "Conversation Map",
+      "description": "Conversation Map component built on Dive UI primitives.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-portal-container",
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/conversation-map.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "conversation-search",
+      "type": "registry:component",
+      "title": "Conversation Search",
+      "description": "Conversation Search component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/conversation-search.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cost-meter",
+      "type": "registry:component",
+      "title": "Cost Meter",
+      "description": "Cost Meter component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/ai-tokens",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/cost-meter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "credit-card",
+      "type": "registry:component",
+      "title": "Credit Card",
+      "description": "Credit Card component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/credit-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "currency-transfer",
+      "type": "registry:component",
+      "title": "Currency Transfer",
+      "description": "Currency Transfer component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/currency-transfer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cursor",
+      "type": "registry:component",
+      "title": "Cursor",
+      "description": "Cursor component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/cursor.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "data-grid",
+      "type": "registry:component",
+      "title": "Data Grid",
+      "description": "Data Grid component built on Dive UI primitives.",
+      "dependencies": [
+        "@base-ui/react",
+        "@dnd-kit/core",
+        "@dnd-kit/modifiers",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "@tanstack/react-table",
+        "@tanstack/react-virtual",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/badge",
+        "@dive/button",
+        "@dive/checkbox",
+        "@dive/dropdown-menu",
+        "@dive/input",
+        "@dive/popover",
+        "@dive/select",
+        "@dive/separator",
+        "@dive/skeleton",
+        "@dive/spinner",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/data-grid/data-grid-cell-selection.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/data-grid/data-grid-column-filter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/data-grid/data-grid-column-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/data-grid/data-grid-column-visibility.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/data-grid/data-grid-i18n.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/data-grid/data-grid-pagination.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/data-grid/data-grid-scroll-area.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/data-grid/data-grid-table-dnd-rows.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/data-grid/data-grid-table-dnd.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/data-grid/data-grid-table-virtual.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/data-grid/data-grid-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/data-grid/data-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "day-separator",
+      "type": "registry:component",
+      "title": "Day Separator",
+      "description": "Day Separator component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/day-separator.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "deck",
+      "type": "registry:component",
+      "title": "Deck",
+      "description": "Deck component built on Dive UI primitives.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/use-controllable-state",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/deck.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "diagram",
+      "type": "registry:component",
+      "title": "Diagram",
+      "description": "Diagram component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/diagram.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dialog-stack",
+      "type": "registry:component",
+      "title": "Dialog Stack",
+      "description": "Dialog Stack component built on Dive UI primitives.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/use-controllable-state",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/dialog-stack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dive-calendar",
+      "type": "registry:component",
+      "title": "Dive Calendar",
+      "description": "Dive Calendar component built on Dive UI primitives.",
+      "dependencies": [
+        "date-fns",
+        "jotai",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/command",
+        "@dive/popover",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/dive-calendar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dive-code-block",
+      "type": "registry:component",
+      "title": "Dive Code Block",
+      "description": "Dive Code Block component built on Dive UI primitives.",
+      "dependencies": [
+        "@shikijs/transformers",
+        "lucide-react",
+        "shiki"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/select",
+        "@dive/use-controllable-state",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/dive-code-block/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/dive-code-block/server.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dive-code-viewer",
+      "type": "registry:component",
+      "title": "Dive Code Viewer",
+      "description": "Dive Code Viewer component built on Dive UI primitives.",
+      "dependencies": [
+        "shiki"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/dive-code-viewer/code-block-highlight.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/dive-code-viewer/code-block.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dive-color-picker",
+      "type": "registry:component",
+      "title": "Dive Color Picker",
+      "description": "Dive Color Picker component built on Dive UI primitives.",
+      "dependencies": [
+        "@base-ui/react",
+        "color",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/input",
+        "@dive/select",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/dive-color-picker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dive-combobox",
+      "type": "registry:component",
+      "title": "Dive Combobox",
+      "description": "Dive Combobox component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/command",
+        "@dive/popover",
+        "@dive/use-controllable-state",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/dive-combobox.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dive-file-upload",
+      "type": "registry:component",
+      "title": "Dive File Upload",
+      "description": "Dive File Upload component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/dive-file-upload.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dive-gantt",
+      "type": "registry:component",
+      "title": "Dive Gantt",
+      "description": "Dive Gantt component built on Dive UI primitives.",
+      "dependencies": [
+        "@dnd-kit/core",
+        "@dnd-kit/modifiers",
+        "@uidotdev/usehooks",
+        "date-fns",
+        "jotai",
+        "lodash.throttle",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/card",
+        "@dive/context-menu",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/dive-gantt.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dive-kanban",
+      "type": "registry:component",
+      "title": "Dive Kanban",
+      "description": "Dive Kanban component built on Dive UI primitives.",
+      "dependencies": [
+        "@dnd-kit/core",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "tunnel-rat"
+      ],
+      "registryDependencies": [
+        "@dive/card",
+        "@dive/scroll-area",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/dive-kanban.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dive-rating",
+      "type": "registry:component",
+      "title": "Dive Rating",
+      "description": "Dive Rating component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/use-controllable-state",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/dive-rating.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dive-signature-pad",
+      "type": "registry:component",
+      "title": "Dive Signature Pad",
+      "description": "Dive Signature Pad component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/dive-signature-pad.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dive-spinner",
+      "type": "registry:component",
+      "title": "Dive Spinner",
+      "description": "Dive Spinner component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/spinner",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/dive-spinner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dive-table",
+      "type": "registry:component",
+      "title": "Dive Table",
+      "description": "Dive Table component built on Dive UI primitives.",
+      "dependencies": [
+        "@tanstack/react-table",
+        "jotai",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/dropdown-menu",
+        "@dive/table",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/dive-table.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dive-tree",
+      "type": "registry:component",
+      "title": "Dive Tree",
+      "description": "Dive Tree component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/dive-tree.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "document-reference",
+      "type": "registry:component",
+      "title": "Document Reference",
+      "description": "Document Reference component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/document-reference.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "draft-restore",
+      "type": "registry:component",
+      "title": "Draft Restore",
+      "description": "Draft Restore component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/draft-restore.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dropzone",
+      "type": "registry:component",
+      "title": "Dropzone",
+      "description": "Dropzone component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/dropzone.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "edit-message",
+      "type": "registry:component",
+      "title": "Edit Message",
+      "description": "Edit Message component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/edit-message.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "editor",
+      "type": "registry:component",
+      "title": "Editor",
+      "description": "Editor component built on Dive UI primitives.",
+      "dependencies": [
+        "@tiptap/core",
+        "@tiptap/extension-code-block-lowlight",
+        "@tiptap/extension-list",
+        "@tiptap/extension-subscript",
+        "@tiptap/extension-superscript",
+        "@tiptap/extension-table",
+        "@tiptap/extension-text-style",
+        "@tiptap/extension-typography",
+        "@tiptap/extensions",
+        "@tiptap/pm",
+        "@tiptap/react",
+        "@tiptap/starter-kit",
+        "@tiptap/suggestion",
+        "fuse.js",
+        "lowlight",
+        "lucide-react",
+        "tippy.js"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/command",
+        "@dive/dropdown-menu",
+        "@dive/popover",
+        "@dive/separator",
+        "@dive/tooltip",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/editor.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "elicitation-form",
+      "type": "registry:component",
+      "title": "Elicitation Form",
+      "description": "Elicitation Form component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-receipt-focus",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/elicitation-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "error-state",
+      "type": "registry:component",
+      "title": "Error State",
+      "description": "Error State component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/error-state.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar",
+      "type": "registry:component",
+      "title": "Event Calendar",
+      "description": "Event Calendar component built on Dive UI primitives.",
+      "dependencies": [
+        "@base-ui/react",
+        "@date-fns/tz",
+        "date-fns",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/calendar",
+        "@dive/dropdown-menu",
+        "@dive/icon-stack",
+        "@dive/popover",
+        "@dive/scroll-area",
+        "@dive/tooltip",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/event-calendar/event-calendar-agenda-view.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/event-calendar/event-calendar-content.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/event-calendar/event-calendar-dnd.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/event-calendar/event-calendar-event.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/event-calendar/event-calendar-i18n.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/event-calendar/event-calendar-lib.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/event-calendar/event-calendar-month-view.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/event-calendar/event-calendar-nav.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/event-calendar/event-calendar-recurrence.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/event-calendar/event-calendar-resource-view.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/event-calendar/event-calendar-time-grid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/event-calendar/event-calendar-types.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/event-calendar/event-calendar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "feedback-bar",
+      "type": "registry:component",
+      "title": "Feedback Bar",
+      "description": "Feedback Bar component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/feedback-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "feedback-dialog",
+      "type": "registry:component",
+      "title": "Feedback Dialog",
+      "description": "Feedback Dialog component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/feedback-dialog.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:component",
+      "title": "File Upload",
+      "description": "File Upload component built on Dive UI primitives.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/file-upload.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "filters",
+      "type": "registry:component",
+      "title": "Filters",
+      "description": "Filters component built on Dive UI primitives.",
+      "dependencies": [
+        "class-variance-authority",
+        "date-fns",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/button-group",
+        "@dive/cascader",
+        "@dive/dropdown-menu",
+        "@dive/input",
+        "@dive/popover",
+        "@dive/tooltip",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/filters/filters-advanced.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/filters/filters-builder.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/filters/filters-chip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/filters/filters-context.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/filters/filters-date.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/filters/filters-dnd.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/filters/filters-draft.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/filters/filters-editors.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/filters/filters-i18n.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/filters/filters-lib.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/filters/filters-operators.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/filters/filters-query.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/filters/filters-types.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/filters/filters.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flow-graph",
+      "type": "registry:component",
+      "title": "Flow Graph",
+      "description": "Flow Graph component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/flow-graph.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "gantt",
+      "type": "registry:component",
+      "title": "Gantt",
+      "description": "Gantt component built on Dive UI primitives.",
+      "dependencies": [
+        "@base-ui/react",
+        "@date-fns/tz",
+        "date-fns",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/calendar",
+        "@dive/checkbox",
+        "@dive/context-menu",
+        "@dive/dropdown-menu",
+        "@dive/popover",
+        "@dive/scroll-area",
+        "@dive/tooltip",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/gantt/gantt-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/gantt/gantt-dnd.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/gantt/gantt-i18n.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/gantt/gantt-lib.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/gantt/gantt-nav.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/gantt/gantt-recurrence.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/gantt/gantt-types.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/gantt/gantt-view.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/gantt/gantt.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glimpse",
+      "type": "registry:component",
+      "title": "Glimpse",
+      "description": "Glimpse component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/preview-card",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/glimpse/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/glimpse/server.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "guardrail-notice",
+      "type": "registry:component",
+      "title": "Guardrail Notice",
+      "description": "Guardrail Notice component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/guardrail-notice.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:component",
+      "title": "Hold Button",
+      "description": "Hold Button component built on Dive UI primitives.",
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/hold-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "image-crop",
+      "type": "registry:component",
+      "title": "Image Crop",
+      "description": "Image Crop component built on Dive UI primitives.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/image-crop.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "image-gallery",
+      "type": "registry:component",
+      "title": "Image Gallery",
+      "description": "Image Gallery component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-href",
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/dialog",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/image-gallery.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "image-generation",
+      "type": "registry:component",
+      "title": "Image Generation",
+      "description": "Image Generation component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/image-generation.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "image-zoom",
+      "type": "registry:component",
+      "title": "Image Zoom",
+      "description": "Image Zoom component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/image-zoom.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "image",
+      "type": "registry:component",
+      "title": "Image",
+      "description": "Image component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "job-progress",
+      "type": "registry:component",
+      "title": "Job Progress",
+      "description": "Job Progress component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/job-progress.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "jsx-preview",
+      "type": "registry:component",
+      "title": "JSX Preview",
+      "description": "JSX Preview component built on Dive UI primitives.",
+      "files": [
+        {
+          "path": "registry/default/blocks/jsx-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "launcher-bubble",
+      "type": "registry:component",
+      "title": "Launcher Bubble",
+      "description": "Launcher Bubble component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/launcher-bubble.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "type": "registry:component",
+      "title": "List",
+      "description": "List component built on Dive UI primitives.",
+      "dependencies": [
+        "@dnd-kit/core",
+        "@dnd-kit/modifiers"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "loader",
+      "type": "registry:component",
+      "title": "Loader",
+      "description": "Loader component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/loader.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "map-answer",
+      "type": "registry:component",
+      "title": "Map Answer",
+      "description": "Map Answer component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/map-answer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "markdown",
+      "type": "registry:component",
+      "title": "Markdown",
+      "description": "Markdown component built on Dive UI primitives.",
+      "dependencies": [
+        "marked",
+        "remark-breaks",
+        "remark-gfm"
+      ],
+      "registryDependencies": [
+        "@dive/ai-code-block",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/markdown.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:component",
+      "title": "Marquee",
+      "description": "Marquee component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/marquee.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "math-block",
+      "type": "registry:component",
+      "title": "Math Block",
+      "description": "Math Block component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/math-block.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "mcp-server-panel",
+      "type": "registry:component",
+      "title": "Mcp Server Panel",
+      "description": "Mcp Server Panel component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/mcp-server-panel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "message-actions",
+      "type": "registry:component",
+      "title": "Message Actions",
+      "description": "Message Actions component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/message-actions.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "message-timing",
+      "type": "registry:component",
+      "title": "Message Timing",
+      "description": "Message Timing component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/message-timing.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:component",
+      "title": "Message",
+      "description": "Message component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/avatar",
+        "@dive/markdown",
+        "@dive/tooltip",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/message.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metric-card",
+      "type": "registry:component",
+      "title": "Metric Card",
+      "description": "Metric Card component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/metric-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "mini-calendar",
+      "type": "registry:component",
+      "title": "Mini Calendar",
+      "description": "Mini Calendar component built on Dive UI primitives.",
+      "dependencies": [
+        "@base-ui/react",
+        "date-fns",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/use-controllable-state",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/mini-calendar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "morph-popover",
+      "type": "registry:component",
+      "title": "Morph Popover",
+      "description": "Morph Popover component built on Dive UI primitives.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/morph-popover.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "network-logo",
+      "type": "registry:component",
+      "title": "Network Logo",
+      "description": "Network Logo component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/crypto-icons",
+        "@dive/onchain-config",
+        "@dive/tooltip",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/network-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "notification-stack",
+      "type": "registry:component",
+      "title": "Notification Stack",
+      "description": "Notification Stack component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/notification-stack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "onboarding",
+      "type": "registry:component",
+      "title": "Onboarding",
+      "description": "Onboarding component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/onboarding.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "option-list",
+      "type": "registry:component",
+      "title": "Option List",
+      "description": "Option List component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-range",
+        "@dive/ai-receipt-focus",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/option-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "particle-button",
+      "type": "registry:component",
+      "title": "Particle Button",
+      "description": "Particle Button component built on Dive UI primitives.",
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/particle-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "permission-grant",
+      "type": "registry:component",
+      "title": "Permission Grant",
+      "description": "Permission Grant component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-receipt-focus",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/permission-grant.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pill",
+      "type": "registry:component",
+      "title": "Pill",
+      "description": "Pill component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/avatar",
+        "@dive/badge",
+        "@dive/button",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/pill.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "profile-dropdown",
+      "type": "registry:component",
+      "title": "Profile Dropdown",
+      "description": "Profile Dropdown component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/profile-dropdown.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "promise-toast",
+      "type": "registry:component",
+      "title": "Promise Toast",
+      "description": "Promise Toast component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/promise-toast.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:component",
+      "title": "Prompt Input",
+      "description": "Prompt Input component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/textarea",
+        "@dive/tooltip",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/prompt-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "prompt-library",
+      "type": "registry:component",
+      "title": "Prompt Library",
+      "description": "Prompt Library component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/prompt-library.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "prompt-suggestion",
+      "type": "registry:component",
+      "title": "Prompt Suggestion",
+      "description": "Prompt Suggestion component built on Dive UI primitives.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/prompt-suggestion.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "qr-code",
+      "type": "registry:component",
+      "title": "QR Code",
+      "description": "QR Code component built on Dive UI primitives.",
+      "dependencies": [
+        "culori",
+        "qrcode"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/qr-code/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/qr-code/server.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "question-flow",
+      "type": "registry:component",
+      "title": "Question Flow",
+      "description": "Question Flow component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/ai-receipt-focus",
+        "@dive/ai-surfaces",
+        "@dive/option-list",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/question-flow.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "quota-banner",
+      "type": "registry:component",
+      "title": "Quota Banner",
+      "description": "Quota Banner component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/quota-banner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "quote-reply",
+      "type": "registry:component",
+      "title": "Quote Reply",
+      "description": "Quote Reply component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/quote-reply.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "read-aloud",
+      "type": "registry:component",
+      "title": "Read Aloud",
+      "description": "Read Aloud component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/read-aloud.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "reasoning-effort",
+      "type": "registry:component",
+      "title": "Reasoning Effort",
+      "description": "Reasoning Effort component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/reasoning-effort.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "reasoning",
+      "type": "registry:component",
+      "title": "Reasoning",
+      "description": "Reasoning component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/markdown",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/reasoning.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "recommendation-card",
+      "type": "registry:component",
+      "title": "Recommendation Card",
+      "description": "Recommendation Card component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-receipt-focus",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/recommendation-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "reel",
+      "type": "registry:component",
+      "title": "Reel",
+      "description": "Reel component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/progress",
+        "@dive/use-controllable-state",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/reel/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "regenerate-menu",
+      "type": "registry:component",
+      "title": "Regenerate Menu",
+      "description": "Regenerate Menu component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/regenerate-menu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "relative-time",
+      "type": "registry:component",
+      "title": "Relative Time",
+      "description": "Relative Time component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/use-controllable-state",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/relative-time.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "research-report",
+      "type": "registry:component",
+      "title": "Research Report",
+      "description": "Research Report component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/research-report.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "response-stream",
+      "type": "registry:component",
+      "title": "Response Stream",
+      "description": "Response Stream component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/response-stream.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "retrieval-chunks",
+      "type": "registry:component",
+      "title": "Retrieval Chunks",
+      "description": "Retrieval Chunks component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/retrieval-chunks.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "reviewable-diff",
+      "type": "registry:component",
+      "title": "Reviewable Diff",
+      "description": "Reviewable Diff component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/code-diff",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/reviewable-diff.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "run-activity",
+      "type": "registry:component",
+      "title": "Run Activity",
+      "description": "Run Activity component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-collapsible-root",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/run-activity.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sandbox",
+      "type": "registry:component",
+      "title": "Sandbox",
+      "description": "Sandbox component built on Dive UI primitives.",
+      "dependencies": [
+        "@codesandbox/sandpack-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/sandbox.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "save-button",
+      "type": "registry:component",
+      "title": "Save Button",
+      "description": "Save Button component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/save-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "score-breakdown",
+      "type": "registry:component",
+      "title": "Score Breakdown",
+      "description": "Score Breakdown component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/score-breakdown.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scroll-button",
+      "type": "registry:component",
+      "title": "Scroll Button",
+      "description": "Scroll Button component built on Dive UI primitives.",
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react",
+        "use-stick-to-bottom"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/scroll-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "seat-map",
+      "type": "registry:component",
+      "title": "Seat Map",
+      "description": "Seat Map component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/seat-map.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-panel",
+      "type": "registry:component",
+      "title": "Settings Panel",
+      "description": "Settings Panel component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/settings-panel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "shared-conversation",
+      "type": "registry:component",
+      "title": "Shared Conversation",
+      "description": "Shared Conversation component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/shared-conversation.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "slide-to-confirm",
+      "type": "registry:component",
+      "title": "Slide To Confirm",
+      "description": "Slide To Confirm component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/slide-to-confirm.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "smooth-drawer",
+      "type": "registry:component",
+      "title": "Smooth Drawer",
+      "description": "Smooth Drawer component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "vaul"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/smooth-drawer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "smooth-tab",
+      "type": "registry:component",
+      "title": "Smooth Tab",
+      "description": "Smooth Tab component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/smooth-tab.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "snippet",
+      "type": "registry:component",
+      "title": "Snippet",
+      "description": "Snippet component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/tabs",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/snippet.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "source",
+      "type": "registry:component",
+      "title": "Source",
+      "description": "Source component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/preview-card",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/source.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "speaker-identity",
+      "type": "registry:component",
+      "title": "Speaker Identity",
+      "description": "Speaker Identity component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/speaker-identity.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spec-sheet",
+      "type": "registry:component",
+      "title": "Spec Sheet",
+      "description": "Spec Sheet component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/spec-sheet.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "status-island",
+      "type": "registry:component",
+      "title": "Status Island",
+      "description": "Status Island component built on Dive UI primitives.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/status-island.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "type": "registry:component",
+      "title": "Status",
+      "description": "Status component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/badge",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/status.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "steps",
+      "type": "registry:component",
+      "title": "Steps",
+      "description": "Steps component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/collapsible",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/steps.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stopped-run",
+      "type": "registry:component",
+      "title": "Stopped Run",
+      "description": "Stopped Run component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/stopped-run.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stories",
+      "type": "registry:component",
+      "title": "Stories",
+      "description": "Stories component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/avatar",
+        "@dive/carousel",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/stories.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "subagent-list",
+      "type": "registry:component",
+      "title": "Subagent List",
+      "description": "Subagent List component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/subagent-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "system-message",
+      "type": "registry:component",
+      "title": "System Message",
+      "description": "System Message component built on Dive UI primitives.",
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/system-message.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "type": "registry:component",
+      "title": "Tags",
+      "description": "Tags component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/badge",
+        "@dive/button",
+        "@dive/command",
+        "@dive/popover",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/tags.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "task-card",
+      "type": "registry:component",
+      "title": "Task Card",
+      "description": "Task Card component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/task-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "text-shimmer",
+      "type": "registry:component",
+      "title": "Text Shimmer",
+      "description": "Text Shimmer component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/text-shimmer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "theme-switcher",
+      "type": "registry:component",
+      "title": "Theme Switcher",
+      "description": "Theme Switcher component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/use-controllable-state",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/theme-switcher.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "thinking-bar",
+      "type": "registry:component",
+      "title": "Thinking Bar",
+      "description": "Thinking Bar component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/text-shimmer",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/thinking-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "thread-list",
+      "type": "registry:component",
+      "title": "Thread List",
+      "description": "Thread List component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/thread-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "thread-search",
+      "type": "registry:component",
+      "title": "Thread Search",
+      "description": "Thread Search component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/thread-search.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ticker",
+      "type": "registry:component",
+      "title": "Ticker",
+      "description": "Ticker component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/avatar",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/ticker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "token-balance",
+      "type": "registry:component",
+      "title": "Token Balance",
+      "description": "Token Balance component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/onchain-format",
+        "@dive/token-logo",
+        "@dive/token-price",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/token-balance.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "token-logo",
+      "type": "registry:component",
+      "title": "Token Logo",
+      "description": "Token Logo component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/crypto-icons",
+        "@dive/tooltip",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/token-logo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "token-price",
+      "type": "registry:component",
+      "title": "Token Price",
+      "description": "Token Price component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/onchain-format",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/token-price.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "token-stack",
+      "type": "registry:component",
+      "title": "Token Stack",
+      "description": "Token Stack component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/token-logo",
+        "@dive/tooltip",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/token-stack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "token-swap",
+      "type": "registry:component",
+      "title": "Token Swap",
+      "description": "Token Swap component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "viem"
+      ],
+      "registryDependencies": [
+        "@dive/asset-input",
+        "@dive/button",
+        "@dive/chain-select",
+        "@dive/token-logo",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/token-swap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tool-error",
+      "type": "registry:component",
+      "title": "Tool Error",
+      "description": "Tool Error component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/tool-error.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tool-group",
+      "type": "registry:component",
+      "title": "Tool Group",
+      "description": "Tool Group component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/tool-group.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tool-timeline",
+      "type": "registry:component",
+      "title": "Tool Timeline",
+      "description": "Tool Timeline component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-collapsible-root",
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/tool-timeline.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tool",
+      "type": "registry:component",
+      "title": "Tool",
+      "description": "Tool component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/collapsible",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/tool.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "trace-waterfall",
+      "type": "registry:component",
+      "title": "Trace Waterfall",
+      "description": "Trace Waterfall component built on Dive UI primitives.",
+      "registryDependencies": [
+        "@dive/ai-duration",
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/trace-waterfall.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "type-writer",
+      "type": "registry:component",
+      "title": "Type Writer",
+      "description": "Type Writer component built on Dive UI primitives.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/type-writer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "uptime-card",
+      "type": "registry:component",
+      "title": "Uptime Card",
+      "description": "Uptime Card component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/uptime-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "video-player",
+      "type": "registry:component",
+      "title": "Video Player",
+      "description": "Video Player component built on Dive UI primitives.",
+      "dependencies": [
+        "media-chrome"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/video-player.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wallet-button",
+      "type": "registry:component",
+      "title": "Wallet Button",
+      "description": "Wallet Button component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react",
+        "viem"
+      ],
+      "registryDependencies": [
+        "@dive/address-identity",
+        "@dive/network-logo",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/wallet-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "web-preview",
+      "type": "registry:component",
+      "title": "Web Preview",
+      "description": "Web Preview component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/web-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "web-search",
+      "type": "registry:component",
+      "title": "Web Search",
+      "description": "Web Search component built on Dive UI primitives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/ai-range",
+        "@dive/ai-surfaces",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/web-search.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

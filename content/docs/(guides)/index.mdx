@@ -1,0 +1,20 @@
+---
+title: Introduction
+description: Accessible React components powered by Base UI and styled with Tailwind CSS v4.
+---
+
+**Dive UI** is a collection of accessible, composable React components for interfaces and AI applications, built on `@base-ui/react` and Tailwind CSS v4.
+
+- **Accessible primitives**: Powered by Base UI with full keyboard navigation, focus management, and WAI-ARIA support.
+- **Tailwind CSS v4 semantic tokens**: OKLCH color variables designed for clean light and dark themes.
+- **Copy-and-own source**: Install any primitive, hook, or block directly into your repository through the `@dive` registry.
+
+## Design Principles
+
+1. **Explicit composition via `render` prop**: Compose triggers and custom elements cleanly with `<Trigger render={<Button />} />` or `<Button render={<a href="/docs" />} />`.
+2. **State styling**: Style open, active, and transition states with `data-[open]`, `data-[closed]`, `data-[checked]`, `data-[starting-style]`, and `data-[ending-style]`.
+3. **Icons**: Standardized on `lucide-react`.
+
+## Quick Install
+
+<InstallCommand name="@dive/button" />

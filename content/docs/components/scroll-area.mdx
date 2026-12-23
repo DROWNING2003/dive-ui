@@ -1,0 +1,30 @@
+---
+title: Scroll Area
+description: Custom scroll viewport with edge fade masks and auto-hiding scrollbars built on @base-ui/react/scroll-area.
+---
+
+<ComponentPreview name="scroll-area" />
+
+## Installation
+
+<InstallCommand name="@dive/scroll-area" />
+
+## Usage
+
+```tsx
+import { ScrollArea } from "@/components/ui/scroll-area";
+
+export function Example() {
+  return (
+    <ScrollArea scrollFade scrollbarGutter className="h-56 rounded-xl border">
+      <div className="p-4">Scrollable content...</div>
+    </ScrollArea>
+  );
+}
+```
+
+## Props
+
+- `scrollFade`: Applies CSS mask fades along overflowing edges using Base UI's `--scroll-area-overflow-*` custom properties.
+- `scrollbarGutter`: Reserves space for visible scrollbars only when overflow exists (`data-[has-overflow-y]` / `data-[has-overflow-x]`).
+- `overscrollContain`: Prevents scroll chaining when the viewport overflows.

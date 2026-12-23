@@ -1,0 +1,26 @@
+---
+title: Button
+description: 基于 Base UI useRender 与 CVA 变体构建的多态按钮组件。
+---
+
+<ComponentPreview name="button" />
+
+## 安装
+
+<InstallCommand name="@dive/button" />
+
+## 使用示例
+
+```tsx
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-3">
+      <Button>主操作按钮</Button>
+      <Button variant="outline" render={<Link href="/zh/docs">查看文档</Link>} />
+    </div>
+  );
+}
+```

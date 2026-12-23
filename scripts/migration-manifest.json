@@ -1,0 +1,3221 @@
+[
+  {
+    "name": "accordion",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/accordion.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "alert-dialog",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/alert-dialog.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "alert",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/alert.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "autocomplete",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/autocomplete.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "avatar",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/avatar.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "badge",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/badge.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "breadcrumb",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/breadcrumb.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "button",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/button.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "calendar",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/calendar.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "card",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/card.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "checkbox-group",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/checkbox-group.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "checkbox",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/checkbox.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "collapsible",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/collapsible.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "combobox",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/combobox.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "command",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/command.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "composer",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/composer.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "context-menu",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/context-menu.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "dialog",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/dialog.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "drawer",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/drawer.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "empty",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/empty.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "field",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/field.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "fieldset",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/fieldset.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "form",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/form.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "frame",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/frame.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "group",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/group.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "input-group",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/input-group.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "input",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/input.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "kbd",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/kbd.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "label",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/label.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "menu",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/menu.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "meter",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/meter.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "number-field",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/number-field.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "otp-field",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/otp-field.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "pagination",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/pagination.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "popover",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/popover.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "preview-card",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/preview-card.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "progress",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/progress.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "radio-group",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/radio-group.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "scroll-area",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/scroll-area.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "segmented-control",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/segmented-control.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "select",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/select.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "separator",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/separator.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "sheet",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/sheet.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "sidebar",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/sidebar.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "skeleton",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/skeleton.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "slider",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/slider.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "spinner",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/spinner.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "switch",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/switch.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "table",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/table.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "tabs",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/tabs.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "textarea",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/textarea.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "toast",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/toast.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "toggle-group",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/toggle-group.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "toggle",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/toggle.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "toolbar",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/toolbar.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "tooltip",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/ui/tooltip.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "use-composer-editor",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/hooks/use-composer-editor.ts"
+    ],
+    "targetCategory": "hooks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "use-copy-to-clipboard",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/hooks/use-copy-to-clipboard.ts"
+    ],
+    "targetCategory": "hooks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "use-media-query",
+    "sourceRepo": "coss",
+    "sourceFiles": [
+      ".upstream/coss/apps/ui/registry/default/hooks/use-media-query.ts"
+    ],
+    "targetCategory": "hooks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "aspect-ratio",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry/bases/base/ui/aspect-ratio.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "button-group",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry/bases/base/ui/button-group.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "carousel",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry/bases/base/ui/carousel.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "chart",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry/bases/base/ui/chart.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "code-block",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry/bases/base/ui/code-block.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "direction",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry/bases/base/ui/direction.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "dropdown-menu",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry/bases/base/ui/dropdown-menu.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "hover-card",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry/bases/base/ui/hover-card.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "input-otp",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry/bases/base/ui/input-otp.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "item",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry/bases/base/ui/item.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "menubar",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry/bases/base/ui/menubar.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "native-select",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry/bases/base/ui/native-select.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "navigation-menu",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry/bases/base/ui/navigation-menu.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "resizable",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry/bases/base/ui/resizable.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "sonner",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry/bases/base/ui/sonner.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "cascader",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/cascader/cascader-async.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/cascader/cascader-columns.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/cascader/cascader-context.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/cascader/cascader-footer.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/cascader/cascader-i18n.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/cascader/cascader-item.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/cascader/cascader-lib.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/cascader/cascader-nav.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/cascader/cascader-types.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/cascader/cascader-virtual.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/cascader/cascader.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "dive-code-viewer",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/code-block/code-block-highlight.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/code-block/code-block.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "color-picker",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/color-picker.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "data-grid",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/data-grid/data-grid-cell-selection.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/data-grid/data-grid-column-filter.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/data-grid/data-grid-column-header.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/data-grid/data-grid-column-visibility.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/data-grid/data-grid-i18n.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/data-grid/data-grid-pagination.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/data-grid/data-grid-scroll-area.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/data-grid/data-grid-table-dnd-rows.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/data-grid/data-grid-table-dnd.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/data-grid/data-grid-table-virtual.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/data-grid/data-grid-table.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/data-grid/data-grid.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "date-selector",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/date-selector.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "emoji-picker",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/emoji-picker.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "event-calendar",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/event-calendar/event-calendar-agenda-view.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/event-calendar/event-calendar-content.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/event-calendar/event-calendar-dnd.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/event-calendar/event-calendar-event.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/event-calendar/event-calendar-i18n.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/event-calendar/event-calendar-lib.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/event-calendar/event-calendar-month-view.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/event-calendar/event-calendar-nav.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/event-calendar/event-calendar-recurrence.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/event-calendar/event-calendar-resource-view.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/event-calendar/event-calendar-time-grid.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/event-calendar/event-calendar-types.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/event-calendar/event-calendar.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "file-type",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/file-type.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "filters",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/filters/filters-advanced.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/filters/filters-builder.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/filters/filters-chip.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/filters/filters-context.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/filters/filters-date.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/filters/filters-dnd.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/filters/filters-draft.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/filters/filters-editors.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/filters/filters-i18n.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/filters/filters-lib.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/filters/filters-operators.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/filters/filters-query.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/filters/filters-types.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/filters/filters.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "gantt",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/gantt/gantt-bar.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/gantt/gantt-dnd.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/gantt/gantt-i18n.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/gantt/gantt-lib.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/gantt/gantt-nav.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/gantt/gantt-recurrence.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/gantt/gantt-types.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/gantt/gantt-view.tsx",
+      ".upstream/reui/registry-reui/bases/base/reui/gantt/gantt.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "icon-stack",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/icon-stack.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "icon-tile",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/icon-tile.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "kanban",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/kanban.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "phone-input",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/phone-input.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "rating",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/rating.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "scrollspy",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/scrollspy.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "signature-pad",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/signature-pad.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "sortable",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/sortable.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "stepper",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/stepper.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "time-picker",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/time-picker.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "timeline",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/timeline.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "tree",
+    "sourceRepo": "reui",
+    "sourceFiles": [
+      ".upstream/reui/registry-reui/bases/base/reui/tree.tsx"
+    ],
+    "targetCategory": "ui",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "chain-of-thought",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/chain-of-thought.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "chat-container",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/chat-container.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-code-block",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/code-block.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "feedback-bar",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/feedback-bar.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "file-upload",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/file-upload.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "image",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/image.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "jsx-preview",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/jsx-preview.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "loader",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/loader.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "markdown",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/markdown.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "message",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/message.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "prompt-input",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/prompt-input.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "prompt-suggestion",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/prompt-suggestion.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "reasoning",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/reasoning.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "response-stream",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/response-stream.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "scroll-button",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/scroll-button.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "source",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/source.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "steps",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/steps.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "system-message",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/system-message.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "text-shimmer",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/text-shimmer.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "thinking-bar",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/thinking-bar.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "tool",
+    "sourceRepo": "prompt-kit",
+    "sourceFiles": [
+      ".upstream/prompt-kit/components/prompt-kit/tool.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "action-search-bar",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/action-search-bar.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-3d-model",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-3d-model.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-agent-lanes",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-agent-lanes.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-attachment",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-attachment.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-autocomplete",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-autocomplete.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-branches",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-branches.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-chat",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-chat.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-checkout",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-checkout.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-checkpoint",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-checkpoint.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-citations",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-citations.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-code-run",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-code-run.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-composer",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-composer.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-connect",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-connect.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-context-meter",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-context-meter.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-diff-review",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-diff-review.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-file-tree",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-file-tree.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-handoff",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-handoff.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-inline-edit",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-inline-edit.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-input-search",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-input-search.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-loading",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-loading.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-memory",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-memory.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-message-queue",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-message-queue.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-model-selector",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-model-selector.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-music",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-music.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-order-status",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-order-status.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-plan",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-plan.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-post",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-post.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-prompt",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-prompt.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-reasoning",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-reasoning.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-redact",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-redact.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-schedule",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-schedule.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-send",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-send.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-sketch",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-sketch.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-sources",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-sources.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-stack-trace",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-stack-trace.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-suggestions",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-suggestions.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-terminal",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-terminal.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-test-results",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-test-results.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-text-loading",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-text-loading.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-todo",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-todo.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-token-alternatives",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-token-alternatives.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-tool-approval",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-tool-approval.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-tool-calls",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-tool-calls.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-translate",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-translate.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-upload",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-upload.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-vision",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-vision.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-voice",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/ai-voice.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "bento-grid",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/bento-grid.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "card-flip",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/card-flip.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "card-stack",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/card-stack.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "currency-transfer",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/currency-transfer.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "dive-file-upload",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/file-upload.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "hold-button",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/hold-button.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "metric-card",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/metric-card.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "morph-popover",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/morph-popover.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "notification-stack",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/notification-stack.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "particle-button",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/particle-button.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "profile-dropdown",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/profile-dropdown.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "promise-toast",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/promise-toast.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "save-button",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/save-button.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "seat-map",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/seat-map.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "dive-signature-pad",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/signature-pad.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "slide-to-confirm",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/slide-to-confirm.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "smooth-drawer",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/smooth-drawer.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "smooth-tab",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/smooth-tab.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "status-island",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/status-island.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "type-writer",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/type-writer.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "uptime-card",
+    "sourceRepo": "kokonutui",
+    "sourceFiles": [
+      ".upstream/kokonutui/components/kokonutui/uptime-card.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "announcement",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/announcement/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "avatar-stack",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/avatar-stack/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "banner",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/banner/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "dive-calendar",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/calendar/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "choicebox",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/choicebox/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "dive-code-block",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/code-block/index.tsx",
+      ".upstream/kibo/packages/code-block/server.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "dive-color-picker",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/color-picker/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "dive-combobox",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/combobox/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "comparison",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/comparison/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "contribution-graph",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/contribution-graph/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "credit-card",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/credit-card/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "cursor",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/cursor/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "deck",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/deck/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "dialog-stack",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/dialog-stack/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "dropzone",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/dropzone/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "editor",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/editor/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "dive-gantt",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/gantt/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "glimpse",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/glimpse/index.tsx",
+      ".upstream/kibo/packages/glimpse/server.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "image-crop",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/image-crop/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "image-zoom",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/image-zoom/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "dive-kanban",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/kanban/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "list",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/list/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "marquee",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/marquee/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "mini-calendar",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/mini-calendar/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "pill",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/pill/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "qr-code",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/qr-code/index.tsx",
+      ".upstream/kibo/packages/qr-code/server.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "dive-rating",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/rating/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "reel",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/reel/index.tsx",
+      ".upstream/kibo/packages/reel/reel-controlled.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "relative-time",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/relative-time/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "sandbox",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/sandbox/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "snippet",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/snippet/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "dive-spinner",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/spinner/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "status",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/status/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "stories",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/stories/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "dive-table",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/table/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "tags",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/tags/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "theme-switcher",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/theme-switcher/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "ticker",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/ticker/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": true,
+    "status": "done"
+  },
+  {
+    "name": "dive-tree",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/tree/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "video-player",
+    "sourceRepo": "kibo",
+    "sourceFiles": [
+      ".upstream/kibo/packages/video-player/index.tsx"
+    ],
+    "targetCategory": "blocks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "onchain-config",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/lib/onchain/config.ts"
+    ],
+    "targetCategory": "lib",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "onchain-format",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/lib/onchain/format.ts"
+    ],
+    "targetCategory": "lib",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "onchain-resolvers",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/lib/onchain/resolvers.ts"
+    ],
+    "targetCategory": "lib",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "crypto-icons",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/lib/onchain/crypto-icons.tsx"
+    ],
+    "targetCategory": "lib",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "use-available-connectors",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/hooks/use-available-connectors.ts"
+    ],
+    "targetCategory": "hooks",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "address-display",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/registry/onchain-ui/address-display.tsx"
+    ],
+    "targetCategory": "web3",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "address-identity",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/registry/onchain-ui/address-identity.tsx"
+    ],
+    "targetCategory": "web3",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "amount-input",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/registry/onchain-ui/amount-input.tsx"
+    ],
+    "targetCategory": "web3",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "asset-input",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/registry/onchain-ui/asset-input.tsx"
+    ],
+    "targetCategory": "web3",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "asset-row",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/registry/onchain-ui/asset-row.tsx"
+    ],
+    "targetCategory": "web3",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "chain-select",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/registry/onchain-ui/chain-select.tsx"
+    ],
+    "targetCategory": "web3",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "network-logo",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/registry/onchain-ui/network-logo.tsx"
+    ],
+    "targetCategory": "web3",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "token-balance",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/registry/onchain-ui/token-balance.tsx"
+    ],
+    "targetCategory": "web3",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "token-logo",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/registry/onchain-ui/token-logo.tsx"
+    ],
+    "targetCategory": "web3",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "token-price",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/registry/onchain-ui/token-price.tsx"
+    ],
+    "targetCategory": "web3",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "token-stack",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/registry/onchain-ui/token-stack.tsx"
+    ],
+    "targetCategory": "web3",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "connect-wallet",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/registry/onchain-ui/connect-wallet.tsx"
+    ],
+    "targetCategory": "web3",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "connector-list",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/registry/onchain-ui/connector-list.tsx"
+    ],
+    "targetCategory": "web3",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "wallet-button",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/registry/onchain-ui/wallet-button.tsx"
+    ],
+    "targetCategory": "web3",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "token-swap",
+    "sourceRepo": "onchain-ui",
+    "sourceFiles": [
+      ".upstream/onchain-ui/components/example-swap-preview.tsx"
+    ],
+    "targetCategory": "web3",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-surfaces",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui"
+    ],
+    "targetCategory": "lib",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-collapsible-root",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui"
+    ],
+    "targetCategory": "lib",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-receipt-focus",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui"
+    ],
+    "targetCategory": "lib",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-range",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui"
+    ],
+    "targetCategory": "lib",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-duration",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui"
+    ],
+    "targetCategory": "lib",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-tokens",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui"
+    ],
+    "targetCategory": "lib",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-href",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui"
+    ],
+    "targetCategory": "lib",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "ai-portal-container",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui"
+    ],
+    "targetCategory": "lib",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "code-diff",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/code-diff.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "message-actions",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/message-actions.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "error-state",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/error-state.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "run-activity",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/run-activity.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "tool-timeline",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/tool-timeline.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "web-search",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/web-search.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "image-generation",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/image-generation.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "image-gallery",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/image-gallery.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "subagent-list",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/subagent-list.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "agent-status",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/agent-status.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "task-card",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/task-card.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "option-list",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/option-list.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "question-flow",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/question-flow.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "recommendation-card",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/recommendation-card.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "artifact-card",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/artifact-card.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "thread-list",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/thread-list.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "conversation-map",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/conversation-map.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "reviewable-diff",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/reviewable-diff.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "elicitation-form",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/elicitation-form.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "retrieval-chunks",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/retrieval-chunks.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "trace-waterfall",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/trace-waterfall.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "canvas-split",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/canvas-split.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "read-aloud",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/read-aloud.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "mcp-server-panel",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/mcp-server-panel.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "feedback-dialog",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/feedback-dialog.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "quote-reply",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/quote-reply.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "edit-message",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/edit-message.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "stopped-run",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/stopped-run.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "message-timing",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/message-timing.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "connection-state",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/connection-state.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "agent-card",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/agent-card.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "web-preview",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/web-preview.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "draft-restore",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/draft-restore.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "diagram",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/diagram.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "flow-graph",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/flow-graph.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "tool-group",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/tool-group.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "reasoning-effort",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/reasoning-effort.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "guardrail-notice",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/guardrail-notice.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "day-separator",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/day-separator.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "speaker-identity",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/speaker-identity.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "regenerate-menu",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/regenerate-menu.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "confidence-marker",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/confidence-marker.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "tool-error",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/tool-error.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "permission-grant",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/permission-grant.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "computer-use",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/computer-use.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "document-reference",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/document-reference.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "research-report",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/research-report.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "map-answer",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/map-answer.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "math-block",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/math-block.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "spec-sheet",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/spec-sheet.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "job-progress",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/job-progress.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "score-breakdown",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/score-breakdown.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "cost-meter",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/cost-meter.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "quota-banner",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/quota-banner.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "background-inbox",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/background-inbox.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "checkpoint-history",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/checkpoint-history.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "prompt-library",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/prompt-library.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "shared-conversation",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/shared-conversation.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "conversation-search",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/conversation-search.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "thread-search",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/thread-search.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "launcher-bubble",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/launcher-bubble.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "settings-panel",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/settings-panel.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  },
+  {
+    "name": "onboarding",
+    "sourceRepo": "assistant-ui",
+    "sourceFiles": [
+      ".upstream/assistant-ui/packages/ui/src/components/react/assistant-ui/elements/onboarding.tsx"
+    ],
+    "targetCategory": "ai",
+    "hasRadixDep": false,
+    "status": "done"
+  }
+]

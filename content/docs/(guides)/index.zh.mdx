@@ -1,0 +1,20 @@
+---
+title: 简介
+description: 基于 Base UI 与 Tailwind CSS v4 构建的现代可访问 React 组件库。
+---
+
+**Dive UI** 是一套面向现代 Web 界面与 AI 应用的 React 组件库，基于 `@base-ui/react` 与 Tailwind CSS v4 构建：
+
+- **高可访问性基础组件**：遵循 WAI-ARIA 规范，内置完整的键盘导航、焦点管理与屏幕阅读器支持。
+- **Tailwind CSS v4 语义化主题**：采用 OKLCH 语义化色彩变量，原生适配亮色与暗色主题。
+- **源码直接归你掌控**：通过 `@dive` 注册表命名空间按需拉取组件源码到本地仓库，自由定制样式与交互逻辑。
+
+## 设计约定
+
+1. **基于 `render` prop 显式组合**：使用 `<Trigger render={<Button />} />` 或 `<Button render={<a href="/zh/docs" />} />` 实现多态标签与触发器组合。
+2. **语义化状态选择器**：统一使用 `data-[open]`、`data-[closed]`、`data-[checked]`、`data-[starting-style]` 与 `data-[ending-style]` 控制状态与过渡动效。
+3. **图标体系**：统一使用 `lucide-react`。
+
+## 快速安装
+
+<InstallCommand name="@dive/button" />

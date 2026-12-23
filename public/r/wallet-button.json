@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wallet-button",
+  "title": "Wallet Button",
+  "description": "Wallet Button component built on Dive UI primitives.",
+  "dependencies": [
+    "lucide-react",
+    "viem"
+  ],
+  "registryDependencies": [
+    "@dive/address-identity",
+    "@dive/network-logo",
+    "@dive/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/default/blocks/wallet-button.tsx",
+      "content": "\"use client\";\n\nimport { ChevronDownIcon, LoaderCircleIcon } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { AddressIdentity } from \"@/registry/default/blocks/address-identity\";\nimport { NetworkLogo } from \"@/registry/default/blocks/network-logo\";\nimport type { Address } from \"viem\";\nimport type { ComponentProps } from \"react\";\n\nexport interface WalletButtonProps\n  // `name` is the resolved account name, not the button's form name.\n  extends Omit<ComponentProps<\"button\">, \"name\"> {\n  /** Connected wallet address */\n  address: Address;\n  /** Connected chain id. Renders a network mark when set */\n  chainId?: number | null | undefined;\n  /** Resolved name override, e.g. vitalik.eth. Skips resolution when set */\n  name?: string | null | undefined;\n  /** Avatar URL override */\n  avatarUrl?: string | null | undefined;\n  /** Show a spinner in place of the chevron */\n  isPending?: boolean | undefined;\n  /** Show the network mark. Default: true */\n  showNetwork?: boolean | undefined;\n  /** Show the trailing chevron. Default: true */\n  showChevron?: boolean | undefined;\n  /** Visual size. Default: \"default\" */\n  size?: \"sm\" | \"default\" | undefined;\n}\n\nconst buttonSizes = {\n  sm: \"h-7 gap-1.5 py-0.5 pr-1.5 pl-1\",\n  default: \"h-8 gap-2 py-1 pr-2 pl-1.5\",\n} as const;\n\nconst avatarSizes = {\n  sm: \"size-5\",\n  default: \"size-6\",\n} as const;\n\n/**\n * The connected-wallet pill: identity, network, and a disclosure chevron.\n *\n * It renders a plain button and forwards every prop, so it drops straight into\n * a menu trigger (`<DropdownMenuTrigger render={<WalletButton … />} />`) or\n * takes an `onClick` of its own.\n */\nexport function WalletButton({\n  address,\n  chainId,\n  name,\n  avatarUrl,\n  isPending = false,\n  showNetwork = true,\n  showChevron = true,\n  size = \"default\",\n  className,\n  ...props\n}: WalletButtonProps) {\n  return (\n    <button\n      type=\"button\"\n      className={cn(\n        \"inline-flex shrink-0 items-center rounded-lg border border-border bg-background\",\n        \"transition-colors duration-150 outline-none\",\n        \"hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50\",\n        \"disabled:pointer-events-none disabled:opacity-50\",\n        buttonSizes[size],\n        className\n      )}\n      {...props}\n    >\n      <AddressIdentity\n        address={address}\n        name={name}\n        avatarUrl={avatarUrl}\n        // The whole pill is the click target; the copy and explorer controls\n        // would be nested interactive elements inside it.\n        showCopy={false}\n        showExplorer={false}\n        avatarClassName={avatarSizes[size]}\n        className=\"pointer-events-none\"\n      />\n\n      {showNetwork && chainId != null && (\n        <NetworkLogo chainId={chainId} size=\"xs\" />\n      )}\n\n      {isPending ? (\n        <LoaderCircleIcon\n          className=\"size-3.5 animate-spin text-muted-foreground\"\n          aria-hidden=\"true\"\n        />\n      ) : (\n        showChevron && (\n          <ChevronDownIcon\n            className=\"size-3.5 text-muted-foreground\"\n            aria-hidden=\"true\"\n          />\n        )\n      )}\n    </button>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

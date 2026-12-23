@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-duration",
+  "title": "AI Duration",
+  "description": "Dive UI utility module: AI Duration.",
+  "registryDependencies": [
+    "@dive/ai-range"
+  ],
+  "files": [
+    {
+      "path": "registry/default/lib/ai-duration.ts",
+      "content": "import { clamp } from \"@/registry/default/lib/ai-range\";\n\n/**\n * A span of time as the elements print it: `840ms`, `1.8s`, `2m 05s`,\n * `1h 04m`.\n */\nexport function formatDuration(durationMs: number): string {\n  const duration = Math.floor(clamp(durationMs, 0, Number.MAX_SAFE_INTEGER));\n  if (duration < 1000) return `${duration}ms`;\n  if (duration < 60_000) {\n    // 59.95s rounds to 60s, which belongs to the next unit: stay at 59.9s.\n    const seconds = Math.min(Math.round(duration / 100), 599) / 10;\n    return `${Number.isInteger(seconds) ? seconds : seconds.toFixed(1)}s`;\n  }\n\n  const pad = (value: number) => String(value).padStart(2, \"0\");\n  const minutes = Math.floor(duration / 60_000);\n  if (minutes < 60) {\n    return `${minutes}m ${pad(Math.floor((duration % 60_000) / 1000))}s`;\n  }\n  return `${Math.floor(minutes / 60)}h ${pad(minutes % 60)}m`;\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

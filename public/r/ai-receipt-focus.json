@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-receipt-focus",
+  "title": "AI Receipt Focus",
+  "description": "Dive UI utility module: AI Receipt Focus.",
+  "registryDependencies": [
+    "@dive/ai-surfaces"
+  ],
+  "files": [
+    {
+      "path": "registry/default/lib/ai-receipt-focus.ts",
+      "content": "\"use client\";\n\nimport { useRef, type ComponentProps } from \"react\";\nimport { useIsomorphicLayoutEffect } from \"@/registry/default/lib/ai-surfaces\";\n\ntype FocusHandlers = Pick<\n  ComponentProps<\"div\">,\n  \"onFocusCapture\" | \"onBlurCapture\"\n>;\n\nexport function useReceiptFocus<T extends HTMLElement = HTMLElement>(\n  handlers: FocusHandlers = {},\n) {\n  const focusedElementRef = useRef<HTMLElement | null>(null);\n  const receiptRef = useRef<T | null>(null);\n\n  useIsomorphicLayoutEffect(() => {\n    const focusedElement = focusedElementRef.current;\n    if (focusedElement && !focusedElement.isConnected) {\n      focusedElementRef.current = null;\n      if (\n        focusedElement.ownerDocument.activeElement ===\n        focusedElement.ownerDocument.body\n      ) {\n        receiptRef.current?.focus({ preventScroll: true });\n      }\n    }\n  });\n\n  return {\n    receiptRef,\n    focusHandlers: {\n      onFocusCapture: (event) => {\n        handlers.onFocusCapture?.(event);\n        focusedElementRef.current = event.target as HTMLElement;\n      },\n      onBlurCapture: (event) => {\n        handlers.onBlurCapture?.(event);\n        if (\n          event.target.isConnected &&\n          !event.currentTarget.contains(\n            event.relatedTarget ??\n              event.currentTarget.ownerDocument.activeElement,\n          )\n        ) {\n          focusedElementRef.current = null;\n        }\n      },\n    } satisfies FocusHandlers,\n  };\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

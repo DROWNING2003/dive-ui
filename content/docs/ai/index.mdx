@@ -1,0 +1,11 @@
+---
+title: AI Components Overview
+description: Composable building blocks for AI chat, streaming responses, reasoning traces, and agent workflows.
+---
+
+The **AI Components** collection provides composable UI blocks for conversational and agentic interfaces — chat viewports, prompt inputs, markdown & code blocks, reasoning traces, tool call inspectors, and execution plans.
+
+## Design Principles
+
+1. **Props-driven UI**: Every component accepts plain data and callbacks (`messages`, `onSubmit`, `status`, `onStop`) so you can connect any backend or AI SDK transport.
+2. **Built on Dive UI primitives**: AI blocks compose `@dive/button`, `@dive/collapsible`, `@dive/scroll-area`, `@dive/tooltip`, and `@dive/preview-card` for consistent styling and accessibility.

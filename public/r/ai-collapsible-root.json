@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-collapsible-root",
+  "title": "AI Collapsible Root",
+  "description": "Dive UI utility module: AI Collapsible Root.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "files": [
+    {
+      "path": "registry/default/lib/ai-collapsible-root.tsx",
+      "content": "\"use client\";\n\nimport { Collapsible } from \"@base-ui/react/collapsible\";\nimport { forwardRef } from \"react\";\n\nexport const CollapsibleRoot = forwardRef<\n  React.ComponentRef<typeof Collapsible.Root>,\n  React.ComponentPropsWithoutRef<typeof Collapsible.Root>\n>(function CollapsibleRoot(props, ref) {\n  return <Collapsible.Root ref={ref} data-slot=\"collapsible\" {...props} />;\n});\n\nexport function CollapsibleTrigger({ ...props }: Collapsible.Trigger.Props) {\n  return <Collapsible.Trigger data-slot=\"collapsible-trigger\" {...props} />;\n}\n\nexport function CollapsibleContent({ ...props }: Collapsible.Panel.Props) {\n  return <Collapsible.Panel data-slot=\"collapsible-content\" {...props} />;\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

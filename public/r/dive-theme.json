@@ -1,0 +1,62 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dive-theme",
+  "title": "Dive UI Theme",
+  "description": "Restrained dark-first Tailwind CSS v4 semantic tokens for Dive UI.",
+  "dependencies": [
+    "tw-animate-css"
+  ],
+  "files": [],
+  "cssVars": {
+    "theme": {
+      "radius-sm": "calc(var(--radius) - 4px)",
+      "radius-md": "calc(var(--radius) - 2px)",
+      "radius-lg": "var(--radius)",
+      "radius-xl": "calc(var(--radius) + 4px)"
+    },
+    "light": {
+      "background": "oklch(0.99 0 0)",
+      "foreground": "oklch(0.14 0.005 260)",
+      "card": "oklch(1 0 0)",
+      "card-foreground": "oklch(0.14 0.005 260)",
+      "popover": "oklch(1 0 0)",
+      "popover-foreground": "oklch(0.14 0.005 260)",
+      "primary": "oklch(0.18 0.008 260)",
+      "primary-foreground": "oklch(0.985 0 0)",
+      "secondary": "oklch(0.955 0.004 260)",
+      "secondary-foreground": "oklch(0.2 0.006 260)",
+      "muted": "oklch(0.955 0.004 260)",
+      "muted-foreground": "oklch(0.48 0.01 260)",
+      "accent": "oklch(0.945 0.006 260)",
+      "accent-foreground": "oklch(0.18 0.008 260)",
+      "destructive": "oklch(0.577 0.245 27.325)",
+      "destructive-foreground": "oklch(0.985 0 0)",
+      "border": "oklch(0.9 0.005 260)",
+      "input": "oklch(0.9 0.005 260)",
+      "ring": "oklch(0.62 0.015 260)",
+      "radius": "0.625rem"
+    },
+    "dark": {
+      "background": "oklch(0.125 0.005 260)",
+      "foreground": "oklch(0.96 0.004 260)",
+      "card": "oklch(0.155 0.006 260)",
+      "card-foreground": "oklch(0.96 0.004 260)",
+      "popover": "oklch(0.165 0.006 260)",
+      "popover-foreground": "oklch(0.96 0.004 260)",
+      "primary": "oklch(0.96 0.004 260)",
+      "primary-foreground": "oklch(0.14 0.005 260)",
+      "secondary": "oklch(0.21 0.008 260)",
+      "secondary-foreground": "oklch(0.95 0.004 260)",
+      "muted": "oklch(0.2 0.007 260)",
+      "muted-foreground": "oklch(0.65 0.012 260)",
+      "accent": "oklch(0.22 0.008 260)",
+      "accent-foreground": "oklch(0.96 0.004 260)",
+      "destructive": "oklch(0.65 0.22 25)",
+      "destructive-foreground": "oklch(0.98 0 0)",
+      "border": "oklch(1 0 0 / 10%)",
+      "input": "oklch(1 0 0 / 14%)",
+      "ring": "oklch(0.55 0.02 260)"
+    }
+  },
+  "type": "registry:style"
+}

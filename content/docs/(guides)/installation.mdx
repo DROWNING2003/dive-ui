@@ -1,0 +1,72 @@
+---
+title: Installation
+description: Configure your project to install Dive UI components from the @dive shadcn Registry.
+---
+
+## 1. Configure `@dive` in `components.json`
+
+Add the `@dive` namespace to your downstream project's `components.json`:
+
+```json title="components.json"
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-nova",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/app/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "iconLibrary": "lucide",
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  },
+  "registries": {
+    "@dive": "https://dive-ui.top/r/{name}.json"
+  }
+}
+```
+
+If your registry is hosted behind private authentication, inject headers via environment variables:
+
+```json title="components.json"
+{
+  "registries": {
+    "@dive": {
+      "url": "https://dive-ui.internal.example.com/r/{name}.json",
+      "headers": {
+        "Authorization": "Bearer ${DIVE_REGISTRY_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+## 2. Add `isolation: isolate` to Your Root Layout
+
+Base UI portals require an isolated root stacking context so popovers, tooltips, and dialogs never collide with page-level `z-index` layers:
+
+```tsx title="src/app/layout.tsx"
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <div className="isolate flex min-h-screen flex-col">{children}</div>
+      </body>
+    </html>
+  );
+}
+```
+
+## 3. Install Theme & Primitives
+
+Install the Dive UI Tailwind v4 CSS variables and your first primitives:
+
+<InstallCommand name="@dive/dive-theme" />
+<InstallCommand name="@dive/button" />

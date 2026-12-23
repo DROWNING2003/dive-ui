@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-controllable-state",
+  "title": "Use Controllable State",
+  "description": "React hook: use-controllable-state.",
+  "files": [
+    {
+      "path": "registry/default/hooks/use-controllable-state.ts",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nexport interface UseControllableStateParams<T> {\n  prop?: T | undefined;\n  defaultProp: T;\n  onChange?: (state: T) => void;\n}\n\nexport function useControllableState<T>({\n  prop,\n  defaultProp,\n  onChange = () => {},\n}: UseControllableStateParams<T>): [\n  T,\n  React.Dispatch<React.SetStateAction<T>>,\n] {\n  const [uncontrolledProp, setUncontrolledProp] =\n    React.useState<T>(defaultProp);\n  const isControlled = prop !== undefined;\n  const value = isControlled ? prop : uncontrolledProp;\n\n  const onChangeRef = React.useRef(onChange);\n  React.useEffect(() => {\n    onChangeRef.current = onChange;\n  }, [onChange]);\n\n  const setValue: React.Dispatch<React.SetStateAction<T>> = React.useCallback(\n    (nextValue) => {\n      if (isControlled) {\n        const next =\n          typeof nextValue === \"function\"\n            ? (nextValue as (prevState: T) => T)(prop as T)\n            : nextValue;\n        if (!Object.is(next, prop)) {\n          onChangeRef.current(next);\n        }\n      } else {\n        setUncontrolledProp((prev) => {\n          const next =\n            typeof nextValue === \"function\"\n              ? (nextValue as (prevState: T) => T)(prev)\n              : nextValue;\n          if (!Object.is(next, prev)) {\n            onChangeRef.current(next);\n          }\n          return next;\n        });\n      }\n    },\n    [isControlled, prop],\n  );\n\n  return [value, setValue];\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

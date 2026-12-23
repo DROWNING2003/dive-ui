@@ -1,0 +1,13 @@
+"use client";
+
+import { Button } from "@/registry/default/ui/button"
+import { ButtonGroup } from "@/registry/default/ui/button-group"
+
+export default function Pattern() {
+  return (
+    <ButtonGroup>
+      <Button variant="outline">Button</Button>
+      <Button variant="outline">Another Button</Button>
+    </ButtonGroup>
+  )
+}

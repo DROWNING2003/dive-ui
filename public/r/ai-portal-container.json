@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-portal-container",
+  "title": "AI Portal Container",
+  "description": "Dive UI utility module: AI Portal Container.",
+  "files": [
+    {
+      "path": "registry/default/lib/ai-portal-container.ts",
+      "content": "\"use client\";\n\nimport { createContext } from \"react\";\n\nexport const PortalContainerContext = createContext<\n  HTMLElement | ShadowRoot | null | undefined\n>(undefined);\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

@@ -1,0 +1,12 @@
+---
+title: Web3 组件总览
+description: 基于 Base UI 与 viem 构建的钱包连接、ENS 链上身份、网络切换、代币图标与多链兑换组件。
+---
+
+**Web3 组件**分区提供构建链上应用与多链金融界面所需的核心组件，涵盖钱包连接、ENS / Basename 身份解析、多链网络切换、代币图标叠层、高精度金额输入与代币兑换卡片。
+
+## 设计原则
+
+1. **纯展示层与协议解耦**：`ConnectWalletView`、`WalletButton`、`ConnectorList`、`ChainSelect`、`AssetInput`、`AssetRow` 与 `TokenSwap` 均支持纯 Props 数据驱动，既可直连 `wagmi`，也可对接任意钱包 SDK 或业务状态。
+2. **可替换的链配置与图标适配层**：链元数据（`@dive/onchain-config`）与代币/网络图标解析器（`@dive/crypto-icons`）均作为独立源码模块下发，方便按需替换为自有 RPC 或图标 CDN。
+3. **高精度十进制字符串输入**：`AmountInput` 与 `AssetInput` 全程以十进制字符串校验小数位数（如 6 位 `USDC`、18 位 `ETH`），避免浮点数精度丢失。
