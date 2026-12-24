@@ -10,7 +10,7 @@ This repository (`dive-ui`, CLI namespace `@dive`) is a **Base UI-only** compone
    - **Never** install or import any `@radix-ui/react-*` package or the unified `radix-ui` package.
    - All headless primitives must come from `@base-ui/react/<component>` (e.g., `@base-ui/react/collapsible`, `@base-ui/react/scroll-area`, `@base-ui/react/dialog`, `@base-ui/react/popover`).
    - Composite components (`registry/default/blocks/*` or higher-level UI) must reuse existing `@dive/*` primitives (`@/registry/default/ui/*`) instead of re-implementing raw primitives.
-2. **Icons**: Use `lucide-react` exclusively.
+2. **Icons**: Use `lucide-react` exclusively. **Never** use generic `Sparkles` / `SparklesIcon` — always pick a specific semantic icon matching the actual action (e.g., `AlignLeft` for Summarize, `PenLine` for Rewrite, `Wrench` for Fix, `Brain` for Thinking).
 3. **Styling**: Use Tailwind CSS v4 semantic tokens (`bg-background`, `text-foreground`, `border-border`, `ring-ring`, etc.) defined in `src/app/globals.css`. Keep Dark Mode restrained, high-contrast, and clean.
 4. **Root Stacking Context**: Never remove `isolate` (`isolation: isolate`) from the root layout container in `src/app/layout.tsx` — Base UI portals rely on it for predictable layering.
 5. **Single Source of Truth**: Registry components live in `registry/default/{ui,blocks,hooks,lib}/`. Docs must render source code via `<ComponentPreview name="..." />`, which reads directly from `registry/default/` — **never duplicate component source code inside `.mdx` files**.

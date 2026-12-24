@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import {
+  BrainIcon,
   FileSearchIcon,
   PenLineIcon,
-  SparklesIcon,
   TerminalIcon,
 } from "lucide-react";
 import {
@@ -18,7 +18,7 @@ const STEPS: TimelineStep[] = [
   {
     verb: "Thinking",
     chip: "planning the change",
-    icon: SparklesIcon,
+    icon: BrainIcon,
   },
   {
     verb: "Read",

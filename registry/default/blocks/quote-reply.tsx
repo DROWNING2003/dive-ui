@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentProps } from "react";
-import { PencilLineIcon, QuoteIcon, SparklesIcon } from "lucide-react";
+import { LightbulbIcon, PencilLineIcon, QuoteIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { floating, mono } from "@/registry/default/lib/ai-surfaces";
 
@@ -13,7 +13,7 @@ export interface QuoteAction {
 
 const ICON = {
   quote: QuoteIcon,
-  explain: SparklesIcon,
+  explain: LightbulbIcon,
   rewrite: PencilLineIcon,
 } as const;
 

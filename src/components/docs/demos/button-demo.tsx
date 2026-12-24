@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Loader2, Sparkles } from "lucide-react";
+import { ArrowUpRight, Loader2, Plus } from "lucide-react";
 import { Button } from "@/registry/default/ui/button";
 
 export function ButtonDemo() {
@@ -17,7 +17,7 @@ export function ButtonDemo() {
 
       <div className="flex flex-wrap items-center justify-center gap-2.5">
         <Button size="sm">
-          <Sparkles className="size-3.5" />
+          <Plus className="size-3.5" />
           Small
         </Button>
         <Button size="lg">Large Action</Button>

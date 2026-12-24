@@ -1,8 +1,9 @@
 "use client";
 
 import {
+  AlignLeftIcon,
   ArrowUpIcon,
-  SparklesIcon,
+  PenLineIcon,
   UserRoundIcon,
   UsersRoundIcon,
 } from "lucide-react";
@@ -58,16 +59,26 @@ export default function Particle() {
           setValue([]);
         }}
       >
-        <ComposerInput aria-label="Message" placeholder="Write a message…" />
+        <ComposerInput
+          aria-label="Message"
+          placeholder="Write a message… Type @ to mention or / for actions"
+        />
         <ComposerPopup>
           <ComposerList>
             {(item: ComposerItemValue) => (
               <ComposerItem key={item.id} value={item}>
                 {item.type === "action" ? (
-                  <SparklesIcon
-                    aria-hidden="true"
-                    className="size-4 opacity-80"
-                  />
+                  item.id === "rewrite" ? (
+                    <PenLineIcon
+                      aria-hidden="true"
+                      className="size-4 opacity-80"
+                    />
+                  ) : (
+                    <AlignLeftIcon
+                      aria-hidden="true"
+                      className="size-4 opacity-80"
+                    />
+                  )
                 ) : item.kind === "team" ? (
                   <UsersRoundIcon
                     aria-hidden="true"
@@ -85,10 +96,19 @@ export default function Particle() {
           </ComposerList>
         </ComposerPopup>
         <ComposerActions>
+          <ComposerActionGroup align="start">
+            <span className="px-1 font-mono text-[11px] text-muted-foreground/75">
+              @ mention · / command
+            </span>
+          </ComposerActionGroup>
           <ComposerActionGroup align="end">
             <ComposerSubmit
               render={
-                <Button aria-label="Send message" size="icon">
+                <Button
+                  aria-label="Send message"
+                  className="rounded-full before:rounded-full"
+                  size="icon"
+                >
                   <ArrowUpIcon aria-hidden="true" />
                 </Button>
               }

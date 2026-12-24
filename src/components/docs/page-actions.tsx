@@ -1,7 +1,7 @@
 "use client";
 
 import { useI18n } from "fumadocs-ui/contexts/i18n";
-import { Check, Copy, ExternalLink, FileCode2, Sparkles } from "lucide-react";
+import { Check, Copy, ExternalLink, FileCode2, MessageSquare } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/registry/default/ui/button";
 
@@ -79,7 +79,7 @@ export function PageActions({
         onClick={openInClaude}
         className="h-7 gap-1.5 px-2.5 text-xs text-muted-foreground hover:text-foreground"
       >
-        <Sparkles className="size-3.5" />
+        <MessageSquare className="size-3.5" />
         <span>{isZh ? "在 Claude 中打开" : "Open in Claude"}</span>
       </Button>
     </div>

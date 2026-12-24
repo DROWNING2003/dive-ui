@@ -1,5 +1,5 @@
 "use client"
-import { CarIcon, ClockIcon, CoffeeIcon, FlagIcon, HeartIcon, LeafIcon, LightbulbIcon, SearchIcon, SmileIcon, SmilePlusIcon, SparklesIcon, UserRoundIcon, VolleyballIcon, XIcon } from "lucide-react"
+import { CarIcon, ClockIcon, CoffeeIcon, FlagIcon, HeartIcon, LeafIcon, LightbulbIcon, SearchIcon, SmileIcon, SmilePlusIcon, StickerIcon, UserRoundIcon, VolleyballIcon, XIcon } from "lucide-react"
 
 // Title: Emoji Picker
 // Description: Shadcn emoji picker with search, shortcodes, skin tones, frequently used and custom emoji, a category bar, a virtualized grid and 28 data languages.
@@ -1046,7 +1046,7 @@ const CATEGORY_ICONS: Record<string, ReactNode> = {
     />
   ),
   custom: (
-    <SparklesIcon
+    <StickerIcon
       aria-hidden="true"
     />
   ),

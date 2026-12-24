@@ -10,7 +10,7 @@
  * @github: https://github.com/drowning/dive-ui
  */
 
-import { ChevronRight, RotateCcw, Sparkles, X } from "lucide-react";
+import { ChevronRight, RotateCcw, Wrench, X } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -368,7 +368,7 @@ function Actions({
           onClick={fix}
           type="button"
         >
-          <Sparkles
+          <Wrench
             aria-hidden="true"
             className="size-3.5 text-rose-300 dark:text-rose-500"
           />
