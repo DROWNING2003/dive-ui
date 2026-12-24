@@ -1,6 +1,6 @@
 ---
 title: Toggle Group
-description: Toggle Group component built on @base-ui/react and Tailwind CSS v4.
+description: Toggle Group primitive built on @base-ui/react/toggle and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="toggle-group" />
@@ -8,3 +8,28 @@ description: Toggle Group component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/toggle-group" />
+
+## Usage
+
+```tsx
+import {
+  ToggleGroupContext,
+  ToggleGroup,
+  ToggleGroupItem,
+  ToggleGroupSeparator,
+} from "@/components/ui/toggle-group";
+```
+
+## API Reference
+
+### Exports
+
+- `ToggleGroupContext`
+- `ToggleGroup`
+- `ToggleGroupItem`
+- `ToggleGroupSeparator`
+- `ToggleGroupPrimitive`
+
+### Primitive
+
+Built on `@base-ui/react/toggle` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

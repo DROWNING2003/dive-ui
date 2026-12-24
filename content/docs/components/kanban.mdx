@@ -1,6 +1,6 @@
 ---
 title: Kanban
-description: Kanban component built on @base-ui/react and Tailwind CSS v4.
+description: Kanban primitive built on @base-ui/react/merge-props and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="kanban" />
@@ -8,3 +8,33 @@ description: Kanban component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/kanban" />
+
+## Usage
+
+```tsx
+import {
+  Kanban,
+  KanbanBoard,
+  KanbanColumn,
+  KanbanColumnHandle,
+  KanbanItem,
+  KanbanItemHandle,
+} from "@/components/ui/kanban";
+```
+
+## API Reference
+
+### Exports
+
+- `Kanban`
+- `KanbanBoard`
+- `KanbanColumn`
+- `KanbanColumnHandle`
+- `KanbanItem`
+- `KanbanItemHandle`
+- `KanbanColumnContent`
+- `KanbanOverlay`
+
+### Primitive
+
+Built on `@base-ui/react/merge-props` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

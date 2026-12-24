@@ -1,6 +1,6 @@
 ---
 title: File Type
-description: File Type component built on @base-ui/react and Tailwind CSS v4.
+description: File Type component built with Dive UI and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="file-type" />
@@ -8,3 +8,31 @@ description: File Type component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/file-type" />
+
+## Usage
+
+```tsx
+import {
+  FILE_TYPE_CATEGORIES,
+  FILE_TYPE_EXTENSION_NAMES,
+  FileType,
+  FileTypeCategory,
+  FileTypeName,
+  FileTypeVariant,
+} from "@/components/ui/file-type";
+```
+
+## API Reference
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `size` | `"mini"` \| `"xs"` \| `"sm"` \| `"default"` \| `"lg"` \| `"xl"` | `"default"` |
+
+### Exports
+
+- `FILE_TYPE_CATEGORIES`
+- `FILE_TYPE_EXTENSION_NAMES`
+- `FileType`
+- `FileTypeCategory`
+- `FileTypeName`
+- `FileTypeVariant`

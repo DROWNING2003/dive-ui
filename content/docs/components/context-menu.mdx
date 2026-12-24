@@ -1,6 +1,6 @@
 ---
 title: Context Menu
-description: Context Menu component built on @base-ui/react and Tailwind CSS v4.
+description: Context Menu primitive built on @base-ui/react/context-menu and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="context-menu" />
@@ -8,3 +8,43 @@ description: Context Menu component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/context-menu" />
+
+## Usage
+
+```tsx
+import {
+  ContextMenu,
+  ContextMenuPortal,
+  ContextMenuTrigger,
+  ContextMenuPopup,
+  ContextMenuGroup,
+  ContextMenuItem,
+} from "@/components/ui/context-menu";
+```
+
+## API Reference
+
+### Exports
+
+- `ContextMenu`
+- `ContextMenuPortal`
+- `ContextMenuTrigger`
+- `ContextMenuPopup`
+- `ContextMenuGroup`
+- `ContextMenuItem`
+- `ContextMenuLinkItem`
+- `ContextMenuCheckboxItem`
+- `ContextMenuRadioGroup`
+- `ContextMenuRadioItem`
+- `ContextMenuGroupLabel`
+- `ContextMenuSeparator`
+- `ContextMenuShortcut`
+- `ContextMenuSub`
+- `ContextMenuSubTrigger`
+- `ContextMenuSubPopup`
+- `ContextMenuContent`
+- `ContextMenuPrimitive`
+
+### Primitive
+
+Built on `@base-ui/react/context-menu` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

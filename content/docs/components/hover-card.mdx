@@ -1,6 +1,6 @@
 ---
 title: Hover Card
-description: Hover Card component built on @base-ui/react and Tailwind CSS v4.
+description: Hover Card primitive built on @base-ui/react/preview-card and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="hover-card" />
@@ -8,3 +8,25 @@ description: Hover Card component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/hover-card" />
+
+## Usage
+
+```tsx
+import {
+  HoverCard,
+  HoverCardTrigger,
+  HoverCardContent,
+} from "@/components/ui/hover-card";
+```
+
+## API Reference
+
+### Exports
+
+- `HoverCard`
+- `HoverCardTrigger`
+- `HoverCardContent`
+
+### Primitive
+
+Built on `@base-ui/react/preview-card` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

@@ -1,6 +1,6 @@
 ---
 title: Command
-description: Command component built on @base-ui/react and Tailwind CSS v4.
+description: Command primitive built on @base-ui/react/dialog and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="command" />
@@ -8,3 +8,45 @@ description: Command component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/command" />
+
+## Usage
+
+```tsx
+import {
+  CommandDialog,
+  CommandDialogPortal,
+  CommandCreateHandle,
+  CommandDialogTrigger,
+  CommandDialogBackdrop,
+  CommandDialogViewport,
+} from "@/components/ui/command";
+```
+
+## API Reference
+
+### Exports
+
+- `CommandDialog`
+- `CommandDialogPortal`
+- `CommandCreateHandle`
+- `CommandDialogTrigger`
+- `CommandDialogBackdrop`
+- `CommandDialogViewport`
+- `CommandDialogPopup`
+- `Command`
+- `CommandInput`
+- `CommandList`
+- `CommandEmpty`
+- `CommandPanel`
+- `CommandGroup`
+- `CommandGroupLabel`
+- `CommandCollection`
+- `CommandItem`
+- `CommandSeparator`
+- `CommandShortcut`
+- `CommandFooter`
+- `CommandDialogPrimitive`
+
+### Primitive
+
+Built on `@base-ui/react/dialog` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

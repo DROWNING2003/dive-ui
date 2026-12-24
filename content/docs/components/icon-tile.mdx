@@ -1,6 +1,6 @@
 ---
 title: Icon Tile
-description: Icon Tile component built on @base-ui/react and Tailwind CSS v4.
+description: Icon Tile primitive built on @base-ui/react/merge-props and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="icon-tile" />
@@ -8,3 +8,26 @@ description: Icon Tile component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/icon-tile" />
+
+## Usage
+
+```tsx
+import {
+  IconTile,
+} from "@/components/ui/icon-tile";
+```
+
+## API Reference
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `"outline"` \| `"elevated"` \| `"soft"` \| `"solid"` \| `"frame"` | `"outline"` |
+| `size` | `"xs"` \| `"sm"` \| `"default"` \| `"lg"` \| `"xl"` | `"default"` |
+
+### Exports
+
+- `IconTile`
+
+### Primitive
+
+Built on `@base-ui/react/merge-props` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

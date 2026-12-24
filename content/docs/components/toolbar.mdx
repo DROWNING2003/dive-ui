@@ -1,6 +1,6 @@
 ---
 title: Toolbar
-description: Toolbar component built on @base-ui/react and Tailwind CSS v4.
+description: Toolbar primitive built on @base-ui/react/toolbar and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="toolbar" />
@@ -8,3 +8,32 @@ description: Toolbar component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/toolbar" />
+
+## Usage
+
+```tsx
+import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarLink,
+  ToolbarInput,
+  ToolbarGroup,
+  ToolbarSeparator,
+} from "@/components/ui/toolbar";
+```
+
+## API Reference
+
+### Exports
+
+- `Toolbar`
+- `ToolbarButton`
+- `ToolbarLink`
+- `ToolbarInput`
+- `ToolbarGroup`
+- `ToolbarSeparator`
+- `ToolbarPrimitive`
+
+### Primitive
+
+Built on `@base-ui/react/toolbar` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

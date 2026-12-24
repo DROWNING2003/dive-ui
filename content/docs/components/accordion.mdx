@@ -1,6 +1,6 @@
 ---
 title: Accordion
-description: Accordion component built on @base-ui/react and Tailwind CSS v4.
+description: Accordion primitive built on @base-ui/react/accordion and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="accordion" />
@@ -8,3 +8,30 @@ description: Accordion component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/accordion" />
+
+## Usage
+
+```tsx
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionPanel,
+  AccordionContent,
+} from "@/components/ui/accordion";
+```
+
+## API Reference
+
+### Exports
+
+- `Accordion`
+- `AccordionItem`
+- `AccordionTrigger`
+- `AccordionPanel`
+- `AccordionPrimitive`
+- `AccordionContent`
+
+### Primitive
+
+Built on `@base-ui/react/accordion` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

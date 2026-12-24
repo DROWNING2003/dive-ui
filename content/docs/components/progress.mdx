@@ -1,6 +1,6 @@
 ---
 title: Progress
-description: Progress component built on @base-ui/react and Tailwind CSS v4.
+description: Progress primitive built on @base-ui/react/progress and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="progress" />
@@ -8,3 +8,30 @@ description: Progress component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/progress" />
+
+## Usage
+
+```tsx
+import {
+  Progress,
+  ProgressLabel,
+  ProgressTrack,
+  ProgressIndicator,
+  ProgressValue,
+} from "@/components/ui/progress";
+```
+
+## API Reference
+
+### Exports
+
+- `Progress`
+- `ProgressLabel`
+- `ProgressTrack`
+- `ProgressIndicator`
+- `ProgressValue`
+- `ProgressPrimitive`
+
+### Primitive
+
+Built on `@base-ui/react/progress` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

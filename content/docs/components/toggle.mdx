@@ -1,6 +1,6 @@
 ---
 title: Toggle
-description: Toggle component built on @base-ui/react and Tailwind CSS v4.
+description: Toggle primitive built on @base-ui/react/toggle and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="toggle" />
@@ -8,3 +8,37 @@ description: Toggle component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/toggle" />
+
+## Usage
+
+```tsx
+import {
+  Toggle,
+} from "@/components/ui/toggle";
+```
+
+## Variants & Sizing
+
+Supports `default` and `outline` variants across `sm`, `default`, and `lg` sizes:
+
+<ComponentPreview
+  name="toggle"
+  demo="toggle-variants"
+  demoFile="src/components/docs/demos/base-showcase-demos.tsx"
+/>
+
+## API Reference
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `"default"` \| `"outline"` | `"default"` |
+| `size` | `"default"` \| `"lg"` \| `"sm"` | `"default"` |
+
+### Exports
+
+- `Toggle`
+- `TogglePrimitive`
+
+### Primitive
+
+Built on `@base-ui/react/toggle` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

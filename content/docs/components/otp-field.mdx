@@ -1,6 +1,6 @@
 ---
 title: OTP Field
-description: OTP Field component built on @base-ui/react and Tailwind CSS v4.
+description: OTP Field primitive built on @base-ui/react/otp-field and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="otp-field" />
@@ -8,3 +8,26 @@ description: OTP Field component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/otp-field" />
+
+## Usage
+
+```tsx
+import {
+  OTPField,
+  OTPFieldInput,
+  OTPFieldSeparator,
+} from "@/components/ui/otp-field";
+```
+
+## API Reference
+
+### Exports
+
+- `OTPField`
+- `OTPFieldInput`
+- `OTPFieldSeparator`
+- `OTPFieldPrimitive`
+
+### Primitive
+
+Built on `@base-ui/react/otp-field` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

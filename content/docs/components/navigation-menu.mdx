@@ -1,6 +1,6 @@
 ---
 title: Navigation Menu
-description: Navigation Menu component built on @base-ui/react and Tailwind CSS v4.
+description: Navigation Menu primitive built on @base-ui/react/navigation-menu and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="navigation-menu" />
@@ -8,3 +8,33 @@ description: Navigation Menu component built on @base-ui/react and Tailwind CSS 
 ## Installation
 
 <InstallCommand name="@dive/navigation-menu" />
+
+## Usage
+
+```tsx
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuIndicator,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+} from "@/components/ui/navigation-menu";
+```
+
+## API Reference
+
+### Exports
+
+- `NavigationMenu`
+- `NavigationMenuContent`
+- `NavigationMenuIndicator`
+- `NavigationMenuItem`
+- `NavigationMenuLink`
+- `NavigationMenuList`
+- `NavigationMenuTrigger`
+- `NavigationMenuPositioner`
+
+### Primitive
+
+Built on `@base-ui/react/navigation-menu` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

@@ -1,6 +1,6 @@
 ---
 title: Drawer
-description: Drawer component built on @base-ui/react and Tailwind CSS v4.
+description: Drawer primitive built on @base-ui/react/checkbox and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="drawer" />
@@ -8,3 +8,51 @@ description: Drawer component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/drawer" />
+
+## Usage
+
+```tsx
+import {
+  DrawerCreateHandle,
+  Drawer,
+  DrawerPortal,
+  DrawerTrigger,
+  DrawerClose,
+  DrawerSwipeArea,
+} from "@/components/ui/drawer";
+```
+
+## API Reference
+
+### Exports
+
+- `DrawerCreateHandle`
+- `Drawer`
+- `DrawerPortal`
+- `DrawerTrigger`
+- `DrawerClose`
+- `DrawerSwipeArea`
+- `DrawerBackdrop`
+- `DrawerViewport`
+- `DrawerPopup`
+- `DrawerHeader`
+- `DrawerFooter`
+- `DrawerTitle`
+- `DrawerDescription`
+- `DrawerPanel`
+- `DrawerBar`
+- `DrawerContent`
+- `DrawerMenu`
+- `DrawerMenuItem`
+- `DrawerMenuSeparator`
+- `DrawerMenuGroup`
+- `DrawerMenuGroupLabel`
+- `DrawerMenuTrigger`
+- `DrawerMenuCheckboxItem`
+- `DrawerMenuRadioGroup`
+- `DrawerMenuRadioItem`
+- `DrawerPrimitive`
+
+### Primitive
+
+Built on `@base-ui/react/checkbox` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

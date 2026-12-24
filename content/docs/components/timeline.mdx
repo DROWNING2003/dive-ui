@@ -1,6 +1,6 @@
 ---
 title: Timeline
-description: Timeline component built on @base-ui/react and Tailwind CSS v4.
+description: Timeline primitive built on @base-ui/react/merge-props and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="timeline" />
@@ -8,3 +8,33 @@ description: Timeline component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/timeline" />
+
+## Usage
+
+```tsx
+import {
+  Timeline,
+  TimelineContent,
+  TimelineDate,
+  TimelineHeader,
+  TimelineIndicator,
+  TimelineItem,
+} from "@/components/ui/timeline";
+```
+
+## API Reference
+
+### Exports
+
+- `Timeline`
+- `TimelineContent`
+- `TimelineDate`
+- `TimelineHeader`
+- `TimelineIndicator`
+- `TimelineItem`
+- `TimelineSeparator`
+- `TimelineTitle`
+
+### Primitive
+
+Built on `@base-ui/react/merge-props` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

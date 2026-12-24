@@ -1,6 +1,6 @@
 ---
 title: Breadcrumb
-description: Breadcrumb component built on @base-ui/react and Tailwind CSS v4.
+description: Breadcrumb primitive built on @base-ui/react/merge-props and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="breadcrumb" />
@@ -8,3 +8,32 @@ description: Breadcrumb component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/breadcrumb" />
+
+## Usage
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+```
+
+## API Reference
+
+### Exports
+
+- `Breadcrumb`
+- `BreadcrumbList`
+- `BreadcrumbItem`
+- `BreadcrumbLink`
+- `BreadcrumbPage`
+- `BreadcrumbSeparator`
+- `BreadcrumbEllipsis`
+
+### Primitive
+
+Built on `@base-ui/react/merge-props` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

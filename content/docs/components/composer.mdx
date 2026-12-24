@@ -1,6 +1,6 @@
 ---
 title: Composer
-description: Composer component built on @base-ui/react and Tailwind CSS v4.
+description: Composer primitive built on @base-ui/react/button and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="composer" />
@@ -8,3 +8,42 @@ description: Composer component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/composer" />
+
+## Usage
+
+```tsx
+import {
+  Composer,
+  ComposerInput,
+  ComposerToken,
+  ComposerPopup,
+  ComposerList,
+  ComposerItem,
+} from "@/components/ui/composer";
+```
+
+## API Reference
+
+### Exports
+
+- `Composer`
+- `ComposerInput`
+- `ComposerToken`
+- `ComposerPopup`
+- `ComposerList`
+- `ComposerItem`
+- `ComposerStatus`
+- `ComposerActions`
+- `ComposerActionGroup`
+- `ComposerSubmit`
+- `ComposerChangeDetails`
+- `ComposerItemValue`
+- `ComposerPart`
+- `ComposerQuery`
+- `ComposerTokenPart`
+- `ComposerTrigger`
+- `ComposerValue`
+
+### Primitive
+
+Built on `@base-ui/react/button` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

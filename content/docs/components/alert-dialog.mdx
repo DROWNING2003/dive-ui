@@ -1,6 +1,6 @@
 ---
 title: Alert Dialog
-description: Alert Dialog component built on @base-ui/react and Tailwind CSS v4.
+description: Alert Dialog primitive built on @base-ui/react/alert-dialog and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="alert-dialog" />
@@ -8,3 +8,40 @@ description: Alert Dialog component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/alert-dialog" />
+
+## Usage
+
+```tsx
+import {
+  AlertDialogCreateHandle,
+  AlertDialog,
+  AlertDialogPortal,
+  AlertDialogTrigger,
+  AlertDialogBackdrop,
+  AlertDialogViewport,
+} from "@/components/ui/alert-dialog";
+```
+
+## API Reference
+
+### Exports
+
+- `AlertDialogCreateHandle`
+- `AlertDialog`
+- `AlertDialogPortal`
+- `AlertDialogTrigger`
+- `AlertDialogBackdrop`
+- `AlertDialogViewport`
+- `AlertDialogPopup`
+- `AlertDialogHeader`
+- `AlertDialogFooter`
+- `AlertDialogTitle`
+- `AlertDialogDescription`
+- `AlertDialogClose`
+- `AlertDialogPrimitive`
+- `AlertDialogOverlay`
+- `AlertDialogContent`
+
+### Primitive
+
+Built on `@base-ui/react/alert-dialog` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

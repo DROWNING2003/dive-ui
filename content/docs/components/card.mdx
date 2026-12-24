@@ -1,6 +1,6 @@
 ---
 title: Card
-description: Card component built on @base-ui/react and Tailwind CSS v4.
+description: Card primitive built on @base-ui/react/merge-props and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="card" />
@@ -8,3 +8,39 @@ description: Card component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/card" />
+
+## Usage
+
+```tsx
+import {
+  Card,
+  CardFrame,
+  CardFrameHeader,
+  CardFrameTitle,
+  CardFrameDescription,
+  CardFrameAction,
+} from "@/components/ui/card";
+```
+
+## API Reference
+
+### Exports
+
+- `Card`
+- `CardFrame`
+- `CardFrameHeader`
+- `CardFrameTitle`
+- `CardFrameDescription`
+- `CardFrameAction`
+- `CardFrameFooter`
+- `CardHeader`
+- `CardTitle`
+- `CardDescription`
+- `CardAction`
+- `CardPanel`
+- `CardFooter`
+- `CardContent`
+
+### Primitive
+
+Built on `@base-ui/react/merge-props` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

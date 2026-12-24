@@ -1,6 +1,6 @@
 ---
 title: Item
-description: Item component built on @base-ui/react and Tailwind CSS v4.
+description: Item primitive built on @base-ui/react/merge-props and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="item" />
@@ -8,3 +8,40 @@ description: Item component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/item" />
+
+## Usage
+
+```tsx
+import {
+  Item,
+  ItemMedia,
+  ItemContent,
+  ItemActions,
+  ItemGroup,
+  ItemSeparator,
+} from "@/components/ui/item";
+```
+
+## API Reference
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `"default"` \| `"outline"` \| `"muted"` | `"default"` |
+| `size` | `"default"` \| `"sm"` \| `"xs"` | `"default"` |
+
+### Exports
+
+- `Item`
+- `ItemMedia`
+- `ItemContent`
+- `ItemActions`
+- `ItemGroup`
+- `ItemSeparator`
+- `ItemTitle`
+- `ItemDescription`
+- `ItemHeader`
+- `ItemFooter`
+
+### Primitive
+
+Built on `@base-ui/react/merge-props` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

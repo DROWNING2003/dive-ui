@@ -1,6 +1,6 @@
 ---
 title: Meter
-description: Meter component built on @base-ui/react and Tailwind CSS v4.
+description: Meter primitive built on @base-ui/react/meter and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="meter" />
@@ -8,3 +8,30 @@ description: Meter component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/meter" />
+
+## Usage
+
+```tsx
+import {
+  Meter,
+  MeterLabel,
+  MeterTrack,
+  MeterIndicator,
+  MeterValue,
+} from "@/components/ui/meter";
+```
+
+## API Reference
+
+### Exports
+
+- `Meter`
+- `MeterLabel`
+- `MeterTrack`
+- `MeterIndicator`
+- `MeterValue`
+- `MeterPrimitive`
+
+### Primitive
+
+Built on `@base-ui/react/meter` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

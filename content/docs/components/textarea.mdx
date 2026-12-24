@@ -1,6 +1,6 @@
 ---
 title: Textarea
-description: Textarea component built on @base-ui/react and Tailwind CSS v4.
+description: Textarea primitive built on @base-ui/react/field and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="textarea" />
@@ -8,3 +8,32 @@ description: Textarea component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/textarea" />
+
+## Usage
+
+```tsx
+import {
+  Textarea,
+} from "@/components/ui/textarea";
+```
+
+## Sizing
+
+Three density presets (`sm`, `default`, `lg`) with automatic `field-sizing-content` growth:
+
+<ComponentPreview
+  name="textarea"
+  demo="textarea-sizing"
+  demoFile="src/components/docs/demos/base-showcase-demos.tsx"
+/>
+
+## API Reference
+
+### Exports
+
+- `Textarea`
+- `FieldPrimitive`
+
+### Primitive
+
+Built on `@base-ui/react/field` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

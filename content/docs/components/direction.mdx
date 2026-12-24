@@ -1,6 +1,6 @@
 ---
 title: Direction
-description: Direction component built on @base-ui/react and Tailwind CSS v4.
+description: Direction primitive built on @base-ui/react/direction-provider and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="direction" />
@@ -8,3 +8,21 @@ description: Direction component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/direction" />
+
+## Usage
+
+```tsx
+import {
+  DirectionProvider,
+} from "@/components/ui/direction";
+```
+
+## API Reference
+
+### Exports
+
+- `DirectionProvider`
+
+### Primitive
+
+Built on `@base-ui/react/direction-provider` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

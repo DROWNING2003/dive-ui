@@ -1,6 +1,6 @@
 ---
 title: Checkbox
-description: Checkbox component built on @base-ui/react and Tailwind CSS v4.
+description: Checkbox primitive built on @base-ui/react/checkbox and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="checkbox" />
@@ -8,3 +8,32 @@ description: Checkbox component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/checkbox" />
+
+## Usage
+
+```tsx
+import {
+  Checkbox,
+} from "@/components/ui/checkbox";
+```
+
+## States
+
+Supports checked, indeterminate, and disabled states via Base UI Checkbox:
+
+<ComponentPreview
+  name="checkbox"
+  demo="checkbox-states"
+  demoFile="src/components/docs/demos/base-showcase-demos.tsx"
+/>
+
+## API Reference
+
+### Exports
+
+- `Checkbox`
+- `CheckboxPrimitive`
+
+### Primitive
+
+Built on `@base-ui/react/checkbox` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

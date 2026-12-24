@@ -1,6 +1,6 @@
 ---
 title: Radio Group
-description: Radio Group component built on @base-ui/react and Tailwind CSS v4.
+description: Radio Group primitive built on @base-ui/react/radio and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="radio-group" />
@@ -8,3 +8,27 @@ description: Radio Group component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/radio-group" />
+
+## Usage
+
+```tsx
+import {
+  RadioGroup,
+  Radio,
+  RadioGroupItem,
+} from "@/components/ui/radio-group";
+```
+
+## API Reference
+
+### Exports
+
+- `RadioGroup`
+- `Radio`
+- `RadioGroupPrimitive`
+- `RadioPrimitive`
+- `RadioGroupItem`
+
+### Primitive
+
+Built on `@base-ui/react/radio` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

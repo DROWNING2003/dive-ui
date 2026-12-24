@@ -1,6 +1,6 @@
 ---
 title: Number Field
-description: Number Field component built on @base-ui/react and Tailwind CSS v4.
+description: Number Field primitive built on @base-ui/react/number-field and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="number-field" />
@@ -8,3 +8,34 @@ description: Number Field component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/number-field" />
+
+## Usage
+
+```tsx
+import {
+  NumberFieldContext,
+  NumberField,
+  NumberFieldGroup,
+  NumberFieldDecrement,
+  NumberFieldIncrement,
+  NumberFieldInput,
+} from "@/components/ui/number-field";
+```
+
+## API Reference
+
+### Exports
+
+- `NumberFieldContext`
+- `NumberField`
+- `NumberFieldGroup`
+- `NumberFieldDecrement`
+- `NumberFieldIncrement`
+- `NumberFieldInput`
+- `NumberFieldScrubArea`
+- `CursorGrowIcon`
+- `NumberFieldPrimitive`
+
+### Primitive
+
+Built on `@base-ui/react/number-field` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

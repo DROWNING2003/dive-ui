@@ -1,6 +1,6 @@
 ---
 title: Field
-description: Field component built on @base-ui/react and Tailwind CSS v4.
+description: Field primitive built on @base-ui/react/field and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="field" />
@@ -8,3 +8,35 @@ description: Field component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/field" />
+
+## Usage
+
+```tsx
+import {
+  Field,
+  FieldLabel,
+  FieldItem,
+  FieldContent,
+  FieldTitle,
+  FieldDescription,
+} from "@/components/ui/field";
+```
+
+## API Reference
+
+### Exports
+
+- `Field`
+- `FieldLabel`
+- `FieldItem`
+- `FieldContent`
+- `FieldTitle`
+- `FieldDescription`
+- `FieldError`
+- `FieldControl`
+- `FieldValidity`
+- `FieldPrimitive`
+
+### Primitive
+
+Built on `@base-ui/react/field` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

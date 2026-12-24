@@ -1,6 +1,6 @@
 ---
 title: Alert
-description: Alert component built on @base-ui/react and Tailwind CSS v4.
+description: Alert component built with Dive UI and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="alert" />
@@ -8,3 +8,37 @@ description: Alert component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/alert" />
+
+## Usage
+
+```tsx
+import {
+  Alert,
+  AlertTitle,
+  AlertDescription,
+  AlertAction,
+} from "@/components/ui/alert";
+```
+
+## Variants
+
+Five semantic alert tones (`default`, `info`, `success`, `warning`, `error`):
+
+<ComponentPreview
+  name="alert"
+  demo="alert-variants"
+  demoFile="src/components/docs/demos/base-showcase-demos.tsx"
+/>
+
+## API Reference
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `"default"` \| `"error"` \| `"info"` \| `"success"` \| `"warning"` | `"default"` |
+
+### Exports
+
+- `Alert`
+- `AlertTitle`
+- `AlertDescription`
+- `AlertAction`

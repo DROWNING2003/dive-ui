@@ -1,6 +1,6 @@
 ---
 title: Stepper
-description: Stepper component built on @base-ui/react and Tailwind CSS v4.
+description: Stepper primitive built on @base-ui/react/merge-props and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="stepper" />
@@ -8,3 +8,35 @@ description: Stepper component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/stepper" />
+
+## Usage
+
+```tsx
+import {
+  Stepper,
+  StepperItem,
+  StepperTrigger,
+  StepperIndicator,
+  StepperSeparator,
+  StepperTitle,
+} from "@/components/ui/stepper";
+```
+
+## API Reference
+
+### Exports
+
+- `Stepper`
+- `StepperItem`
+- `StepperTrigger`
+- `StepperIndicator`
+- `StepperSeparator`
+- `StepperTitle`
+- `StepperDescription`
+- `StepperPanel`
+- `StepperContent`
+- `StepperNav`
+
+### Primitive
+
+Built on `@base-ui/react/merge-props` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

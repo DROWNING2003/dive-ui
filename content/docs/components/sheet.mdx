@@ -1,6 +1,6 @@
 ---
 title: Sheet
-description: Sheet component built on @base-ui/react and Tailwind CSS v4.
+description: Sheet primitive built on @base-ui/react/dialog and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="sheet" />
@@ -8,3 +8,40 @@ description: Sheet component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/sheet" />
+
+## Usage
+
+```tsx
+import {
+  Sheet,
+  SheetPortal,
+  SheetTrigger,
+  SheetClose,
+  SheetBackdrop,
+  SheetViewport,
+} from "@/components/ui/sheet";
+```
+
+## API Reference
+
+### Exports
+
+- `Sheet`
+- `SheetPortal`
+- `SheetTrigger`
+- `SheetClose`
+- `SheetBackdrop`
+- `SheetViewport`
+- `SheetPopup`
+- `SheetHeader`
+- `SheetFooter`
+- `SheetTitle`
+- `SheetDescription`
+- `SheetPanel`
+- `SheetPrimitive`
+- `SheetOverlay`
+- `SheetContent`
+
+### Primitive
+
+Built on `@base-ui/react/dialog` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

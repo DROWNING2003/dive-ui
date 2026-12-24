@@ -1,6 +1,6 @@
 ---
 title: Fieldset
-description: Fieldset component built on @base-ui/react and Tailwind CSS v4.
+description: Fieldset primitive built on @base-ui/react/fieldset and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="fieldset" />
@@ -8,3 +8,24 @@ description: Fieldset component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/fieldset" />
+
+## Usage
+
+```tsx
+import {
+  Fieldset,
+  FieldsetLegend,
+} from "@/components/ui/fieldset";
+```
+
+## API Reference
+
+### Exports
+
+- `Fieldset`
+- `FieldsetLegend`
+- `FieldsetPrimitive`
+
+### Primitive
+
+Built on `@base-ui/react/fieldset` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

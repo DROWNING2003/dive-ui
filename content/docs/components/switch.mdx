@@ -1,6 +1,6 @@
 ---
 title: Switch
-description: Switch component built on @base-ui/react and Tailwind CSS v4.
+description: Switch primitive built on @base-ui/react/switch and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="switch" />
@@ -8,3 +8,32 @@ description: Switch component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/switch" />
+
+## Usage
+
+```tsx
+import {
+  Switch,
+} from "@/components/ui/switch";
+```
+
+## States
+
+Controlled or uncontrolled boolean switch built on Base UI Switch:
+
+<ComponentPreview
+  name="switch"
+  demo="switch-states"
+  demoFile="src/components/docs/demos/base-showcase-demos.tsx"
+/>
+
+## API Reference
+
+### Exports
+
+- `Switch`
+- `SwitchPrimitive`
+
+### Primitive
+
+Built on `@base-ui/react/switch` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

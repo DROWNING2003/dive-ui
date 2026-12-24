@@ -1,6 +1,6 @@
 ---
 title: Group
-description: Group component built on @base-ui/react and Tailwind CSS v4.
+description: Group primitive built on @base-ui/react/merge-props and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="group" />
@@ -8,3 +8,31 @@ description: Group component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/group" />
+
+## Usage
+
+```tsx
+import {
+  Group,
+  GroupText,
+  GroupSeparator,
+  ButtonGroup,
+  ButtonGroupText,
+  ButtonGroupSeparator,
+} from "@/components/ui/group";
+```
+
+## API Reference
+
+### Exports
+
+- `Group`
+- `GroupText`
+- `GroupSeparator`
+- `ButtonGroup`
+- `ButtonGroupText`
+- `ButtonGroupSeparator`
+
+### Primitive
+
+Built on `@base-ui/react/merge-props` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.

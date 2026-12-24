@@ -1,6 +1,6 @@
 ---
 title: Slider
-description: Slider component built on @base-ui/react and Tailwind CSS v4.
+description: Slider primitive built on @base-ui/react/slider and Tailwind CSS v4 semantic tokens.
 ---
 
 <ComponentPreview name="slider" />
@@ -8,3 +8,24 @@ description: Slider component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/slider" />
+
+## Usage
+
+```tsx
+import {
+  Slider,
+  SliderValue,
+} from "@/components/ui/slider";
+```
+
+## API Reference
+
+### Exports
+
+- `Slider`
+- `SliderValue`
+- `SliderPrimitive`
+
+### Primitive
+
+Built on `@base-ui/react/slider` — supports Base UI's `render` prop composition and data-attribute state styling without `asChild`.
