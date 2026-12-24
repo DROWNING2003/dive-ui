@@ -5475,13 +5475,13 @@
       "name": "reviewable-diff",
       "type": "registry:component",
       "title": "Reviewable Diff",
-      "description": "Reviewable Diff component built on Dive UI primitives.",
+      "description": "Interactive per-hunk code diff review card with Keep/Discard/Undo, collapsible hunks, line numbers, variants, sizing, and extensible slots.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
-        "@dive/ai-surfaces",
         "@dive/code-diff",
+        "@dive/collapsible",
         "@dive/utils"
       ],
       "files": [

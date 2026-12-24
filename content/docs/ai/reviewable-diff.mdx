@@ -1,6 +1,6 @@
 ---
 title: Reviewable Diff
-description: Reviewable Diff component built on Dive UI primitives.
+description: Interactive per-hunk code diff review card with Keep/Discard/Undo, collapsible hunks, line numbers, variants, sizing, and extensible slots.
 ---
 
 <ComponentPreview name="reviewable-diff" />
@@ -8,3 +8,101 @@ description: Reviewable Diff component built on Dive UI primitives.
 ## Installation
 
 <InstallCommand name="@dive/reviewable-diff" />
+
+## Usage
+
+`ReviewableDiff` works in both uncontrolled (drop-in) and controlled modes:
+
+```tsx
+import { ReviewableDiff, type DiffHunk } from "@/components/blocks/reviewable-diff";
+
+const hunks: DiffHunk[] = [
+  {
+    id: "h1",
+    range: "@@ -12,6 +12,7 @@",
+    decision: "pending",
+    lines: [
+      { kind: "context", text: "  const composer = useComposer();" },
+      { kind: "removed", text: '  const [draft, setDraft] = useState("");' },
+      { kind: "added", text: "  const draft = useDraft(threadId);" },
+    ],
+  },
+];
+
+export function Example() {
+  return (
+    <ReviewableDiff
+      filename="src/components/composer.tsx"
+      hunks={hunks}
+      onApply={(keptIds) => console.log("Applying:", keptIds)}
+    />
+  );
+}
+```
+
+## Variants
+
+`ReviewableDiff` ships with three visual variants via the `variant` prop:
+
+- `tray` *(default)* — Double-bezel tactile container with subtle outer recess.
+- `surface` — Single-layer bordered card for IDE panels and sidebars.
+- `minimal` — Lightweight hairline diff card for inline chat messages.
+
+<ComponentPreview
+  name="reviewable-diff"
+  demo="reviewable-diff-variants"
+  demoFile="src/components/docs/demos/reviewable-diff-variants-demo.tsx"
+/>
+
+## Sizing
+
+Adjust padding and monospace scale with `size` (`sm`, `default`, `lg`):
+
+<ComponentPreview
+  name="reviewable-diff"
+  demo="reviewable-diff-sizing"
+  demoFile="src/components/docs/demos/reviewable-diff-sizing-demo.tsx"
+/>
+
+## Slots
+
+Extend the diff card without forking its source using `headerAction`, `renderHunkActions`, and `footer`, paired with the exported `ReviewableDiffAction` primitive:
+
+<ComponentPreview
+  name="reviewable-diff"
+  demo="reviewable-diff-slots"
+  demoFile="src/components/docs/demos/reviewable-diff-slots-demo.tsx"
+/>
+
+## API Reference
+
+### ReviewableDiff
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `filename` | `string` | — | File path shown in the header bar. |
+| `hunks` | `readonly DiffHunk[]` | — | Unified diff hunks to review. |
+| `variant` | `"tray" \| "surface" \| "minimal"` | `"tray"` | Visual frame style of the card. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Padding and typography density. |
+| `showLineNumbers` | `boolean` | `true` | Renders line numbers parsed from each hunk's `range`. |
+| `collapsible` | `boolean` | `true` | Allows collapsing/expanding each hunk smoothly via `@dive/collapsible`. |
+| `onKeep` | `(id: string) => void` | — | Controlled accept handler (omit both `onKeep`/`onDiscard` for uncontrolled mode). |
+| `onDiscard` | `(id: string) => void` | — | Controlled reject handler. |
+| `onReset` | `(id: string) => void` | — | Enables the Undo button on decided hunks in controlled mode. |
+| `onKeepAll` | `() => void` | — | Custom handler for the `Keep all` button. |
+| `onApply` | `(keptIds: string[]) => void` | — | Renders the `Apply N` button once all hunks are reviewed. |
+| `headerAction` | `ReactNode` | — | Custom control rendered on the right of the header bar. |
+| `renderHunkActions` | `(hunk: DiffHunk) => ReactNode` | — | Custom actions rendered inside each hunk header. |
+| `footer` | `ReactNode` | — | Replaces the default summary + Apply footer bar. |
+
+### ReviewableDiffAction
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `"default" \| "primary" \| "accept" \| "danger"` | `"default"` | Visual emphasis of the inline pill button. |
+
+### Exported Sub-Primitives
+
+- `ReviewableDiff` *(and default export)*
+- `ReviewableDiffAction`
+- `ReviewableDiffStats`
