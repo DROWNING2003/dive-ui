@@ -33,7 +33,7 @@ const DEMO_ITEMS: BottomNavItem[] = [
 export default function BottomNavDemo() {
   const [variant, setVariant] = React.useState<BottomNavVariant>("floating");
   const [showLabels, setShowLabels] =
-    React.useState<BottomNavLabelMode>("active");
+    React.useState<BottomNavLabelMode>("always");
   const [activeId, setActiveId] = React.useState("home");
 
   const activeItem = DEMO_ITEMS.find((item) => item.id === activeId);

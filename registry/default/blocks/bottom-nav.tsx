@@ -1,6 +1,12 @@
 "use client";
 
-import { LayoutGroup, MotionConfig, motion } from "motion/react";
+import {
+  animate,
+  MotionConfig,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+} from "motion/react";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
@@ -40,11 +46,14 @@ export interface BottomNavProps {
   className?: string;
 }
 
-const INDICATOR_SPRING = {
+/** Critically damped spring (Apple WWDC Fluid Interfaces default: damping 1.0, bounce 0). */
+const SETTLE_SPRING = {
   type: "spring",
-  bounce: 0.16,
-  duration: 0.42,
+  bounce: 0,
+  duration: 0.34,
 } as const;
+
+const DRAG_THRESHOLD = 6;
 
 export function BottomNav({
   items,
@@ -57,18 +66,154 @@ export function BottomNav({
   ariaLabel = "Bottom navigation",
   className,
 }: BottomNavProps) {
-  const groupId = React.useId();
+  const reduceMotion = useReducedMotion();
   const [internalActive, setInternalActive] = React.useState(
     defaultActiveId ?? items[0]?.id ?? "",
   );
+  const [isScrubbing, setIsScrubbing] = React.useState(false);
   const currentId = activeId ?? internalActive;
 
-  const handleSelect = (item: BottomNavItem) => {
-    if (item.disabled) return;
-    if (activeId === undefined) {
-      setInternalActive(item.id);
+  const trackRef = React.useRef<HTMLDivElement>(null);
+  const itemRefs = React.useRef<Map<string, HTMLElement>>(new Map());
+  const mountedRef = React.useRef(false);
+  const scrubRef = React.useRef<{
+    pointerId: number;
+    startX: number;
+    active: boolean;
+    lastId: string;
+  } | null>(null);
+  const suppressClickRef = React.useRef(false);
+
+  const indicatorX = useMotionValue(0);
+  const indicatorWidth = useMotionValue(0);
+  const indicatorOpacity = useMotionValue(0);
+
+  const selectItem = React.useCallback(
+    (item: BottomNavItem) => {
+      if (item.disabled) return;
+      if (activeId === undefined) {
+        setInternalActive(item.id);
+      }
+      onSelect?.(item);
+    },
+    [activeId, onSelect],
+  );
+
+  const measureActive = React.useCallback(
+    (immediate = false) => {
+      const el = itemRefs.current.get(currentId);
+      const track = trackRef.current;
+      if (!el || !track) return;
+
+      const trackRect = track.getBoundingClientRect();
+      const itemRect = el.getBoundingClientRect();
+      const targetX = itemRect.left - trackRect.left;
+      const targetW = itemRect.width;
+
+      if (immediate || reduceMotion || !mountedRef.current) {
+        indicatorX.jump(targetX);
+        indicatorWidth.jump(targetW);
+        indicatorOpacity.jump(1);
+        mountedRef.current = true;
+        return;
+      }
+
+      animate(indicatorX, targetX, SETTLE_SPRING);
+      animate(indicatorWidth, targetW, SETTLE_SPRING);
+      indicatorOpacity.set(1);
+    },
+    [currentId, indicatorOpacity, indicatorWidth, indicatorX, reduceMotion],
+  );
+
+  // Sync indicator on selection, variant, or label mode changes.
+  React.useLayoutEffect(() => {
+    measureActive(false);
+  }, [measureActive, variant, showLabels, items.length]);
+
+  // Keep indicator locked to exact DOM geometry on resize or label width transitions.
+  React.useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const ro = new ResizeObserver(() => {
+      if (!scrubRef.current?.active) {
+        measureActive(true);
+      }
+    });
+    ro.observe(track);
+    for (const el of itemRefs.current.values()) {
+      ro.observe(el);
     }
-    onSelect?.(item);
+    return () => ro.disconnect();
+  }, [measureActive, items]);
+
+  // 1:1 horizontal pointer scrubbing across the bar (iOS Tab Bar feel).
+  const itemAtClientX = (clientX: number): BottomNavItem | null => {
+    for (const item of items) {
+      if (item.disabled) continue;
+      const el = itemRefs.current.get(item.id);
+      if (!el) continue;
+      const r = el.getBoundingClientRect();
+      if (clientX >= r.left && clientX <= r.right) {
+        return item;
+      }
+    }
+    return null;
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    scrubRef.current = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      active: false,
+      lastId: currentId,
+    };
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const scrub = scrubRef.current;
+    const track = trackRef.current;
+    if (!scrub || scrub.pointerId !== e.pointerId || !track) return;
+
+    if (!scrub.active) {
+      if (Math.abs(e.clientX - scrub.startX) < DRAG_THRESHOLD) return;
+      scrub.active = true;
+      setIsScrubbing(true);
+      try {
+        track.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore capture errors on synthetic events.
+      }
+    }
+
+    const trackRect = track.getBoundingClientRect();
+    const w = indicatorWidth.get();
+    const minX = variant === "docked" ? 0 : 4;
+    const maxX = Math.max(minX, trackRect.width - w - minX);
+    const rawX = e.clientX - trackRect.left - w / 2;
+    const clampedX = Math.min(maxX, Math.max(minX, rawX));
+    indicatorX.set(clampedX);
+
+    const hit = itemAtClientX(e.clientX);
+    if (hit && hit.id !== scrub.lastId) {
+      scrub.lastId = hit.id;
+      selectItem(hit);
+    }
+  };
+
+  const endScrub = (e: React.PointerEvent<HTMLDivElement>) => {
+    const scrub = scrubRef.current;
+    if (!scrub || scrub.pointerId !== e.pointerId) return;
+    const wasScrubbing = scrub.active;
+    scrubRef.current = null;
+    if (wasScrubbing) {
+      setIsScrubbing(false);
+      suppressClickRef.current = true;
+      window.setTimeout(() => {
+        suppressClickRef.current = false;
+      }, 0);
+      measureActive(false);
+    }
   };
 
   const renderBadge = (badge: BottomNavItem["badge"], active: boolean) => {
@@ -78,7 +223,7 @@ export function BottomNav({
         <span
           aria-hidden="true"
           className={cn(
-            "absolute top-0.5 right-0.5 size-1.5 rounded-full transition-colors duration-200",
+            "absolute top-0.5 right-0.5 size-1.5 rounded-full transition-colors duration-150",
             active && variant === "floating"
               ? "bg-background"
               : "bg-foreground",
@@ -89,7 +234,7 @@ export function BottomNav({
     return (
       <span
         className={cn(
-          "absolute -top-1 -right-2 inline-flex min-w-4 items-center justify-center rounded-full px-1 font-mono text-[9px] font-medium leading-4 tabular-nums transition-colors duration-200",
+          "absolute -top-1 -right-2 inline-flex min-w-4 items-center justify-center rounded-full px-1 font-mono text-[9px] font-medium leading-4 tabular-nums transition-colors duration-150",
           active && variant === "floating"
             ? "bg-background text-foreground"
             : "bg-foreground text-background",
@@ -106,12 +251,12 @@ export function BottomNav({
       showLabels === "always" || (showLabels === "active" && active);
 
     const itemClassName = cn(
-      "group relative inline-flex select-none items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-ring",
-      "transition-[color,transform] duration-150 ease-out active:scale-[0.95]",
+      "group relative z-10 inline-flex select-none items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-ring",
+      "transition-[color,transform] duration-100 ease-out active:scale-[0.96]",
       item.disabled && "pointer-events-none opacity-40",
       variant === "floating" &&
         cn(
-          "h-10 rounded-full px-3.5 text-xs font-medium",
+          "h-10 gap-2 rounded-full px-3.5 text-xs font-medium",
           active
             ? "text-background"
             : "text-muted-foreground hover:text-foreground",
@@ -132,70 +277,22 @@ export function BottomNav({
         ),
     );
 
+    const setRef = (node: HTMLElement | null) => {
+      if (node) {
+        itemRefs.current.set(item.id, node);
+      } else {
+        itemRefs.current.delete(item.id);
+      }
+    };
+
     const content = (
       <>
-        {active && variant === "floating" ? (
-          <motion.span
-            layoutId={`${groupId}-pill`}
-            aria-hidden="true"
-            style={{ borderRadius: 9999 }}
-            className="pointer-events-none absolute inset-0 bg-foreground"
-            transition={INDICATOR_SPRING}
-          />
-        ) : null}
-
-        {active && variant === "docked" ? (
-          <motion.span
-            layoutId={`${groupId}-bar`}
-            aria-hidden="true"
-            style={{ borderRadius: 9999 }}
-            className="pointer-events-none absolute top-0 inset-x-5 h-0.5 bg-foreground"
-            transition={INDICATOR_SPRING}
-          />
-        ) : null}
-
-        {active && variant === "minimal" ? (
-          <motion.span
-            layoutId={`${groupId}-tile`}
-            aria-hidden="true"
-            style={{ borderRadius: 12 }}
-            className="pointer-events-none absolute inset-0 bg-muted"
-            transition={INDICATOR_SPRING}
-          />
-        ) : null}
-
-        <span
-          className={cn(
-            "relative z-10 inline-flex shrink-0 items-center justify-center transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [&_svg]:size-4",
-            !active && "group-hover:scale-110",
-          )}
-        >
+        <span className="relative inline-flex shrink-0 items-center justify-center [&_svg]:size-4">
           {item.icon}
           {renderBadge(item.badge, active)}
         </span>
-
-        {variant === "floating" && showLabels === "active" ? (
-          <span
-            className={cn(
-              "relative z-10 grid overflow-hidden transition-[grid-template-columns,opacity,margin] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
-              active
-                ? "ml-2 grid-cols-[1fr] opacity-100"
-                : "ml-0 grid-cols-[0fr] opacity-0",
-            )}
-          >
-            <span className="min-w-0 overflow-hidden whitespace-nowrap leading-none">
-              {item.label}
-            </span>
-          </span>
-        ) : labelVisible ? (
-          <span
-            className={cn(
-              "relative z-10 truncate leading-none",
-              variant === "floating" && "ml-2",
-            )}
-          >
-            {item.label}
-          </span>
+        {labelVisible ? (
+          <span className="truncate leading-none">{item.label}</span>
         ) : (
           <span className="sr-only">{item.label}</span>
         )}
@@ -204,9 +301,20 @@ export function BottomNav({
 
     if (renderLink && item.href) {
       return (
-        <React.Fragment key={item.id}>
-          {renderLink(item, itemClassName, content, () => handleSelect(item))}
-        </React.Fragment>
+        <span
+          key={item.id}
+          ref={setRef}
+          className={cn("inline-flex", variant === "docked" && "flex-1")}
+        >
+          {renderLink(
+            item,
+            cn(itemClassName, variant === "docked" && "w-full"),
+            content,
+            () => {
+              if (!suppressClickRef.current) selectItem(item);
+            },
+          )}
+        </span>
       );
     }
 
@@ -214,13 +322,17 @@ export function BottomNav({
       return (
         <a
           key={item.id}
+          ref={setRef}
           href={item.href}
           aria-current={active ? "page" : undefined}
+          draggable={false}
           onClick={(e) => {
-            if (item.href?.startsWith("#")) {
+            if (suppressClickRef.current || item.href?.startsWith("#")) {
               e.preventDefault();
             }
-            handleSelect(item);
+            if (!suppressClickRef.current) {
+              selectItem(item);
+            }
           }}
           className={itemClassName}
         >
@@ -232,15 +344,48 @@ export function BottomNav({
     return (
       <button
         key={item.id}
+        ref={setRef}
         type="button"
         disabled={item.disabled}
         aria-current={active ? "page" : undefined}
-        onClick={() => handleSelect(item)}
+        onClick={() => {
+          if (!suppressClickRef.current) {
+            selectItem(item);
+          }
+        }}
         className={itemClassName}
       >
         {content}
       </button>
     );
+  };
+
+  const indicator = (
+    <motion.span
+      aria-hidden="true"
+      style={{
+        x: indicatorX,
+        width: indicatorWidth,
+        opacity: indicatorOpacity,
+      }}
+      animate={{ scale: isScrubbing ? 1.03 : 1 }}
+      transition={{ duration: 0.14, ease: [0.23, 1, 0.32, 1] }}
+      className={cn(
+        "pointer-events-none absolute left-0 will-change-transform",
+        variant === "floating" && "inset-y-1 rounded-full bg-foreground",
+        variant === "docked" && "top-0 h-0.5 rounded-full bg-foreground",
+        variant === "minimal" && "inset-y-1.5 rounded-xl bg-muted",
+      )}
+    />
+  );
+
+  const trackProps = {
+    ref: trackRef,
+    onPointerDown: handlePointerDown,
+    onPointerMove: handlePointerMove,
+    onPointerUp: endScrub,
+    onPointerCancel: endScrub,
+    onLostPointerCapture: endScrub,
   };
 
   let body: React.ReactNode;
@@ -256,7 +401,11 @@ export function BottomNav({
           className,
         )}
       >
-        <div className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-card/95 p-1 shadow-lg shadow-black/10 dark:shadow-black/40">
+        <div
+          {...trackProps}
+          className="relative inline-flex touch-pan-y items-center gap-1 rounded-full border border-border/70 bg-card/95 p-1 shadow-lg shadow-black/10 dark:shadow-black/40"
+        >
+          {indicator}
           {items.map(renderItem)}
         </div>
       </nav>
@@ -272,7 +421,11 @@ export function BottomNav({
           className,
         )}
       >
-        <div className="mx-auto flex max-w-lg items-center justify-around px-2">
+        <div
+          {...trackProps}
+          className="relative mx-auto flex max-w-lg touch-pan-y items-center justify-around px-2"
+        >
+          {indicator}
           {items.map(renderItem)}
         </div>
       </nav>
@@ -284,20 +437,22 @@ export function BottomNav({
         data-slot="bottom-nav"
         data-variant="minimal"
         className={cn(
-          "inline-flex items-center gap-1 rounded-2xl border border-border/70 bg-card p-1.5",
+          "inline-flex rounded-2xl border border-border/70 bg-card",
           className,
         )}
       >
-        {items.map(renderItem)}
+        <div
+          {...trackProps}
+          className="relative inline-flex touch-pan-y items-center gap-1 p-1.5"
+        >
+          {indicator}
+          {items.map(renderItem)}
+        </div>
       </nav>
     );
   }
 
-  return (
-    <MotionConfig reducedMotion="user">
-      <LayoutGroup id={groupId}>{body}</LayoutGroup>
-    </MotionConfig>
-  );
+  return <MotionConfig reducedMotion="user">{body}</MotionConfig>;
 }
 
 export default BottomNav;
