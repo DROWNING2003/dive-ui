@@ -6397,6 +6397,26 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "theme-customizer",
+      "type": "registry:block",
+      "title": "Theme Customizer",
+      "description": "One-click OKLCH theme color and border-radius customizer with the Dive 35mm underwater silver-stone palette and CSS token export.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/popover",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/theme-customizer.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

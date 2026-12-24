@@ -326,7 +326,7 @@ export default function SmoothDrawer({
               </div>
 
               <button
-                className="mt-4 flex h-10 w-full items-center justify-center gap-2 rounded-full bg-foreground font-medium text-sm text-background outline-none transition-opacity duration-150 ease-out hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card active:opacity-80"
+                className="mt-4 flex h-10 w-full items-center justify-center gap-2 rounded-full bg-primary font-medium text-sm text-primary-foreground outline-none transition-opacity duration-150 ease-out hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card active:opacity-80"
                 onClick={handleConfirm}
                 type="button"
               >

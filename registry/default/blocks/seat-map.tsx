@@ -421,7 +421,7 @@ export default function SeatMap({
             className="bg-muted ring-1 ring-border ring-inset"
             label="Free"
           />
-          <Legend className="bg-foreground" label="Yours" />
+          <Legend className="bg-primary" label="Yours" />
           <Legend
             className="bg-[repeating-linear-gradient(135deg,var(--border)_0_2px,transparent_2px_4px)]"
             label="Sold"
@@ -478,7 +478,7 @@ export default function SeatMap({
               "mt-3 flex h-10 w-full items-center justify-between rounded-full px-4 font-medium text-sm outline-none transition-opacity duration-150",
               "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card",
               picked.length > 0
-                ? "bg-foreground text-background hover:opacity-90"
+                ? "bg-primary text-primary-foreground hover:opacity-90"
                 : "bg-muted text-muted-foreground"
             )}
             disabled={picked.length === 0}
@@ -541,7 +541,7 @@ function SeatButton({
           "cursor-not-allowed bg-[repeating-linear-gradient(135deg,var(--border)_0_2px,transparent_2px_4px)]",
         !(isTaken || isSelected) &&
           "cursor-pointer bg-muted text-muted-foreground ring-1 ring-border/70 ring-inset hover:bg-muted-foreground/15",
-        isSelected && "cursor-pointer bg-foreground text-background",
+        isSelected && "cursor-pointer bg-primary text-primary-foreground",
         isStranded && "ring-[1.5px] ring-foreground/80 ring-inset"
       )}
       data-seat={seat.id}

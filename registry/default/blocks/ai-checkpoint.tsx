@@ -293,7 +293,7 @@ function Checkpoint({
       </span>
       <button
         className={cn(
-          "absolute top-1/2 right-0 z-10 h-6 -translate-y-1/2 rounded-full bg-foreground px-2.5 font-medium text-[11.5px] text-background outline-hidden",
+          "absolute top-1/2 right-0 z-10 h-6 -translate-y-1/2 rounded-full bg-primary px-2.5 font-medium text-[11.5px] text-primary-foreground outline-hidden",
           "transition-[opacity,translate,filter] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:opacity-90 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "[@media(hover:none)]:bg-muted [@media(hover:none)]:text-foreground",
           "[@media(hover:hover)]:translate-x-1 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/cp:translate-x-0 [@media(hover:hover)]:group-hover/cp:opacity-100"

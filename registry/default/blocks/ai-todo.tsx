@@ -422,7 +422,7 @@ function Check({ status }: { status: TodoStatus }) {
       ) : null}
       <span
         className={cn(
-          "absolute inset-0 flex items-center justify-center rounded-full bg-foreground text-background transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+          "absolute inset-0 flex items-center justify-center rounded-full bg-primary text-primary-foreground transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
           complete ? "scale-100 opacity-100" : "scale-90 opacity-0"
         )}
       >

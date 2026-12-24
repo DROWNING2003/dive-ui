@@ -223,8 +223,8 @@ export function BottomNav({
           className={cn(
             "absolute top-0.5 right-0.5 size-1.5 rounded-full transition-colors duration-150",
             active && variant === "floating"
-              ? "bg-background"
-              : "bg-foreground",
+              ? "bg-primary-foreground"
+              : "bg-primary",
           )}
         />
       );
@@ -234,8 +234,8 @@ export function BottomNav({
         className={cn(
           "absolute -top-1 -right-2 inline-flex min-w-4 items-center justify-center rounded-full px-1 font-mono text-[9px] font-medium leading-4 tabular-nums transition-colors duration-150",
           active && variant === "floating"
-            ? "bg-background text-foreground"
-            : "bg-foreground text-background",
+            ? "bg-primary-foreground text-primary"
+            : "bg-primary text-primary-foreground",
         )}
       >
         {badge}
@@ -256,7 +256,7 @@ export function BottomNav({
         cn(
           "h-10 gap-2 rounded-full px-3.5 text-xs font-medium",
           active
-            ? "text-background"
+            ? "text-primary-foreground"
             : "text-muted-foreground hover:text-foreground",
         ),
       variant === "docked" &&
@@ -382,8 +382,8 @@ export function BottomNav({
       transition={{ duration: 0.14, ease: [0.23, 1, 0.32, 1] }}
       className={cn(
         "pointer-events-none absolute left-0 will-change-transform",
-        variant === "floating" && "inset-y-1 rounded-full bg-foreground",
-        variant === "docked" && "top-0 h-0.5 rounded-full bg-foreground",
+        variant === "floating" && "inset-y-1 rounded-full bg-primary",
+        variant === "docked" && "top-0 h-0.5 rounded-full bg-primary",
         variant === "minimal" && "inset-y-1.5 rounded-xl bg-muted",
       )}
     />

@@ -629,6 +629,10 @@ export const COMPONENT_DESCRIPTIONS: Record<string, LocalizedDescription> = {
     en: "A searchable multi-tag input supporting creation, removal, and keyboard navigation.",
     zh: "支持搜索、新建、删除与键盘导航的多标签输入选择器。",
   },
+  "theme-customizer": {
+    en: "One-click OKLCH theme color and border-radius customizer with the signature Dive 35mm underwater silver-stone palette.",
+    zh: "一键切换 OKLCH 主题色与圆角的主题定制器，内置 Dive 35mm 水下石雕银灰默认主题并支持复制 CSS 变量。",
+  },
   "theme-switcher": {
     en: "A compact segmented toggle for switching between light, dark, and system themes.",
     zh: "用于在亮色、暗色与跟随系统主题间一键切换的紧凑分段开关。",

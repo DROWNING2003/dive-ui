@@ -305,14 +305,14 @@ export default function SlideToConfirm({
         {/* Monochrome high-contrast ink fill as the thumb sweeps across. */}
         <motion.div
           aria-hidden
-          className="absolute inset-0 bg-foreground transition-colors duration-300 ease-out motion-reduce:transition-none"
+          className="absolute inset-0 bg-primary transition-colors duration-300 ease-out motion-reduce:transition-none"
           style={{ clipPath: fillClip, opacity: fillOpacity }}
         >
           <AnimatePresence initial={false} mode="popLayout">
             <motion.span
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               className={cn(
-                "absolute inset-0 flex items-center justify-center gap-2 whitespace-nowrap font-medium text-sm text-background",
+                "absolute inset-0 flex items-center justify-center gap-2 whitespace-nowrap font-medium text-sm text-primary-foreground",
                 phase === "idle" || phase === "dragging" ? "pl-6" : "pr-6"
               )}
               exit={{ opacity: 0, y: -8, filter: "blur(2px)" }}

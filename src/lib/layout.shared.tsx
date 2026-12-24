@@ -1,6 +1,7 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
 import { FileText } from "lucide-react";
 import { getMessages, normalizeLocale } from "@/lib/i18n";
+import { ThemeCustomizer } from "@/registry/default/blocks/theme-customizer";
 
 export function baseOptions(lang?: string): BaseLayoutProps {
   const locale = normalizeLocale(lang);
@@ -74,6 +75,15 @@ export function baseOptions(lang?: string): BaseLayoutProps {
         label: "llms.txt",
         icon: <FileText />,
         url: "/llms.txt",
+      },
+      {
+        type: "custom",
+        children: (
+          <ThemeCustomizer
+            triggerLabel={locale === "zh" ? "主题色" : "Theme"}
+          />
+        ),
+        secondary: true,
       },
     ],
   };

@@ -1,0 +1,41 @@
+---
+title: Theme Customizer
+description: One-click OKLCH theme color and border-radius customizer with the signature Dive 35mm underwater silver-stone palette and CSS token export.
+---
+
+<ComponentPreview name="theme-customizer" />
+
+## Installation
+
+<InstallCommand name="@dive/theme-customizer" />
+
+## Usage
+
+```tsx
+import { ThemeCustomizer } from "@/components/blocks/theme-customizer";
+
+export function HeaderActions() {
+  return <ThemeCustomizer mode="popover" triggerLabel="Theme" />;
+}
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mode` | `"popover" \| "inline"` | `"popover"` | Render as a header popover button or an inline card panel. |
+| `triggerLabel` | `string` | `"Theme"` | Label shown on the popover trigger button. |
+| `defaultTheme` | `"dive" \| "mono" \| "abyss" \| "kelp" \| "amber" \| "coral"` | `"dive"` | Initial theme preset when nothing is stored. |
+| `defaultRadius` | `string` | `"0.625rem"` | Initial `--radius` value. |
+| `persist` | `boolean` | `true` | Persist selected theme and radius in `localStorage`. |
+| `onChange` | `(state) => void` | — | Callback fired whenever theme or radius changes. |
+
+### Exports
+
+- `ThemeCustomizer`
+- `DIVE_THEME_PRESETS`
+- `DIVE_RADIUS_OPTIONS`
+- `applyDiveTheme`
+- `ThemeCustomizerProps`
+- `DiveThemeId`
+- `DiveThemePreset`

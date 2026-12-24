@@ -253,8 +253,8 @@ export default function SmoothTab({
   value,
   onChange,
   className,
-  activeColor = "bg-foreground",
-  activeTextColor = "text-background",
+  activeColor = "bg-primary",
+  activeTextColor = "text-primary-foreground",
   label = "Sections",
 }: SmoothTabProps) {
   const count = items.length;

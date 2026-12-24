@@ -551,7 +551,7 @@ function Row({
           <span
             aria-hidden="true"
             className={cn(
-              "absolute top-8 bottom-[-8px] left-[11.5px] w-px origin-top bg-foreground transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none",
+              "absolute top-8 bottom-[-8px] left-[11.5px] w-px origin-top bg-primary transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none",
               filled ? "scale-y-100" : "scale-y-0"
             )}
           />
@@ -634,7 +634,7 @@ function Node({ status, index }: { status: PlanStepStatus; index: number }) {
           shell,
           status === "error"
             ? "bg-destructive text-destructive-foreground"
-            : "bg-foreground text-background",
+            : "bg-primary text-primary-foreground",
           status === "done" || status === "error" ? "opacity-100" : "opacity-0"
         )}
       >
