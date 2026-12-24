@@ -382,3 +382,30 @@ export function getLocalizedDocDescription(
   }
   return fallback;
 }
+
+export function localizePageTree<T extends { children?: unknown[]; type?: string; url?: string; description?: unknown }>(
+  node: T,
+  locale: Locale,
+): T {
+  const localizedChildren = Array.isArray(node.children)
+    ? node.children.map((child) =>
+        child && typeof child === "object"
+          ? localizePageTree(child as T, locale)
+          : child,
+      )
+    : undefined;
+
+  if (node.type === "page" && typeof node.url === "string") {
+    const leaf = node.url.split("/").filter(Boolean).at(-1);
+    const localized = leaf ? COMPONENT_DESCRIPTIONS[leaf]?.[locale] : undefined;
+    if (localized) {
+      return {
+        ...node,
+        description: localized,
+        ...(localizedChildren ? { children: localizedChildren } : {}),
+      };
+    }
+  }
+
+  return localizedChildren ? { ...node, children: localizedChildren } : node;
+}
