@@ -17,7 +17,7 @@ const Example = () => (
     <Pill>
       <PillAvatar
         fallback="HB"
-        src="https://pbs.twimg.com/profile_images/1748718473595789312/PbqJh9hk_400x400.jpg"
+        src="/demo/avatars/avatar-1.svg"
       />
       @haydenbleasel
     </Pill>
@@ -62,15 +62,15 @@ const Example = () => (
       <PillAvatarGroup>
         <PillAvatar
           fallback="HB"
-          src="https://pbs.twimg.com/profile_images/1748718473595789312/PbqJh9hk_400x400.jpg"
+          src="/demo/avatars/avatar-2.svg"
         />
         <PillAvatar
           fallback="SC"
-          src="https://pbs.twimg.com/profile_images/1593304942210478080/TUYae5z7_400x400.jpg"
+          src="/demo/avatars/avatar-3.svg"
         />
         <PillAvatar
           fallback="LR"
-          src="https://pbs.twimg.com/profile_images/1862717563311968256/xfgt1L9l_400x400.jpg"
+          src="/demo/avatars/avatar-4.svg"
         />
       </PillAvatarGroup>
       Loved by millions

@@ -65,7 +65,7 @@ const DEMO_ITEMS: UploadItem[] = [
     status: "done",
     progress: 1,
     isVideo: false,
-    url: "https://example.com/launch-hero.png",
+    url: "/brand/dive-hero-still.jpg",
   },
   {
     id: "demo-2",

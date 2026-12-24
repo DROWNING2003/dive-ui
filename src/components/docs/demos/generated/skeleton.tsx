@@ -16,7 +16,7 @@ const users = [
     fallback: "SJ",
     followers: "15k",
     image:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&dpr=2&q=80",
+      "/demo/avatars/avatar-1.svg",
     name: "Sarah Johnson",
     role: "Design Engineer",
   },
@@ -25,7 +25,7 @@ const users = [
     fallback: "MA",
     followers: "8k",
     image:
-      "https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=80&h=80&dpr=2&q=80",
+      "/demo/avatars/avatar-2.svg",
     name: "Mark Bennett Andersson",
     role: "Product Designer",
   },
@@ -34,7 +34,7 @@ const users = [
     fallback: "AR",
     followers: "12k",
     image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&dpr=2&q=80",
+      "/demo/avatars/avatar-3.svg",
     name: "Alex Rivera",
     role: "UI/UX Designer",
   },

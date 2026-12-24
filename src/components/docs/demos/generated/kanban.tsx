@@ -151,7 +151,7 @@ export default function Pattern() {
         priority: "high",
         assignee: "Alex Johnson",
         assigneeAvatar:
-          "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=96&h=96&dpr=2&q=80",
+          "/demo/avatars/avatar-1.svg",
         dueDate: "Jan 10, 2025",
       },
       {
@@ -160,7 +160,7 @@ export default function Pattern() {
         priority: "medium",
         assignee: "Sarah Chen",
         assigneeAvatar:
-          "https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=96&h=96&dpr=2&q=80",
+          "/demo/avatars/avatar-2.svg",
         dueDate: "Jan 15, 2025",
       },
       {
@@ -169,7 +169,7 @@ export default function Pattern() {
         priority: "low",
         assignee: "Michael Rodriguez",
         assigneeAvatar:
-          "https://images.unsplash.com/photo-1584308972272-9e4e7685e80f?w=96&h=96&dpr=2&q=80",
+          "/demo/avatars/avatar-3.svg",
         dueDate: "Jan 20, 2025",
       },
     ],
@@ -180,7 +180,7 @@ export default function Pattern() {
         priority: "high",
         assignee: "Emma Wilson",
         assigneeAvatar:
-          "https://images.unsplash.com/photo-1485893086445-ed75865251e0?w=96&h=96&dpr=2&q=80",
+          "/demo/avatars/avatar-4.svg",
         dueDate: "Aug 25, 2025",
       },
       {
@@ -189,7 +189,7 @@ export default function Pattern() {
         priority: "medium",
         assignee: "David Kim",
         assigneeAvatar:
-          "https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?w=96&h=96&dpr=2&q=80",
+          "/demo/avatars/avatar-5.svg",
         dueDate: "Aug 25, 2025",
       },
     ],
@@ -200,7 +200,7 @@ export default function Pattern() {
         priority: "high",
         assignee: "Aron Thompson",
         assigneeAvatar:
-          "https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=96&h=96&dpr=2&q=80",
+          "/demo/avatars/avatar-6.svg",
         dueDate: "Sep 25, 2025",
       },
       {
@@ -209,7 +209,7 @@ export default function Pattern() {
         priority: "low",
         assignee: "James Brown",
         assigneeAvatar:
-          "https://images.unsplash.com/photo-1543299750-19d1d6297053?w=96&h=96&dpr=2&q=80",
+          "/demo/avatars/avatar-1.svg",
         dueDate: "Sep 20, 2025",
       },
     ],

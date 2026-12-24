@@ -60,7 +60,7 @@ function Person({ img, name }: { img: string; name: string }) {
   return (
     <Avatar className="size-5">
       <AvatarImage
-        src={`https://randomuser.me/api/portraits/${img}.jpg`}
+        src={`/demo/avatars/avatar-${(Math.abs(img.split("").reduce((a, c) => a + c.charCodeAt(0), 0)) % 6) + 1}.svg`}
         alt={name}
       />
       <AvatarFallback className="text-[10px]">

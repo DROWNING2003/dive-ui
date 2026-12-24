@@ -10,7 +10,7 @@ export default function Pattern() {
         className="bg-muted rounded-xl overflow-hidden border"
       >
         <img
-          src="https://picsum.photos/1000/800?grayscale&random=1"
+          src="/brand/dive-hero-still.jpg"
           alt="16:9"
           width={1000}
           height={800}

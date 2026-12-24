@@ -84,7 +84,7 @@ const WORD_MS = 55;
 const FLIGHT_MS = 640;
 
 const DEMO_SRC =
-  "https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=1200&h=900&fit=crop&fm=jpg&q=80";
+  "/brand/dive-hero-still.jpg";
 const DEMO_PROMPT = "What can I cook with this?";
 const DEMO_REPLY =
   "Green shakshuka, in one pan. Soften the {scallions} with the {jalapeno}, wilt the {spinach}, then crack in both {eggs}. Finish with {avocado}. The {mushrooms} will keep until tomorrow.";
