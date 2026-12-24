@@ -33,10 +33,15 @@ export type SandboxProviderProps = SandpackProviderProps;
 
 export const SandboxProvider = ({
   className,
+  theme = "auto",
   ...props
 }: SandpackProviderProps): ReactNode => (
-  <div className={cn("size-full", className)}>
-    <SandpackProvider className="!size-full !max-h-none" {...props} />
+  <div className={cn("h-[440px] w-full", className)}>
+    <SandpackProvider
+      className="!size-full !max-h-none"
+      theme={theme}
+      {...props}
+    />
   </div>
 );
 
@@ -48,8 +53,8 @@ export const SandboxLayout = ({
 }: SandpackLayoutProps): ReactNode => (
   <SandpackLayout
     className={cn(
-      "!rounded-none !border-none !bg-transparent !h-full",
-      className
+      "!h-full !w-full !rounded-none !border-none !bg-transparent",
+      className,
     )}
     {...props}
   />
@@ -61,7 +66,7 @@ export type SandboxTabsContextValue = {
 };
 
 const SandboxTabsContext = createContext<SandboxTabsContextValue | undefined>(
-  undefined
+  undefined,
 );
 
 const useSandboxTabsContext = () => {
@@ -69,7 +74,7 @@ const useSandboxTabsContext = () => {
 
   if (!context) {
     throw new Error(
-      "SandboxTabs components must be used within a SandboxTabsProvider"
+      "SandboxTabs components must be used within a SandboxTabsProvider",
     );
   }
 
@@ -89,7 +94,7 @@ export const SandboxTabs = ({
   onValueChange,
   ...props
 }: SandboxTabsProps): ReactNode => {
-  const [selectedTab, setSelectedTabState] = useState(value || defaultValue);
+  const [selectedTab, setSelectedTabState] = useState(value ?? defaultValue);
 
   useEffect(() => {
     if (value !== undefined) {
@@ -104,18 +109,19 @@ export const SandboxTabs = ({
       }
       onValueChange?.(newValue);
     },
-    [value, onValueChange]
+    [value, onValueChange],
   );
 
   return (
     <SandboxTabsContext.Provider value={{ selectedTab, setSelectedTab }}>
       <div
         className={cn(
-          "group relative flex size-full flex-col overflow-hidden rounded-lg border text-sm",
-          className
+          "group relative flex size-full min-h-0 flex-col overflow-hidden rounded-[18px] bg-card text-sm ring-1 ring-border/80 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_6px_20px_-10px_rgb(0_0_0/0.12)]",
+          className,
         )}
-        {...props}
         data-selected={selectedTab}
+        data-slot="sandbox-tabs"
+        {...props}
       >
         {props.children}
       </div>
@@ -131,9 +137,10 @@ export const SandboxTabsList = ({
 }: SandboxTabsListProps): ReactNode => (
   <div
     className={cn(
-      "inline-flex w-full shrink-0 items-center justify-start border-b bg-secondary p-2 text-muted-foreground",
-      className
+      "inline-flex w-full shrink-0 items-center justify-start gap-1 border-b border-border/60 bg-muted/40 px-2.5 py-2 text-muted-foreground",
+      className,
     )}
+    data-slot="sandbox-tabs-list"
     role="tablist"
     {...props}
   />
@@ -149,9 +156,11 @@ export type SandboxTabsTriggerProps = Omit<
 export const SandboxTabsTrigger = ({
   className,
   value,
+  type = "button",
   ...props
 }: SandboxTabsTriggerProps): ReactNode => {
   const { selectedTab, setSelectedTab } = useSandboxTabsContext();
+  const isActive = selectedTab === value;
 
   const handleClick = useCallback(() => {
     setSelectedTab(value);
@@ -159,14 +168,20 @@ export const SandboxTabsTrigger = ({
 
   return (
     <button
-      aria-selected={selectedTab === value}
+      aria-selected={isActive}
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1 font-medium text-sm ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-background data-[active]:text-foreground data-[active]:shadow",
-        className
+        "inline-flex h-7 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium transition-[background-color,color] duration-150",
+        "hover:bg-foreground/[0.05] hover:text-foreground",
+        "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+        "disabled:pointer-events-none disabled:opacity-45",
+        "data-active:bg-background data-active:text-foreground data-active:shadow-2xs data-active:ring-1 data-active:ring-border/70",
+        className,
       )}
-      data-state={selectedTab === value ? "active" : "inactive"}
+      data-active={isActive ? "" : undefined}
+      data-slot="sandbox-tabs-trigger"
       onClick={handleClick}
       role="tab"
+      type={type}
       {...props}
     />
   );
@@ -182,18 +197,20 @@ export const SandboxTabsContent = ({
   ...props
 }: SandboxTabsContentProps): ReactNode => {
   const { selectedTab } = useSandboxTabsContext();
+  const isActive = selectedTab === value;
 
   return (
     <div
-      aria-hidden={selectedTab !== value}
+      aria-hidden={!isActive}
       className={cn(
-        "flex-1 overflow-y-auto ring-offset-background transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-        selectedTab === value
-          ? "h-auto w-auto opacity-100"
+        "min-h-0 flex-1 overflow-hidden transition-opacity duration-150 focus-visible:outline-hidden",
+        isActive
+          ? "relative h-full w-full opacity-100"
           : "pointer-events-none absolute h-0 w-0 opacity-0",
-        className
+        className,
       )}
-      data-state={selectedTab === value ? "active" : "inactive"}
+      data-active={isActive ? "" : undefined}
+      data-slot="sandbox-tabs-content"
       role="tabpanel"
       {...props}
     />
@@ -203,10 +220,15 @@ export const SandboxTabsContent = ({
 export type SandboxCodeEditorProps = CodeEditorProps;
 
 export const SandboxCodeEditor = ({
+  className,
   showTabs = false,
   ...props
 }: SandboxCodeEditorProps): ReactNode => (
-  <SandpackCodeEditor showTabs={showTabs} {...props} />
+  <SandpackCodeEditor
+    className={cn("!h-full", className)}
+    showTabs={showTabs}
+    {...props}
+  />
 );
 
 export type SandboxConsoleProps = Parameters<typeof SandpackConsole>[0];
@@ -215,7 +237,7 @@ export const SandboxConsole = ({
   className,
   ...props
 }: SandboxConsoleProps): ReactNode => (
-  <SandpackConsole className={cn("h-full", className)} {...props} />
+  <SandpackConsole className={cn("!h-full", className)} {...props} />
 );
 
 export type SandboxPreviewProps = PreviewProps & {
@@ -228,7 +250,7 @@ export const SandboxPreview = ({
   ...props
 }: SandboxPreviewProps): ReactNode => (
   <SandpackPreview
-    className={cn("h-full", className)}
+    className={cn("!h-full", className)}
     showOpenInCodeSandbox={showOpenInCodeSandbox}
     {...props}
   />
@@ -245,7 +267,7 @@ export const SandboxFileExplorer = ({
 }: SandboxFileExplorerProps): ReactNode => (
   <SandpackFileExplorer
     autoHiddenFiles={autoHiddenFiles}
-    className={cn("h-full", className)}
+    className={cn("!h-full", className)}
     {...props}
   />
 );

@@ -240,8 +240,8 @@ function cardState(phase: Phase) {
 
 export default function CardStack({
   cards = DEFAULT_CARDS,
-  accent = "#f97316",
-  actionLabel = "Add to cart",
+  accent = "var(--foreground)",
+  actionLabel = "Inspect plate",
   onAction,
   onChange,
   className,
@@ -876,7 +876,7 @@ function DeckDetails({
             ))}
           </dl>
           <button
-            className="mt-3 h-9 w-full rounded-lg bg-[var(--deck-accent)] font-medium text-sm text-white transition-[filter] duration-150 ease-out hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 active:brightness-95 dark:focus-visible:ring-offset-zinc-900"
+            className="mt-3 h-9 w-full cursor-pointer rounded-full bg-[var(--deck-accent)] font-medium text-xs text-background transition-[opacity,transform] duration-150 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-[0.98] dark:focus-visible:ring-offset-zinc-900"
             onClick={() => onAction?.(card)}
             type="button"
           >

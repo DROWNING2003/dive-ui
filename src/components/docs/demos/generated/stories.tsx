@@ -7,77 +7,86 @@ import {
   StoryAuthor,
   StoryAuthorImage,
   StoryAuthorName,
+  StoryImage,
   StoryOverlay,
+  StoryTitle,
   StoryVideo,
 } from "@/registry/default/blocks/stories";
 
-const stories = [
+const STORIES = [
   {
     id: 1,
-    author: "Alex Johnson",
-    avatar:
-      "/brand/dive-helmet-dark.png",
-    fallback: "AJ",
-    video:
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4#t=20",
+    title: "Abyss Motion",
+    author: "Dive Studio",
+    avatar: "/brand/dive-helmet-dark.png",
+    fallback: "DS",
+    type: "video" as const,
+    src: "/brand/dive-hero.mp4",
+    poster: "/brand/dive-hero-still.jpg",
   },
   {
     id: 2,
-    author: "Sarah Chen",
-    avatar:
-      "/brand/dive-helmet-dark.png",
-    fallback: "SC",
-    video:
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4#t=20",
+    title: "Submerged Plate",
+    author: "Lin",
+    avatar: "/brand/dive-helmet-dark.png",
+    fallback: "LN",
+    type: "image" as const,
+    src: "/brand/dive-hero-still.jpg",
   },
   {
     id: 3,
-    author: "Mike Rodriguez",
-    avatar:
-      "/brand/dive-helmet-dark.png",
-    fallback: "MR",
-    video:
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    title: "Rising Plume",
+    author: "Chen",
+    avatar: "/brand/dive-helmet-dark.png",
+    fallback: "CH",
+    type: "image" as const,
+    src: "/brand/dive-plume-still.jpg",
   },
   {
     id: 4,
-    author: "Emma Wilson",
-    avatar:
-      "/brand/dive-helmet-dark.png",
-    fallback: "EW",
-    video:
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-  },
-  {
-    id: 5,
-    author: "David Kim",
-    avatar:
-      "/brand/dive-helmet-dark.png",
-    fallback: "DK",
-    video:
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+    title: "Surface Light",
+    author: "Sato",
+    avatar: "/brand/dive-helmet-dark.png",
+    fallback: "ST",
+    type: "image" as const,
+    src: "/brand/dive-hero-still-light.jpg",
   },
 ];
 
-const Example = () => (
-  <Stories>
-    <StoriesContent>
-      {stories.map((story) => (
-        <Story className="aspect-[3/4] w-[200px]" key={story.id}>
-          <StoryVideo src={story.video} />
-          <StoryOverlay />
-          <StoryAuthor>
-            <StoryAuthorImage
-              fallback={story.fallback}
-              name={story.author}
-              src={story.avatar}
-            />
-            <StoryAuthorName>{story.author}</StoryAuthorName>
-          </StoryAuthor>
-        </Story>
-      ))}
-    </StoriesContent>
-  </Stories>
-);
-
-export default Example;
+export default function StoriesDemo() {
+  return (
+    <div className="w-full max-w-2xl">
+      <Stories>
+        <StoriesContent>
+          {STORIES.map((story) => (
+            <Story
+              className="aspect-[3/4] w-[190px] overflow-hidden rounded-2xl bg-zinc-950 ring-1 ring-border/70"
+              key={story.id}
+            >
+              {story.type === "video" ? (
+                <StoryVideo poster={story.poster} src={story.src} />
+              ) : (
+                <StoryImage alt={story.title} src={story.src} />
+              )}
+              <StoryOverlay />
+              <StoryTitle className="text-xs font-medium tracking-tight text-white/95">
+                {story.title}
+              </StoryTitle>
+              <StoryAuthor>
+                <StoryAuthorImage
+                  className="bg-zinc-900"
+                  fallback={story.fallback}
+                  name={story.author}
+                  src={story.avatar}
+                />
+                <StoryAuthorName className="text-xs text-white/85">
+                  {story.author}
+                </StoryAuthorName>
+              </StoryAuthor>
+            </Story>
+          ))}
+        </StoriesContent>
+      </Stories>
+    </div>
+  );
+}
