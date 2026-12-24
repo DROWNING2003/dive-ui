@@ -1,20 +1,61 @@
-"use client"
+"use client";
 
-import type { ReactNode, RefObject } from "react"
-import { useCallback, useEffect, useRef } from "react"
+import type { ComponentProps, ReactNode, RefObject } from "react";
+import { useCallback, useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
 
-type ScrollspyProps = {
-  children: ReactNode
+export type ScrollspyProps = {
+  children: ReactNode;
   targetRef?: RefObject<
     HTMLElement | HTMLDivElement | Document | null | undefined
-  >
-  onUpdate?: (id: string) => void
-  offset?: number
-  smooth?: boolean
-  className?: string
-  dataAttribute?: string
-  history?: boolean
-  throttleTime?: number
+  >;
+  onUpdate?: (id: string) => void;
+  offset?: number;
+  smooth?: boolean;
+  className?: string;
+  dataAttribute?: string;
+  history?: boolean;
+  throttleTime?: number;
+};
+
+export interface ScrollspyItemProps extends ComponentProps<"button"> {
+  /** Target section element id to observe and scroll to. */
+  target: string;
+  /** Optional per-item scroll offset override in pixels. */
+  offset?: number;
+  /** Must match parent Scrollspy `dataAttribute` if customized. */
+  dataAttribute?: string;
+}
+
+export function ScrollspyItem({
+  target,
+  offset,
+  dataAttribute = "scrollspy",
+  className,
+  type = "button",
+  ...props
+}: ScrollspyItemProps) {
+  const anchorAttrs = {
+    [`data-${dataAttribute}-anchor`]: target,
+    ...(offset !== undefined ? { [`data-${dataAttribute}-offset`]: offset } : {}),
+  };
+
+  return (
+    <button
+      className={cn(
+        "group relative flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-xs font-medium text-muted-foreground outline-none",
+        "transition-[background-color,color] duration-150 hover:bg-foreground/[0.04] hover:text-foreground",
+        "focus-visible:ring-2 focus-visible:ring-ring",
+        "data-[active=true]:bg-foreground/[0.08] data-[active=true]:text-foreground",
+        "before:pointer-events-none before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-foreground before:opacity-0 before:transition-opacity before:duration-150 data-[active=true]:before:opacity-100",
+        className,
+      )}
+      data-slot="scrollspy-item"
+      type={type}
+      {...anchorAttrs}
+      {...props}
+    />
+  );
 }
 
 export function Scrollspy({
@@ -25,217 +66,217 @@ export function Scrollspy({
   offset = 0,
   smooth = true,
   dataAttribute = "scrollspy",
-  history = true,
+  history = false,
 }: ScrollspyProps) {
-  const selfRef = useRef<HTMLDivElement | null>(null)
-  const anchorElementsRef = useRef<Element[] | null>(null)
-  const prevIdTracker = useRef<string | null>(null)
+  const selfRef = useRef<HTMLDivElement | null>(null);
+  const anchorElementsRef = useRef<Element[] | null>(null);
+  const prevIdTracker = useRef<string | null>(null);
 
-  // Sets active nav, hash, prevIdTracker, and calls onUpdate
   const setActiveSection = useCallback(
     (sectionId: string | null, force = false) => {
-      if (!sectionId) return
+      if (!sectionId) return;
       anchorElementsRef.current?.forEach((item) => {
-        const id = item.getAttribute(`data-${dataAttribute}-anchor`)
+        const id = item.getAttribute(`data-${dataAttribute}-anchor`);
         if (id === sectionId) {
-          item.setAttribute("data-active", "true")
+          item.setAttribute("data-active", "true");
+          item.setAttribute("aria-current", "true");
         } else {
-          item.removeAttribute("data-active")
+          item.removeAttribute("data-active");
+          item.removeAttribute("aria-current");
         }
-      })
-      if (onUpdate) onUpdate(sectionId)
-      if (history && (force || prevIdTracker.current !== sectionId)) {
-        window.history.replaceState({}, "", `#${sectionId}`)
+      });
+      if (onUpdate && (force || prevIdTracker.current !== sectionId)) {
+        onUpdate(sectionId);
       }
-      prevIdTracker.current = sectionId
+      if (history && (force || prevIdTracker.current !== sectionId)) {
+        window.history.replaceState({}, "", `#${sectionId}`);
+      }
+      prevIdTracker.current = sectionId;
     },
-    [anchorElementsRef, dataAttribute, history, onUpdate]
-  )
+    [dataAttribute, history, onUpdate],
+  );
 
   const handleScroll = useCallback(() => {
     if (!anchorElementsRef.current || anchorElementsRef.current.length === 0)
-      return
+      return;
 
     let scrollElement =
       targetRef?.current === document
         ? document.documentElement
-        : (targetRef?.current as HTMLElement)
+        : (targetRef?.current as HTMLElement);
 
-    if (!scrollElement) return
+    if (!scrollElement) return;
 
-    // If the scrollElement has a data-slot="scroll-area-viewport" inside, use that
     const viewport = scrollElement.querySelector(
-      '[data-slot="scroll-area-viewport"]'
-    )
+      '[data-slot="scroll-area-viewport"]',
+    );
     if (viewport instanceof HTMLElement) {
-      scrollElement = viewport
+      scrollElement = viewport;
     }
 
     const scrollTop =
       scrollElement === document.documentElement
         ? window.scrollY || document.documentElement.scrollTop
-        : scrollElement.scrollTop
+        : scrollElement.scrollTop;
 
-    // Find the anchor whose section is closest to but not past the top
-    let activeIdx = 0
-    let minDelta = Infinity
+    let activeIdx = 0;
+    let minDelta = Number.POSITIVE_INFINITY;
 
     anchorElementsRef.current.forEach((anchor, idx) => {
-      const sectionId = anchor.getAttribute(`data-${dataAttribute}-anchor`)
-      const sectionElement = document.getElementById(sectionId!)
-      if (!sectionElement) return
+      const sectionId = anchor.getAttribute(`data-${dataAttribute}-anchor`);
+      if (!sectionId) return;
+      const sectionElement = document.getElementById(sectionId);
+      if (!sectionElement) return;
 
-      let customOffset = offset
-      const dataOffset = anchor.getAttribute(`data-${dataAttribute}-offset`)
-      if (dataOffset) customOffset = parseInt(dataOffset, 10)
+      let customOffset = offset;
+      const dataOffset = anchor.getAttribute(`data-${dataAttribute}-offset`);
+      if (dataOffset) customOffset = Number.parseInt(dataOffset, 10);
 
       const delta = Math.abs(
-        sectionElement.offsetTop - customOffset - scrollTop
-      )
+        sectionElement.offsetTop - customOffset - scrollTop,
+      );
 
       if (
-        sectionElement.offsetTop - customOffset <= scrollTop &&
+        sectionElement.offsetTop - customOffset <= scrollTop + 2 &&
         delta < minDelta
       ) {
-        minDelta = delta
-        activeIdx = idx
+        minDelta = delta;
+        activeIdx = idx;
       }
-    })
+    });
 
-    // If at bottom, force last anchor
-    const scrollHeight = (scrollElement as HTMLElement).scrollHeight
-    const clientHeight = (scrollElement as HTMLElement).clientHeight
+    const scrollHeight = scrollElement.scrollHeight;
+    const clientHeight = scrollElement.clientHeight;
 
     if (scrollTop + clientHeight >= scrollHeight - 2) {
-      activeIdx = anchorElementsRef.current.length - 1
+      activeIdx = anchorElementsRef.current.length - 1;
     }
 
-    // Set only one anchor active and sync the URL hash
-    const activeAnchor = anchorElementsRef.current[activeIdx]
+    const activeAnchor = anchorElementsRef.current[activeIdx];
     const sectionId =
-      activeAnchor?.getAttribute(`data-${dataAttribute}-anchor`) || null
+      activeAnchor?.getAttribute(`data-${dataAttribute}-anchor`) || null;
 
-    setActiveSection(sectionId)
-  }, [anchorElementsRef, targetRef, dataAttribute, offset, setActiveSection])
+    setActiveSection(sectionId);
+  }, [targetRef, dataAttribute, offset, setActiveSection]);
 
   const scrollTo = useCallback(
     (anchorElement: HTMLElement) => (event?: Event) => {
-      if (event) event.preventDefault()
+      if (event) event.preventDefault();
       const sectionId =
         anchorElement
           .getAttribute(`data-${dataAttribute}-anchor`)
-          ?.replace("#", "") || null
-      if (!sectionId) return
-      const sectionElement = document.getElementById(sectionId)
-      if (!sectionElement) return
+          ?.replace("#", "") || null;
+      if (!sectionId) return;
+      const sectionElement = document.getElementById(sectionId);
+      if (!sectionElement) return;
 
       let scrollToElement: HTMLElement | Window | null =
         targetRef?.current === document
           ? window
-          : (targetRef?.current as HTMLElement)
+          : (targetRef?.current as HTMLElement);
 
       if (scrollToElement instanceof HTMLElement) {
         const viewport = scrollToElement.querySelector(
-          '[data-slot="scroll-area-viewport"]'
-        )
+          '[data-slot="scroll-area-viewport"]',
+        );
         if (viewport instanceof HTMLElement) {
-          scrollToElement = viewport
+          scrollToElement = viewport;
         }
       }
 
-      let customOffset = offset
+      let customOffset = offset;
       const dataOffset = anchorElement.getAttribute(
-        `data-${dataAttribute}-offset`
-      )
+        `data-${dataAttribute}-offset`,
+      );
       if (dataOffset) {
-        customOffset = parseInt(dataOffset, 10)
+        customOffset = Number.parseInt(dataOffset, 10);
       }
 
-      const scrollTop = sectionElement.offsetTop - customOffset
+      const scrollTop = Math.max(0, sectionElement.offsetTop - customOffset);
 
       if (scrollToElement && "scrollTo" in scrollToElement) {
         scrollToElement.scrollTo({
           top: scrollTop,
           left: 0,
           behavior: smooth ? "smooth" : "auto",
-        })
+        });
       }
-      setActiveSection(sectionId, true)
+      setActiveSection(sectionId, true);
     },
-    [dataAttribute, offset, smooth, targetRef, setActiveSection]
-  )
+    [dataAttribute, offset, smooth, targetRef, setActiveSection],
+  );
 
-  // Scroll to the section if the ID is present in the URL hash
   const scrollToHashSection = useCallback(() => {
-    const hash = CSS.escape(window.location.hash.replace("#", ""))
+    if (!history) return;
+    const hash = CSS.escape(window.location.hash.replace("#", ""));
 
     if (hash) {
       const targetElement = document.querySelector(
-        `[data-${dataAttribute}-anchor="${hash}"]`
-      ) as HTMLElement
+        `[data-${dataAttribute}-anchor="${hash}"]`,
+      ) as HTMLElement | null;
       if (targetElement) {
-        scrollTo(targetElement)()
+        scrollTo(targetElement)();
       }
     }
-  }, [dataAttribute, scrollTo])
+  }, [dataAttribute, history, scrollTo]);
 
   useEffect(() => {
-    // Query elements and store them in the ref, avoiding unnecessary re-renders
     if (selfRef.current) {
       anchorElementsRef.current = Array.from(
-        selfRef.current.querySelectorAll(`[data-${dataAttribute}-anchor]`)
-      )
+        selfRef.current.querySelectorAll(`[data-${dataAttribute}-anchor]`),
+      );
     }
 
-    const currentAnchors = anchorElementsRef.current
-    currentAnchors?.forEach((item) => {
-      item.addEventListener("click", scrollTo(item as HTMLElement))
-    })
+    const currentAnchors = anchorElementsRef.current ?? [];
+    const clickHandlers = new Map<Element, (event: Event) => void>();
+
+    for (const item of currentAnchors) {
+      const handler = scrollTo(item as HTMLElement);
+      clickHandlers.set(item, handler);
+      item.addEventListener("click", handler);
+    }
 
     const onScroll = (event: Event) => {
       const scrollElement =
         targetRef?.current === document
           ? window
-          : (targetRef?.current as HTMLElement)
-      if (!scrollElement) return
+          : (targetRef?.current as HTMLElement);
+      if (!scrollElement) return;
 
       if (
         scrollElement === window ||
         (scrollElement instanceof HTMLElement &&
           scrollElement.contains(event.target as Node))
       ) {
-        handleScroll()
+        handleScroll();
       }
-    }
+    };
 
-    // Use window listener with capture to catch scroll events from targetRef even if set later
-    window.addEventListener("scroll", onScroll, true)
+    window.addEventListener("scroll", onScroll, true);
 
-    // Check if there's a hash in the URL and scroll to the corresponding section
     const initialTimeout = setTimeout(() => {
-      scrollToHashSection()
-      handleScroll()
-    }, 100)
+      scrollToHashSection();
+      handleScroll();
+    }, 80);
 
     return () => {
-      window.removeEventListener("scroll", onScroll, true)
-      currentAnchors?.forEach((item) => {
-        item.removeEventListener("click", scrollTo(item as HTMLElement))
-      })
-      clearTimeout(initialTimeout)
-    }
+      window.removeEventListener("scroll", onScroll, true);
+      for (const [item, handler] of clickHandlers) {
+        item.removeEventListener("click", handler);
+      }
+      clearTimeout(initialTimeout);
+    };
   }, [
     targetRef,
-    selfRef,
     handleScroll,
     dataAttribute,
     scrollTo,
     scrollToHashSection,
-  ])
+  ]);
 
   return (
-    <div data-slot="scrollspy" className={className} ref={selfRef}>
+    <div className={className} data-slot="scrollspy" ref={selfRef}>
       {children}
     </div>
-  )
+  );
 }

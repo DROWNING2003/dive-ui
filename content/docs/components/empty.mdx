@@ -12,21 +12,54 @@ description: A clean placeholder state for empty lists, search results, or uncon
 ## Usage
 
 ```tsx
+import { PlugIcon, PlusIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   Empty,
+  EmptyContent,
+  EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-  EmptyDescription,
-  EmptyContent,
 } from "@/components/ui/empty";
+
+export function Example() {
+  return (
+    <Empty variant="tray">
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <PlugIcon />
+        </EmptyMedia>
+        <EmptyTitle>No MCP servers connected</EmptyTitle>
+        <EmptyDescription>
+          Connect a server to expose tools and prompts to your workspace.
+        </EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button className="rounded-full" size="sm">
+          <PlusIcon />
+          Add server
+        </Button>
+      </EmptyContent>
+    </Empty>
+  );
+}
 ```
 
 ## API Reference
 
+### Empty
+
 | Prop | Values | Default |
 | --- | --- | --- |
-| `variant` | `"default"` \| `"icon"` | `"default"` |
+| `variant` | `"default"` \| `"surface"` \| `"dashed"` \| `"tray"` | `"default"` |
+| `size` | `"sm"` \| `"default"` \| `"lg"` | `"default"` |
+
+### EmptyMedia
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `"default"` \| `"icon"` \| `"stack"` | `"default"` |
 
 ### Exports
 

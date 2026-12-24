@@ -779,14 +779,14 @@ type FileTypeVariant = "outline" | "solid" | "light" | "mono"
  * Every type in `mono`: the theme's muted gray in place of its own color, with
  * the label text in the page color so it reads in both themes.
  */
-const MONO = "text-muted-foreground [--file-type-foreground:var(--background)]"
+const MONO = "text-foreground/85 [--file-type-foreground:var(--background)]"
 
 const PAGE_CLASS: Record<FileTypeVariant, string> = {
   outline: "fill-transparent stroke-(color:--file-type-outline)",
   light: "fill-muted stroke-(color:--file-type-outline)",
   solid:
     "fill-[var(--file-type-fill,currentColor)] stroke-[var(--file-type-fill,currentColor)]",
-  mono: "fill-transparent stroke-(color:--file-type-outline)",
+  mono: "fill-card stroke-(color:--file-type-outline)",
 }
 
 const FOLD_CLASS: Record<FileTypeVariant, string> = {
@@ -885,7 +885,7 @@ type FileTypeProps = Omit<ComponentProps<"span">, "children"> & {
 
 function FileType({
   type,
-  variant = "outline",
+  variant = "mono",
   size = "default",
   label,
   glyph,

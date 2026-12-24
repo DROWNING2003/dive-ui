@@ -1,6 +1,6 @@
 "use client";
 
-import { BookIcon, RouteIcon } from "lucide-react";
+import { BookOpenIcon, PlugIcon, PlusIcon } from "lucide-react";
 import { Button } from "@/registry/default/ui/button";
 import {
   Empty,
@@ -11,22 +11,35 @@ import {
   EmptyTitle,
 } from "@/registry/default/ui/empty";
 
-export default function Particle() {
+export default function EmptyDemo() {
   return (
-    <Empty>
+    <Empty className="max-w-md" variant="tray">
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <RouteIcon />
+          <PlugIcon />
         </EmptyMedia>
-        <EmptyTitle>No upcoming meetings</EmptyTitle>
-        <EmptyDescription>Create a meeting to get started.</EmptyDescription>
+        <EmptyTitle>No MCP servers connected</EmptyTitle>
+        <EmptyDescription>
+          Connect a Model Context Protocol server to expose tools, resources,
+          and prompts to your workspace.
+        </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <div className="flex gap-2">
-          <Button size="sm">Create meeting</Button>
-          <Button size="sm" variant="outline">
-            <BookIcon />
-            View docs
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <Button
+            className="rounded-full before:rounded-full px-3.5"
+            size="sm"
+          >
+            <PlusIcon />
+            Add server
+          </Button>
+          <Button
+            className="rounded-full before:rounded-full px-3.5"
+            size="sm"
+            variant="outline"
+          >
+            <BookOpenIcon />
+            Read docs
           </Button>
         </div>
       </EmptyContent>

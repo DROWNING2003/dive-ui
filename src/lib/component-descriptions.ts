@@ -369,6 +369,278 @@ export const COMPONENT_DESCRIPTIONS: Record<string, LocalizedDescription> = {
     en: "An interactive per-hunk code diff review card with Keep, Discard, Undo, Keep All, and collapsible hunks.",
     zh: "支持逐块接受、拒绝、撤销与一键折叠的交互式代码变更审批卡片。",
   },
+  "action-search-bar": {
+    en: "An interactive command-style search bar with instant filtering and keyboard action triggers.",
+    zh: "支持实时筛选与键盘快捷键触发的交互式指令搜索栏。",
+  },
+  announcement: {
+    en: "A compact pill banner for highlighting product releases, changelogs, or status updates.",
+    zh: "紧凑的胶囊式公告条，用于突出展示版本发布、更新日志或重要通知。",
+  },
+  "avatar-stack": {
+    en: "An overlapping horizontal stack of user avatars with optional hover reveal and overflow count.",
+    zh: "水平叠放的头像组组件，用于展示协作者或团队成员列表。",
+  },
+  banner: {
+    en: "A dismissible top-level notification banner for system alerts, promotions, or status notices.",
+    zh: "可关闭的顶栏通告横幅，适用于系统提示、维护通知或活动引导。",
+  },
+  "bento-grid": {
+    en: "A responsive multi-card Bento grid layout for showcasing product features and live previews.",
+    zh: "响应式多卡片 Bento 网格布局，用于高密度展示核心特性与交互模块。",
+  },
+  "card-flip": {
+    en: "A physics-driven 3D flippable card supporting pointer drag, flick velocity, and keyboard flip.",
+    zh: "带物理惯性与拖拽翻转手势的 3D 双面卡片组件。",
+  },
+  "card-stack": {
+    en: "An interactive stacked deck of cards that smoothly cycles front-to-back on click or drag.",
+    zh: "支持点击与拖拽循环切换的立体层叠卡片组。",
+  },
+  cascader: {
+    en: "A multi-level cascading selector for picking values from hierarchical category trees.",
+    zh: "用于从多级嵌套分类树中逐层选择选项的级联选择器。",
+  },
+  choicebox: {
+    en: "Selectable option cards with titles, descriptions, and radio or checkbox semantics.",
+    zh: "带标题与说明的可选卡片组，支持单选与多选配置场景。",
+  },
+  comparison: {
+    en: "A draggable split-screen slider for comparing before-and-after images or layouts.",
+    zh: "可拖拽分割线的左右对比组件，用于呈现前后视觉或版本差异。",
+  },
+  "contribution-graph": {
+    en: "A GitHub-style calendar heatmap visualizing daily activity intensity over time.",
+    zh: "GitHub 风格的日历贡献热力图，用于可视化每日活跃度分布。",
+  },
+  "credit-card": {
+    en: "A realistic interactive payment card preview with flip-to-CVV and number formatting.",
+    zh: "交互式银行卡预览组件，支持卡号格式化与翻转查看安全码。",
+  },
+  "currency-transfer": {
+    en: "A multi-step currency transfer card with live rate conversion and confirmation feedback.",
+    zh: "带实时汇率换算与确认反馈的跨境/多币种转账卡片。",
+  },
+  cursor: {
+    en: "A multiplayer-style labeled cursor indicator for collaborative canvases and presence demos.",
+    zh: "多人协作风格的带名牌指针指示器，适用于画布协作成员展示。",
+  },
+  "data-grid": {
+    en: "A high-density interactive data grid with sorting, filtering, selection, and pagination.",
+    zh: "支持排序、筛选、行选择与分页的高密度交互式数据表格。",
+  },
+  deck: {
+    en: "A swipeable card deck with spring physics for triage, onboarding, or media browsing.",
+    zh: "带弹簧物理手势的可滑动卡片叠，适用于快速筛选、引导或内容浏览。",
+  },
+  "dialog-stack": {
+    en: "A nested stack of modal dialogs with depth scaling and step-by-step navigation.",
+    zh: "支持层级缩放与多步推进的堆叠式模态对话框组。",
+  },
+  "dive-calendar": {
+    en: "A full-featured event calendar view supporting month navigation and schedule badges.",
+    zh: "支持月份切换与日程标记的完整日历视图组件。",
+  },
+  "dive-code-block": {
+    en: "A multi-file syntax-highlighted code block with tab switching and one-click copy.",
+    zh: "支持多文件标签切换、语法高亮与一键复制的代码块组件。",
+  },
+  "dive-code-viewer": {
+    en: "An interactive file-tree code viewer for browsing multi-file source repositories.",
+    zh: "带文件目录树的交互式多文件源码浏览器。",
+  },
+  "dive-color-picker": {
+    en: "A tactile color picker with hue/alpha sliders, eyedropper support, and format switching.",
+    zh: "支持色相/透明度滑块、吸管取色与多格式切换的取色面板。",
+  },
+  "dive-combobox": {
+    en: "A searchable combobox block with async-friendly filtering and grouped items.",
+    zh: "支持分组展示与快速检索的高阶组合选择框。",
+  },
+  "dive-file-upload": {
+    en: "A drag-and-drop file uploader with progress states, previews, and validation.",
+    zh: "支持拖拽上传、进度反馈、缩略图预览与格式校验的文件上传块。",
+  },
+  "dive-gantt": {
+    en: "An interactive project timeline Gantt chart with draggable task bars and milestones.",
+    zh: "支持拖拽排期与里程碑标记的交互式甘特图组件。",
+  },
+  "dive-kanban": {
+    en: "A multi-column Kanban workflow board with drag-and-drop card transitions.",
+    zh: "支持跨列拖拽流转的多列看板工作流组件。",
+  },
+  "dive-rating": {
+    en: "An accessible star rating block with hover feedback and custom precision.",
+    zh: "支持悬停预览与自定义精度的无障碍星级评分组件。",
+  },
+  "dive-signature-pad": {
+    en: "An interactive signature capture canvas with undo, clear, and PNG export.",
+    zh: "支持撤销、清空与图片导出的交互式手写签名板。",
+  },
+  "dive-spinner": {
+    en: "A collection of refined monochrome loading spinners for async UI states.",
+    zh: "一组克制精致的单色加载动画指示器集合。",
+  },
+  "dive-table": {
+    en: "A composable data table built on TanStack Table with sorting and column visibility.",
+    zh: "基于 TanStack Table 构建的可组合数据表，支持排序与列显隐控制。",
+  },
+  "dive-tree": {
+    en: "An expandable file and folder tree view with selection and custom node icons.",
+    zh: "支持节点展开、选中与自定义图标的层级文件树组件。",
+  },
+  dropzone: {
+    en: "A clean drag-and-drop upload zone with file type filtering and size limits.",
+    zh: "支持文件类型过滤与大小限制的简洁拖拽上传区。",
+  },
+  editor: {
+    en: "A rich text editor block with formatting toolbar and keyboard shortcuts.",
+    zh: "带格式化工具栏与快捷键支持的富文本编辑器区块。",
+  },
+  "event-calendar": {
+    en: "A multi-view calendar (month, week, day, agenda) for managing scheduled events.",
+    zh: "支持月/周/日/日程多视图切换的事件日历管理组件。",
+  },
+  filters: {
+    en: "A composable filter bar supporting operators, multi-select facets, and active chips.",
+    zh: "支持多条件操作符与已选标签芯片的可组合高级筛选栏。",
+  },
+  gantt: {
+    en: "A structured Gantt schedule grid for planning tasks across dates and phases.",
+    zh: "用于按日期与阶段规划任务排期的结构化甘特图组件。",
+  },
+  glimpse: {
+    en: "A hover link-preview card displaying rich metadata, title, and thumbnail for URLs.",
+    zh: "悬停链接时展示标题、简介与封面的富媒体链接预览卡。",
+  },
+  "hold-button": {
+    en: "A press-and-hold confirmation button that fills progressively to prevent accidental clicks.",
+    zh: "长按蓄力确认按钮，通过进度填充动画防止高危操作误触。",
+  },
+  "image-crop": {
+    en: "An interactive image cropper supporting aspect-ratio locking and live preview.",
+    zh: "支持固定比例裁剪与实时预览的交互式图片裁剪组件。",
+  },
+  "image-zoom": {
+    en: "Click-to-zoom lightbox preview for inspecting high-resolution images in place.",
+    zh: "点击平滑放大查看高清大图的轻量图片缩放灯箱组件。",
+  },
+  list: {
+    en: "A drag-and-drop reorderable list block with grouped sections and status indicators.",
+    zh: "支持分组与拖拽重排的交互式列表区块。",
+  },
+  marquee: {
+    en: "A smooth infinite-scrolling marquee strip with pause-on-hover and edge fade.",
+    zh: "支持悬停暂停与边缘渐隐的无缝循环跑马灯条。",
+  },
+  "metric-card": {
+    en: "An interactive KPI metric card with hoverable sparkline trend and delta badge.",
+    zh: "带交互式趋势折线与环比变化标记的核心指标趋势卡片。",
+  },
+  "mini-calendar": {
+    en: "A compact horizontal strip calendar for quick day-by-day date selection.",
+    zh: "紧凑的横向日期条组件，适合轻量级按日快速切换。",
+  },
+  "morph-popover": {
+    en: "A shared-layout morphing popover that transitions smoothly from trigger to panel.",
+    zh: "触发按钮与内容面板之间平滑形变过渡的共享布局浮层。",
+  },
+  "notification-stack": {
+    en: "An expandable stack of grouped notifications with smooth spring fan-out.",
+    zh: "支持平滑展开与折叠的分组通知堆叠卡片。",
+  },
+  "particle-button": {
+    en: "An interactive action button with subtle particle burst feedback on click.",
+    zh: "点击时呈现细腻粒子扩散反馈的交互式动效按钮。",
+  },
+  pill: {
+    en: "A compact status pill combining avatars, icons, indicators, and deltas.",
+    zh: "可组合头像、状态点、图标与变化值的紧凑胶囊徽标。",
+  },
+  "profile-dropdown": {
+    en: "An account profile trigger and menu displaying user status, workspace, and quick actions.",
+    zh: "展示用户状态、工作区信息与快捷入口的个人资料下拉菜单。",
+  },
+  "promise-toast": {
+    en: "An async action trigger demonstrating pending, success, and error toast transitions.",
+    zh: "展示异步请求加载中、成功与失败状态平滑衔接的提示触发器。",
+  },
+  "qr-code": {
+    en: "A crisp SVG QR code generator supporting custom size, logo overlay, and error correction.",
+    zh: "清晰矢量二维码生成器，支持尺寸自定义、中心徽标与容错率配置。",
+  },
+  reel: {
+    en: "A vertical story/video reel viewer with progress bars and tap navigation.",
+    zh: "带进度条与点击切换的竖屏短视频/动态流浏览组件。",
+  },
+  "relative-time": {
+    en: "Displays live human-readable relative timestamps with full date hover details.",
+    zh: "展示实时相对时间（如 3 分钟前）并支持悬停查看完整时间戳。",
+  },
+  sandbox: {
+    en: "An interactive split-pane code playground with live preview and console output.",
+    zh: "带实时渲染预览与控制台输出的分栏代码沙盒组件。",
+  },
+  "save-button": {
+    en: "A tactile bookmark button with spring ribbon fill and collection picker popover.",
+    zh: "带书签丝带填充动效与收藏夹选择浮层的精致收藏按钮。",
+  },
+  "seat-map": {
+    en: "An interactive venue seat picker supporting sections, availability states, and multi-select.",
+    zh: "支持分区、空座状态与多选交互的场馆/影院选座图组件。",
+  },
+  "slide-to-confirm": {
+    en: "A draggable slider confirmation control for deliberate, irreversible actions.",
+    zh: "通过向右滑动解锁确认的防误触滑块确认组件。",
+  },
+  "smooth-drawer": {
+    en: "A fluid motion-driven drawer sheet with spring open/close transitions.",
+    zh: "带丝滑弹簧展开与收起动效的流畅抽屉面板。",
+  },
+  "smooth-tab": {
+    en: "Swipeable physics-driven tabs with rubber-band edge resistance and sliding indicator.",
+    zh: "支持左右滑动手势、边缘橡皮筋回弹与平滑指示器的交互标签页。",
+  },
+  snippet: {
+    en: "A compact copyable CLI command snippet with package-manager tab switching.",
+    zh: "支持多包管理器切换与一键复制的紧凑命令行代码片段条。",
+  },
+  status: {
+    en: "A live status indicator pill with pulsing online, degraded, and offline states.",
+    zh: "带呼吸灯动效的在线、降级与离线实时状态指示胶囊。",
+  },
+  "status-island": {
+    en: "A Dynamic Island-inspired morphing status pill for live background tasks and alerts.",
+    zh: "灵动岛风格的形变状态胶囊，用于展示后台任务进度与实时通知。",
+  },
+  stories: {
+    en: "A horizontal stories carousel with ring indicators and interactive viewer.",
+    zh: "带未读光环与交互式查看器的横向动态故事流组件。",
+  },
+  tags: {
+    en: "A searchable multi-tag input supporting creation, removal, and keyboard navigation.",
+    zh: "支持搜索、新建、删除与键盘导航的多标签输入选择器。",
+  },
+  "theme-switcher": {
+    en: "A compact segmented toggle for switching between light, dark, and system themes.",
+    zh: "用于在亮色、暗色与跟随系统主题间一键切换的紧凑分段开关。",
+  },
+  ticker: {
+    en: "A live market/metric ticker badge showing symbol, price, and percentage delta.",
+    zh: "展示代码、实时价格与涨跌幅的紧凑行情/指标标签。",
+  },
+  "type-writer": {
+    en: "An animated typewriter text effect cycling smoothly through phrases with a blinking cursor.",
+    zh: "带光标闪烁与平滑循环打字动画的打字机文字动效组件。",
+  },
+  "uptime-card": {
+    en: "A service health bar visualizing historical uptime intervals and incident tooltips.",
+    zh: "展示历史可用率分段柱状图与故障悬停详情的服务健康度卡片。",
+  },
+  "video-player": {
+    en: "A minimal custom video player with play/pause, timeline scrubbing, and volume controls.",
+    zh: "内置播放控制、进度拖拽与音量调节的极简自定义视频播放器。",
+  },
 };
 
 export function getLocalizedDocDescription(

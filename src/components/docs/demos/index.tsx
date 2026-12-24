@@ -239,6 +239,7 @@ export const DEMO_REGISTRY: Record<string, React.ComponentType> = {
   "toggle-group": React.lazy(() => import("./generated/toggle-group").then((m) => ({ default: m.default as React.ComponentType }))),
   "tool": React.lazy(() => import("./generated/tool").then((m) => ({ default: m.default as React.ComponentType }))),
   "toolbar": React.lazy(() => import("./generated/toolbar").then((m) => ({ default: m.default as React.ComponentType }))),
+  "toolbar-variants": React.lazy(() => import("./toolbar-showcase-demos").then((m) => ({ default: m.ToolbarVariantsDemo as React.ComponentType }))),
   "tooltip": React.lazy(() => import("./generated/tooltip").then((m) => ({ default: m.default as React.ComponentType }))),
   "tooltip-sides": React.lazy(() => import("./tooltip-showcase-demos").then((m) => ({ default: m.TooltipSidesDemo as React.ComponentType }))),
   "tree": React.lazy(() => import("./generated/tree").then((m) => ({ default: m.default as React.ComponentType }))),

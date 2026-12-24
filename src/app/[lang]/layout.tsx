@@ -4,6 +4,11 @@ import type { ReactNode } from "react";
 import { LocaleSync } from "@/components/locale-sync";
 import { i18n, i18nUI, normalizeLocale } from "@/lib/i18n";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { Toaster } from "@/registry/default/ui/sonner";
+import {
+  AnchoredToastProvider,
+  ToastProvider,
+} from "@/registry/default/ui/toast";
 
 export function generateStaticParams() {
   return i18n.languages.map((lang) => ({ lang }));
@@ -82,8 +87,13 @@ export default async function LangLayout({
         enabled: false,
       }}
     >
-      <LocaleSync lang={locale} />
-      {children}
+      <ToastProvider>
+        <AnchoredToastProvider>
+          <LocaleSync lang={locale} />
+          {children}
+          <Toaster />
+        </AnchoredToastProvider>
+      </ToastProvider>
     </RootProvider>
   );
 }

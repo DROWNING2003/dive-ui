@@ -46,7 +46,7 @@ import { cn } from "@/lib/utils";
 
 const holdButtonVariants = cva(
   [
-    "group/hold relative inline-flex h-10 min-w-44 touch-none select-none items-center justify-center overflow-hidden rounded-lg px-4 font-medium text-sm",
+    "group/hold relative inline-flex h-9 min-w-44 cursor-pointer touch-none select-none items-center justify-center overflow-hidden rounded-full px-4 font-medium text-sm",
     "border [-webkit-touch-callout:none]",
     "transition-[background-color,border-color,color] duration-150 ease-out",
     "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-zinc-950",
@@ -88,7 +88,7 @@ const holdButtonVariants = cva(
       },
     },
     defaultVariants: {
-      variant: "red",
+      variant: "grey",
     },
   }
 );

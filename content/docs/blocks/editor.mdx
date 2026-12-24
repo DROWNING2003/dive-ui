@@ -1,6 +1,6 @@
 ---
 title: Editor
-description: Editor component built on Dive UI primitives.
+description: A rich text editor block with formatting toolbar and keyboard shortcuts.
 ---
 
 <ComponentPreview name="editor" />
@@ -8,3 +8,61 @@ description: Editor component built on Dive UI primitives.
 ## Installation
 
 <InstallCommand name="@dive/editor" />
+
+## Usage
+
+```tsx
+import {
+  EditorProvider,
+  EditorFloatingMenu,
+  EditorBubbleMenu,
+  EditorClearFormatting,
+  EditorNodeText,
+  EditorNodeHeading1,
+} from "@/components/blocks/editor";
+```
+
+## API Reference
+
+### Exports
+
+- `EditorProvider`
+- `EditorFloatingMenu`
+- `EditorBubbleMenu`
+- `EditorClearFormatting`
+- `EditorNodeText`
+- `EditorNodeHeading1`
+- `EditorNodeHeading2`
+- `EditorNodeHeading3`
+- `EditorNodeBulletList`
+- `EditorNodeOrderedList`
+- `EditorNodeTaskList`
+- `EditorNodeQuote`
+- `EditorNodeCode`
+- `EditorNodeTable`
+- `EditorSelector`
+- `EditorFormatBold`
+- `EditorFormatItalic`
+- `EditorFormatStrike`
+- `EditorFormatCode`
+- `EditorFormatSubscript`
+- `EditorFormatSuperscript`
+- `EditorFormatUnderline`
+- `EditorLinkSelector`
+- `EditorTableMenu`
+- `EditorTableGlobalMenu`
+- `EditorTableColumnMenu`
+- `EditorTableRowMenu`
+- `EditorTableColumnBefore`
+- `EditorTableColumnAfter`
+- `EditorTableRowBefore`
+- `EditorTableRowAfter`
+- `EditorTableColumnDelete`
+- `EditorTableRowDelete`
+- `EditorTableHeaderColumnToggle`
+- `EditorTableHeaderRowToggle`
+- `EditorTableDelete`
+- `EditorTableMergeCells`
+- `EditorTableSplitCell`
+- `EditorTableFix`
+- `EditorCharacterCount`

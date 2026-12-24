@@ -47,17 +47,17 @@ export interface SaveButtonProps {
 }
 
 const DEFAULT_COLLECTIONS: SaveCollection[] = [
-  { id: "weekend", name: "Weekend trips", count: 12, color: "bg-orange-400" },
-  { id: "tokyo", name: "Tokyo 2027", count: 31, color: "bg-sky-400" },
-  { id: "food", name: "Places to eat", count: 48, color: "bg-emerald-400" },
-  { id: "someday", name: "Someday", count: 7, color: "bg-violet-400" },
+  { id: "design-system", name: "Design System", count: 12, color: "bg-foreground/85" },
+  { id: "ai-patterns", name: "AI Patterns", count: 31, color: "bg-foreground/60" },
+  { id: "primitives", name: "Primitives", count: 48, color: "bg-foreground/40" },
+  { id: "reading", name: "Reading List", count: 7, color: "bg-foreground/20" },
 ];
 
 const SWATCHES = [
-  "bg-rose-400",
-  "bg-amber-300",
-  "bg-teal-400",
-  "bg-indigo-400",
+  "bg-foreground/80",
+  "bg-foreground/55",
+  "bg-foreground/35",
+  "bg-foreground/20",
 ];
 
 type View = "closed" | "saved" | "picking" | "removed";

@@ -12,13 +12,45 @@ description: Automatically highlights the active navigation link corresponding t
 ## Usage
 
 ```tsx
-import {
-  Scrollspy,
-} from "@/components/ui/scrollspy";
+import { useRef } from "react";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Scrollspy, ScrollspyItem } from "@/components/ui/scrollspy";
+
+export function Example() {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  return (
+    <div className="grid grid-cols-[180px_1fr] gap-4">
+      <Scrollspy offset={16} targetRef={containerRef}>
+        <ScrollspyItem target="intro">Introduction</ScrollspyItem>
+        <ScrollspyItem target="api">API Reference</ScrollspyItem>
+      </Scrollspy>
+
+      <div ref={containerRef}>
+        <ScrollArea className="h-80">
+          <section id="intro">...</section>
+          <section id="api">...</section>
+        </ScrollArea>
+      </div>
+    </div>
+  );
+}
 ```
 
 ## API Reference
 
+### Scrollspy
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `targetRef` | `RefObject<HTMLElement \| Document \| null>` | — | Scroll container (automatically detects nested `@dive/scroll-area` viewport). |
+| `offset` | `number` | `0` | Top offset in pixels for sticky headers. |
+| `smooth` | `boolean` | `true` | Enables smooth scrolling when clicking an anchor. |
+| `history` | `boolean` | `false` | Syncs the active section id to `window.location.hash`. |
+| `onUpdate` | `(id: string) => void` | — | Fires whenever the active section changes. |
+| `dataAttribute` | `string` | `"scrollspy"` | Customizes `data-<attr>-anchor` / `data-<attr>-offset` attributes. |
+
 ### Exports
 
 - `Scrollspy`
+- `ScrollspyItem`

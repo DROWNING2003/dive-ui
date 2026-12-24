@@ -12,17 +12,52 @@ description: A keyboard-navigable horizontal container for grouping formatting o
 ## Usage
 
 ```tsx
+import { BoldIcon, ItalicIcon, Link2Icon } from "lucide-react";
 import {
   Toolbar,
   ToolbarButton,
-  ToolbarLink,
-  ToolbarInput,
   ToolbarGroup,
   ToolbarSeparator,
 } from "@/components/ui/toolbar";
+
+export function Example() {
+  return (
+    <Toolbar variant="floating">
+      <ToolbarGroup>
+        <ToolbarButton aria-label="Bold">
+          <BoldIcon />
+        </ToolbarButton>
+        <ToolbarButton aria-label="Italic">
+          <ItalicIcon />
+        </ToolbarButton>
+      </ToolbarGroup>
+      <ToolbarSeparator />
+      <ToolbarGroup>
+        <ToolbarButton aria-label="Insert link">
+          <Link2Icon />
+        </ToolbarButton>
+      </ToolbarGroup>
+    </Toolbar>
+  );
+}
 ```
 
+## Variants
+
+Choose between `surface`, `floating` (capsule pill with blur & depth), and `tray`:
+
+<ComponentPreview
+  name="toolbar"
+  demo="toolbar-variants"
+  demoFile="src/components/docs/demos/toolbar-showcase-demos.tsx"
+/>
+
 ## API Reference
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `"surface"` \| `"floating"` \| `"tray"` | `"surface"` |
+| `size` | `"sm"` \| `"default"` \| `"lg"` | `"default"` |
 
 ### Exports
 
