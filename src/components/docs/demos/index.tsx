@@ -334,4 +334,5 @@ export const DEMO_REGISTRY: Record<string, React.ComponentType> = {
   "launcher-bubble": React.lazy(() => import("./generated/launcher-bubble").then((m) => ({ default: m.default as React.ComponentType }))),
   "settings-panel": React.lazy(() => import("./generated/settings-panel").then((m) => ({ default: m.default as React.ComponentType }))),
   "onboarding": React.lazy(() => import("./generated/onboarding").then((m) => ({ default: m.default as React.ComponentType }))),
+  "navbar": React.lazy(() => import("./navbar-demo").then((m) => ({ default: m.default as React.ComponentType }))),
 };

@@ -557,6 +557,10 @@ export const COMPONENT_DESCRIPTIONS: Record<string, LocalizedDescription> = {
     en: "A compact status pill combining avatars, icons, indicators, and deltas.",
     zh: "可组合头像、状态点、图标与变化值的紧凑胶囊徽标。",
   },
+  navbar: {
+    en: "A responsive site header with sticky, floating pill, and bordered variants plus a built-in Base UI mobile Sheet drawer.",
+    zh: "响应式站点顶栏组件，支持吸顶磨砂、悬浮双倒角胶囊与边框变体，内置移动端 Base UI 侧滑导航抽屉。",
+  },
   "profile-dropdown": {
     en: "An account profile trigger and menu displaying user status, workspace, and quick actions.",
     zh: "展示用户状态、工作区信息与快捷入口的个人资料下拉菜单。",

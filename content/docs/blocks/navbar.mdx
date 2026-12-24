@@ -1,0 +1,57 @@
+---
+title: Navbar
+description: A responsive site header with sticky, floating pill, and bordered variants plus a built-in Base UI mobile navigation Sheet.
+---
+
+<ComponentPreview name="navbar" />
+
+## Installation
+
+<InstallCommand name="@dive/navbar" />
+
+## Usage
+
+```tsx
+import Link from "next/link";
+import { Navbar } from "@/components/blocks/navbar";
+import { Button } from "@/components/ui/button";
+
+export function SiteHeader() {
+  return (
+    <Navbar
+      variant="sticky"
+      brand={<Link href="/">DIVE UI</Link>}
+      items={[
+        { label: "Blog", href: "/blog", active: true },
+        { label: "Projects", href: "/projects" },
+      ]}
+      renderLink={(item, className, onSelect) => (
+        <Link href={item.href} onClick={onSelect} className={className}>
+          {item.label}
+        </Link>
+      )}
+      actions={<Button size="sm">Sign in</Button>}
+    />
+  );
+}
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `brand` | `ReactNode` | `DIVE UI` | Brand logo or wordmark rendered on the left. |
+| `items` | `NavbarItem[]` | — | Navigation links rendered inline on desktop and inside the mobile Sheet. |
+| `actions` | `ReactNode` | — | Right-side utility slot (search, theme switcher, CTA). |
+| `variant` | `"sticky" \| "floating" \| "bordered"` | `"sticky"` | Surface geometry and sticky behavior. |
+| `maxWidth` | `"5xl" \| "6xl" \| "7xl" \| "full"` | `"5xl"` | Container max-width constraint. |
+| `renderLink` | `(item, className, onSelect?) => ReactNode` | — | Custom router link adapter (e.g. Next.js `<Link>`). |
+| `mobileFooter` | `ReactNode` | — | Optional footer section inside the mobile Sheet drawer. |
+
+### Exports
+
+- `Navbar`
+- `NavbarProps`
+- `NavbarItem`
+- `NavbarVariant`
+- `NavbarMaxWidth`
