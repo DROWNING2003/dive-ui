@@ -8,12 +8,13 @@ import {
 
 export default function Particle() {
   return (
-    <Avatar>
+    <Avatar className="bg-zinc-900 dark:bg-muted">
       <AvatarImage
-        alt="Luke Tracy"
+        alt="Dive UI"
+        className="object-contain p-1"
         src="/brand/dive-helmet-dark.png"
       />
-      <AvatarFallback>LT</AvatarFallback>
+      <AvatarFallback>DU</AvatarFallback>
     </Avatar>
   );
 }

@@ -14,7 +14,7 @@ export function Avatar({
   return (
     <AvatarPrimitive.Root
       className={cn(
-        "relative isolate inline-flex size-(--avatar-size,--spacing(8)) shrink-0 select-none items-center justify-center overflow-hidden rounded-full align-middle font-medium text-[calc(var(--avatar-size,--spacing(8))*0.375)]/none",
+        "relative isolate inline-flex size-(--avatar-size,--spacing(8)) shrink-0 select-none items-center justify-center overflow-hidden rounded-full bg-muted align-middle font-medium text-[calc(var(--avatar-size,--spacing(8))*0.375)]/none ring-1 ring-border/50",
         className,
       )}
       data-slot="avatar"
