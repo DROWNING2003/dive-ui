@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Audit & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Audit Base UI-only constraints
+        run: |
+          if grep -q '"@radix-ui/' package.json || grep -q '"radix-ui"' package.json; then
+            echo "Forbidden @radix-ui dependency found in package.json"
+            exit 1
+          fi
+          if grep -rn 'asChild' registry/default/; then
+            echo "Forbidden asChild prop found in registry/default/"
+            exit 1
+          fi
+
+      - name: Typecheck
+        run: pnpm types:check
+
+      - name: Production build
+        run: pnpm build

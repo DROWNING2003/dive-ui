@@ -1,0 +1,22 @@
+name: Component Request
+description: Propose a new Base UI primitive, composite block, AI component, or Web3 component.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Components (Base UI primitive)
+        - Blocks (Composite UI)
+        - AI (Chat / Agent / Multimodal)
+        - Web3
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Component description & use case
+      description: Explain what the component does, key variants/slots, and any visual references.
+    validations:
+      required: true
