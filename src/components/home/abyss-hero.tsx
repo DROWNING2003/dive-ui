@@ -104,7 +104,7 @@ export function AbyssHero({
           <div className="mt-7 flex w-full flex-wrap items-center gap-2.5 sm:mt-8 sm:w-auto sm:gap-3">
             <Link
               href={`/${locale}/docs/components/button`}
-              className="inline-flex h-10 items-center justify-center rounded-md bg-zinc-950 px-5 text-sm font-medium text-white transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98] dark:bg-white dark:text-zinc-950"
+              className="inline-flex h-10 items-center justify-center rounded-[var(--radius)] bg-primary px-5 text-sm font-medium text-primary-foreground transition-[background-color,color,opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98]"
             >
               {ctaPrimary}
             </Link>
