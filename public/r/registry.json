@@ -6358,6 +6358,45 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "navbar",
+      "type": "registry:block",
+      "title": "Navbar",
+      "description": "Responsive site header with sticky, floating double-bezel pill, and bordered variants plus a built-in Base UI mobile Sheet drawer.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/button",
+        "@dive/sheet",
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/navbar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bottom-nav",
+      "type": "registry:block",
+      "title": "Bottom Nav",
+      "description": "Responsive bottom navigation bar with floating double-bezel dock, full-width safe-area docked, and minimal variants.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/bottom-nav.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
