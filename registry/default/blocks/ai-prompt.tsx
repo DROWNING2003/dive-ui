@@ -6,7 +6,7 @@
  * @version: 2.0.0
  * @date: 2026-10-15
  * @license: MIT
- * @website: https://dive-ui.dev
+ * @website: https://dive-ui.top
  * @github: https://github.com/drowning/dive-ui
  */
 
@@ -17,6 +17,7 @@ import {
   Bot,
   Check,
   ChevronDown,
+  ChevronRight,
   Code2,
   FileText,
   Languages,
@@ -26,7 +27,14 @@ import {
   X,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import {
+  type ButtonHTMLAttributes,
+  type ReactNode,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import { Textarea } from "@/registry/default/ui/textarea";
 import { useAutoResizeTextarea } from "@/registry/default/hooks/use-auto-resize-textarea";
 import { cn } from "@/lib/utils";
@@ -47,6 +55,8 @@ export interface PromptModel {
   name: string;
   /** One line under the name in the menu. */
   description?: string;
+  /** Optional custom icon; defaults to a monochrome lucide-react icon. */
+  icon?: ReactNode;
   /**
    * Effort levels, lowest first, e.g. ["Low", "Medium", "High"]. Leave out
    * for a model without a thinking control: the Effort button hides.
@@ -56,11 +66,36 @@ export interface PromptModel {
   defaultEffort?: string;
 }
 
-interface AIPromptProps {
+export type AIPromptVariant = "tray" | "surface" | "minimal";
+export type AIPromptSize = "sm" | "default" | "lg";
+
+export interface AIPromptActionProps
+  extends ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Renders the active toggle state (`aria-pressed`). */
+  active?: boolean;
+  /** Renders a circular 32x32 icon button. */
+  iconOnly?: boolean;
+}
+
+export interface AIPromptProps {
+  /** Visual frame style of the composer. */
+  variant?: AIPromptVariant;
+  /** Initial textarea min-height and density. */
+  size?: AIPromptSize;
   models?: PromptModel[];
   /** Name of the model selected at first. */
   defaultModel?: string;
   placeholder?: string;
+  /** Custom slot rendered above the input card. */
+  header?: ReactNode;
+  /** Custom controls placed after the model selector. */
+  toolbarStart?: ReactNode;
+  /** Custom controls placed before the send button. */
+  toolbarEnd?: ReactNode;
+  /** Custom footer rendered below the container. */
+  footer?: ReactNode;
+  /** Toggles file picker, paste, and drag-and-drop attachments. */
+  allowAttachments?: boolean;
   /** One line above the box, e.g. a promo. Pass "" to hide the header. */
   headerText?: string;
   /** Label of the header button, which switches to `promotedModel`. */
@@ -127,35 +162,46 @@ const DEFAULT_COMMANDS: PromptCommand[] = [
 
 const DEFAULT_MODELS: PromptModel[] = [
   {
-    name: "Claude Opus 5.6",
-    description: "Most capable, for complex work",
-    efforts: ["Low", "Medium", "High", "Max"],
-    defaultEffort: "High",
-  },
-  {
-    name: "Claude Sonnet 5.6",
-    description: "Fast and smart for everyday tasks",
-    efforts: ["Low", "Medium", "High", "Max"],
-    defaultEffort: "Medium",
-  },
-  {
-    name: "Claude Fable 5.1",
-    description: "Newest model, free to try this weekend",
+    name: "Claude Sonnet 4",
+    description: "Fast and balanced for everyday work",
     efforts: ["Low", "Medium", "High"],
     defaultEffort: "Medium",
   },
   {
-    name: "Claude Haiku 5.5",
-    description: "Fastest, no thinking step",
+    name: "Claude Opus 4",
+    description: "Most capable, for complex architecture",
+    efforts: ["Low", "Medium", "High", "Max"],
+    defaultEffort: "High",
+  },
+  {
+    name: "GPT-5",
+    description: "Multi-step reasoning and code",
+    efforts: ["Minimal", "Low", "Medium", "High"],
+    defaultEffort: "Medium",
+  },
+  {
+    name: "Gemini 2.5 Pro",
+    description: "Long context and multimodal input",
+    efforts: ["Low", "Medium", "High", "Extra High"],
+    defaultEffort: "Medium",
+  },
+  {
+    name: "Grok 3",
+    description: "Fast synthesis and real-time reasoning",
+    efforts: ["Fast", "Think"],
+    defaultEffort: "Think",
   },
 ];
 
 /** Hints for the usual effort names; other names show without one. */
 const EFFORT_HINTS: Record<string, string> = {
+  Fast: "Immediate answer, minimal latency",
   Minimal: "Skips reasoning almost entirely",
   Low: "Answers right away",
   Medium: "Thinks briefly first",
+  Think: "Deep step-by-step reasoning",
   High: "Thinks longer on hard problems",
+  "Extra High": "Maximum thinking budget",
   Max: "No limit on thinking",
 };
 
@@ -195,7 +241,7 @@ function carryEffort(
   return next[Math.round(share * (next.length - 1))] ?? startEffort(to);
 }
 
-// Decorative: the icon sits next to the model name, which carries the label.
+// Official AI provider brand marks (SVGL / Simple Icons).
 const CLAUDE_ICON = (
   <svg
     aria-hidden="true"
@@ -210,12 +256,86 @@ const CLAUDE_ICON = (
   </svg>
 );
 
-const getModelIcon = (model: string) =>
-  model.startsWith("Claude") ? (
-    CLAUDE_ICON
-  ) : (
-    <Bot aria-hidden="true" className="h-4 w-4 opacity-50" />
+const OPENAI_ICON = (
+  <svg
+    aria-hidden="true"
+    className="text-foreground"
+    fill="currentColor"
+    height="1em"
+    style={{ flex: "none", lineHeight: "1" }}
+    viewBox="0 0 256 260"
+    width="1em"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M239.184 106.203a64.716 64.716 0 0 0-5.576-53.103C219.452 28.459 191 15.784 163.213 21.74A65.586 65.586 0 0 0 52.096 45.22a64.716 64.716 0 0 0-43.23 31.36c-14.31 24.602-11.061 55.634 8.033 76.74a64.665 64.665 0 0 0 5.525 53.102c14.174 24.65 42.644 37.324 70.446 31.36a64.72 64.72 0 0 0 48.754 21.744c28.481.025 53.714-18.361 62.414-45.481a64.767 64.767 0 0 0 43.229-31.36c14.137-24.558 10.875-55.423-8.083-76.483Zm-97.56 136.338a48.397 48.397 0 0 1-31.105-11.255l1.535-.87 51.67-29.825a8.595 8.595 0 0 0 4.247-7.367v-72.85l21.845 12.636c.218.111.37.32.409.563v60.367c-.056 26.818-21.783 48.545-48.601 48.601Zm-104.466-44.61a48.345 48.345 0 0 1-5.781-32.589l1.534.921 51.722 29.826a8.339 8.339 0 0 0 8.441 0l63.181-36.425v25.221a.87.87 0 0 1-.358.665l-52.335 30.184c-23.257 13.398-52.97 5.431-66.404-17.803ZM23.549 85.38a48.499 48.499 0 0 1 25.58-21.333v61.39a8.288 8.288 0 0 0 4.195 7.316l62.874 36.272-21.845 12.636a.819.819 0 0 1-.767 0L41.353 151.53c-23.211-13.454-31.171-43.144-17.804-66.405v.256Zm179.466 41.695-63.08-36.63L161.73 77.86a.819.819 0 0 1 .768 0l52.233 30.184a48.6 48.6 0 0 1-7.316 87.635v-61.391a8.544 8.544 0 0 0-4.4-7.213Zm21.742-32.69-1.535-.922-51.619-30.081a8.39 8.39 0 0 0-8.492 0L99.98 99.808V74.587a.716.716 0 0 1 .307-.665l52.233-30.133a48.652 48.652 0 0 1 72.236 50.391v.205ZM88.061 139.097l-21.845-12.585a.87.87 0 0 1-.41-.614V65.685a48.652 48.652 0 0 1 79.757-37.346l-1.535.87-51.67 29.825a8.595 8.595 0 0 0-4.246 7.367l-.051 72.697Zm11.868-25.58 28.138-16.217 28.188 16.218v32.434l-28.086 16.218-28.188-16.218-.052-32.434Z" />
+  </svg>
+);
+
+const GEMINI_ICON = (
+  <svg
+    aria-hidden="true"
+    fill="#3186FF"
+    height="1em"
+    style={{ flex: "none", lineHeight: "1" }}
+    viewBox="0 0 24 24"
+    width="1em"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" />
+  </svg>
+);
+
+const GROK_ICON = (
+  <svg
+    aria-hidden="true"
+    className="text-foreground"
+    fill="currentColor"
+    height="1em"
+    style={{ flex: "none", lineHeight: "1" }}
+    viewBox="0 0 24 24"
+    width="1em"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      clipRule="evenodd"
+      d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"
+      fillRule="evenodd"
+    />
+  </svg>
+);
+
+const getModelIcon = (model: PromptModel | string | undefined) => {
+  if (model && typeof model !== "string" && model.icon) {
+    return model.icon;
+  }
+  const name = (typeof model === "string" ? model : (model?.name ?? "")).toLowerCase();
+  if (name.startsWith("claude")) return CLAUDE_ICON;
+  if (name.startsWith("gpt") || name.startsWith("openai") || /^o[134]\b/.test(name)) {
+    return OPENAI_ICON;
+  }
+  if (name.startsWith("gemini")) return GEMINI_ICON;
+  if (name.startsWith("grok")) return GROK_ICON;
+  return <Bot aria-hidden="true" className="size-3.5 opacity-60" />;
+};
+
+export function AIPromptModelIcon({
+  model,
+  className,
+}: {
+  model: PromptModel | string | undefined;
+  className?: string;
+}) {
+  return (
+    <span
+      className={cn(
+        "inline-flex size-4 shrink-0 items-center justify-center [&_svg]:size-3.5",
+        className
+      )}
+    >
+      {getModelIcon(model)}
+    </span>
   );
+}
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const DEMO_REPLY_MS = 2400;
@@ -303,7 +423,7 @@ function AttachmentChip({
       </span>
       <button
         aria-label={`Remove ${file.name}`}
-        className="flex size-6 shrink-0 items-center justify-center rounded-full text-black/40 transition-colors duration-150 hover:bg-black/5 hover:text-black focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-blue-500 dark:text-white/40 dark:hover:bg-white/10 dark:hover:text-white"
+        className="flex size-6 shrink-0 items-center justify-center rounded-full text-black/40 transition-colors duration-150 hover:bg-black/5 hover:text-black focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring dark:text-white/40 dark:hover:bg-white/10 dark:hover:text-white"
         onClick={onRemove}
         type="button"
       >
@@ -425,7 +545,7 @@ function CommandPill({
   return (
     <motion.li
       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      className="flex h-11 items-center gap-1.5 rounded-xl bg-blue-500/10 pr-1.5 pl-2.5 text-blue-600 text-sm dark:text-blue-400"
+      className="flex h-11 items-center gap-1.5 rounded-xl bg-foreground/[0.08] pr-1.5 pl-2.5 text-foreground text-sm ring-1 ring-foreground/12"
       exit={{
         opacity: 0,
         filter: "blur(2px)",
@@ -435,13 +555,13 @@ function CommandPill({
       layout="position"
       transition={{ duration: 0.2, ease: EASE_OUT }}
     >
-      <span aria-hidden="true" className="opacity-60">
+      <span aria-hidden="true" className="font-mono text-muted-foreground">
         /
       </span>
       {command.label}
       <button
         aria-label={`Remove ${command.label} command`}
-        className="flex size-6 items-center justify-center rounded-full transition-colors duration-150 hover:bg-blue-500/10 focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-blue-500"
+        className="flex size-6 items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-foreground/10 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
         onClick={onRemove}
         type="button"
       >
@@ -470,14 +590,14 @@ function SendButton({
     <button
       aria-label={responding ? "Stop response" : "Send message"}
       className={cn(
-        "relative size-8 shrink-0 rounded-full",
-        "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500/60",
-        "transition-[background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
+        "relative size-8 shrink-0 cursor-pointer rounded-full",
+        "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+        "transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.95]",
         // Fills in once there is something to send, so the button says
         // "ready" before it is pressed. Stop keeps the same fill.
         responding || canSend
-          ? "bg-black text-white hover:bg-black/80 dark:bg-white dark:text-black dark:hover:bg-white/85"
-          : "bg-black/5 text-black/30 dark:bg-white/10 dark:text-white/30"
+          ? "bg-foreground text-background hover:opacity-90"
+          : "bg-foreground/[0.08] text-muted-foreground/45"
       )}
       disabled={!(responding || canSend)}
       onClick={responding ? onStop : onSend}
@@ -534,7 +654,7 @@ function PromoHeader({
           className={cn(
             "flex h-6 shrink-0 items-center gap-1 rounded-full px-2 font-medium",
             "transition-[background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
-            "focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-blue-500",
+            "focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
             inUse
               ? "text-black/40 dark:text-white/40"
               : "text-black hover:bg-black/5 dark:text-white dark:hover:bg-white/10"
@@ -557,7 +677,7 @@ function PromoHeader({
   );
 }
 
-/** Rising bars, filled up to the current effort, like a signal meter. */
+/** Rising bars, filled up to the current effort, like a monochrome signal meter. */
 function EffortBars({ count, level }: { count: number; level: number }) {
   return (
     <span aria-hidden="true" className="flex h-3 items-end gap-[2px]">
@@ -566,8 +686,8 @@ function EffortBars({ count, level }: { count: number; level: number }) {
           className={cn(
             "w-[3px] rounded-[1px] transition-colors duration-200",
             i <= level
-              ? "bg-orange-500 dark:bg-orange-400"
-              : "bg-black/15 dark:bg-white/20"
+              ? "bg-foreground"
+              : "bg-foreground/18"
           )}
           // biome-ignore lint/suspicious/noArrayIndexKey: fixed bars, never reordered
           key={i}
@@ -582,12 +702,48 @@ function EffortBars({ count, level }: { count: number; level: number }) {
   );
 }
 
+export function AIPromptEffortBars({
+  count,
+  level,
+}: {
+  count: number;
+  level: number;
+}) {
+  return <EffortBars count={count} level={level} />;
+}
+
+export function AIPromptAction({
+  active = false,
+  iconOnly = false,
+  className,
+  type = "button",
+  ...props
+}: AIPromptActionProps) {
+  return (
+    <button
+      aria-pressed={active}
+      className={cn(
+        "inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full text-xs",
+        "transition-[background-color,color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]",
+        "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+        "disabled:pointer-events-none disabled:opacity-40",
+        iconOnly ? "w-8 p-0" : "px-2.5",
+        active
+          ? "bg-foreground text-background ring-1 ring-foreground"
+          : "text-muted-foreground ring-1 ring-border/75 hover:bg-foreground/[0.06] hover:text-foreground",
+        className
+      )}
+      type={type}
+      {...props}
+    />
+  );
+}
+
 const ghostButton = cn(
-  "flex h-8 items-center gap-1.5 rounded-full px-2.5 text-black/70 text-xs dark:text-white/70",
-  "hover:bg-black/5 hover:text-black data-popup-open:bg-black/5 data-popup-open:text-black",
-  "dark:data-popup-open:bg-white/10 dark:data-popup-open:text-white dark:hover:bg-white/10 dark:hover:text-white",
-  "transition-[background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
-  "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500/60"
+  "flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-muted-foreground text-xs",
+  "hover:bg-foreground/[0.06] hover:text-foreground data-popup-open:bg-foreground/[0.06] data-popup-open:text-foreground",
+  "transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]",
+  "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
 );
 
 // The menus are Base UI's, styled here, so they look and behave the same
@@ -608,41 +764,52 @@ const menuLabel =
 function ModelMenu({
   models,
   selected,
+  effort,
+  effortByModel,
   onSelect,
 }: {
   models: PromptModel[];
   selected: string;
-  onSelect: (model: PromptModel) => void;
+  effort: string | null;
+  effortByModel: Record<string, string | null>;
+  onSelect: (model: PromptModel, effort?: string | null) => void;
 }) {
+  const activeModel = models.find((m) => m.name === selected);
+
   return (
     <Menu.Root>
-      <Menu.Trigger className={cn(ghostButton, "group pr-2")}>
-        <span className="flex items-center [&_svg]:size-3.5">
-          {getModelIcon(selected)}
+      <Menu.Trigger className={cn(ghostButton, "group min-w-0 pr-2")}>
+        <span className="flex shrink-0 items-center text-foreground/80 [&_svg]:size-3.5">
+          {getModelIcon(activeModel ?? selected)}
         </span>
-        {/* Only the name swaps; the chevron stays put. */}
-        <span className="relative inline-grid">
+        {/* Model name + active effort in one unified trigger pill */}
+        <span className="relative inline-grid min-w-0">
           <AnimatePresence initial={false} mode="popLayout">
             <motion.span
               animate={{ opacity: 1, filter: "blur(0px)" }}
-              className="col-start-1 row-start-1 whitespace-nowrap font-medium"
+              className="col-start-1 row-start-1 flex min-w-0 items-baseline gap-1.5"
               exit={{ opacity: 0, filter: "blur(2px)" }}
               initial={{ opacity: 0, filter: "blur(2px)" }}
-              key={selected}
+              key={`${selected}-${effort ?? ""}`}
               transition={{ duration: 0.15, ease: EASE_OUT }}
             >
-              {selected}
+              <span className="truncate font-medium text-foreground/90">
+                {selected}
+              </span>
+              {effort ? (
+                <span className="shrink-0 font-normal text-muted-foreground">
+                  {effort}
+                </span>
+              ) : null}
             </motion.span>
           </AnimatePresence>
         </span>
         <ChevronDown
           aria-hidden="true"
-          className="size-3 opacity-50 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-popup-open:rotate-180"
+          className="size-3 shrink-0 opacity-50 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-popup-open:rotate-180"
         />
       </Menu.Trigger>
       <Menu.Portal>
-        {/* Opens upward, as the prompt sits at the bottom of a chat, and
-            grows out of its trigger. */}
         <Menu.Positioner
           align="start"
           className="z-50"
@@ -652,34 +819,133 @@ function ModelMenu({
           <Menu.Popup className={cn(menuPanel, "w-72")}>
             <Menu.Group>
               <Menu.GroupLabel className={menuLabel}>Model</Menu.GroupLabel>
-              {models.map((model) => (
-                <Menu.Item
-                  className={cn(menuItem, "gap-2.5 rounded-lg px-2 py-1.5")}
-                  key={model.name}
-                  onClick={() => onSelect(model)}
-                >
-                  <span className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-3.5">
-                    {getModelIcon(model.name)}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-black text-xs dark:text-white">
-                      {model.name}
-                    </span>
-                    {model.description && (
-                      <span className="block truncate text-[11px] text-black/45 dark:text-white/45">
-                        {model.description}
+              {models.map((model) => {
+                const modelEfforts = effortsOf(model);
+                const isSelected = model.name === selected;
+                const rowEffort =
+                  effortByModel[model.name] ?? startEffort(model);
+
+                if (modelEfforts.length === 0) {
+                  return (
+                    <Menu.Item
+                      className={cn(menuItem, "gap-2.5 rounded-lg px-2 py-1.5")}
+                      key={model.name}
+                      onClick={() => onSelect(model, null)}
+                    >
+                      <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-3.5">
+                        {getModelIcon(model)}
                       </span>
-                    )}
-                  </span>
-                  <Check
-                    aria-hidden="true"
-                    className={cn(
-                      "size-3.5 shrink-0 text-black dark:text-white",
-                      model.name !== selected && "invisible"
-                    )}
-                  />
-                </Menu.Item>
-              ))}
+                      <span className="min-w-0 flex-1 truncate text-xs font-medium text-foreground">
+                        {model.name}
+                      </span>
+                      <Check
+                        aria-hidden="true"
+                        className={cn(
+                          "size-3.5 shrink-0 text-foreground",
+                          !isSelected && "invisible",
+                        )}
+                      />
+                    </Menu.Item>
+                  );
+                }
+
+                return (
+                  <Menu.SubmenuRoot key={model.name}>
+                    <Menu.SubmenuTrigger
+                      className={cn(
+                        menuItem,
+                        "w-full gap-2.5 rounded-lg px-2 py-1.5 data-popup-open:bg-zinc-100 dark:data-popup-open:bg-zinc-800",
+                      )}
+                      onClick={() => onSelect(model, rowEffort)}
+                    >
+                      <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-3.5">
+                        {getModelIcon(model)}
+                      </span>
+                      <span className="flex min-w-0 flex-1 items-baseline gap-1.5">
+                        <span
+                          className={cn(
+                            "truncate text-xs",
+                            isSelected
+                              ? "font-medium text-foreground"
+                              : "text-foreground/85",
+                          )}
+                        >
+                          {model.name}
+                        </span>
+                        {rowEffort ? (
+                          <span className="shrink-0 text-[11px] text-muted-foreground">
+                            {rowEffort}
+                          </span>
+                        ) : null}
+                      </span>
+                      <ChevronRight
+                        aria-hidden="true"
+                        className="size-3.5 shrink-0 text-muted-foreground/70"
+                      />
+                    </Menu.SubmenuTrigger>
+                    <Menu.Portal>
+                      <Menu.Positioner
+                        align="start"
+                        alignOffset={-5}
+                        className="z-50"
+                        side="inline-end"
+                        sideOffset={6}
+                      >
+                        <Menu.Popup className={cn(menuPanel, "w-52")}>
+                          <Menu.Group>
+                            <Menu.GroupLabel className={menuLabel}>
+                              Thinking effort
+                            </Menu.GroupLabel>
+                            {modelEfforts.map((levelName, index) => {
+                              const activeEffort =
+                                isSelected && effort === levelName;
+                              return (
+                                <Menu.Item
+                                  className={cn(
+                                    menuItem,
+                                    "gap-2.5 rounded-lg px-2 py-1.5",
+                                  )}
+                                  key={levelName}
+                                  onClick={() => onSelect(model, levelName)}
+                                >
+                                  <EffortBars
+                                    count={modelEfforts.length}
+                                    level={index}
+                                  />
+                                  <span className="min-w-0 flex-1">
+                                    <span
+                                      className={cn(
+                                        "block text-xs",
+                                        activeEffort
+                                          ? "font-medium text-foreground"
+                                          : "text-foreground/85",
+                                      )}
+                                    >
+                                      {levelName}
+                                    </span>
+                                    {EFFORT_HINTS[levelName] ? (
+                                      <span className="block truncate text-[10.5px] text-muted-foreground">
+                                        {EFFORT_HINTS[levelName]}
+                                      </span>
+                                    ) : null}
+                                  </span>
+                                  <Check
+                                    aria-hidden="true"
+                                    className={cn(
+                                      "size-3.5 shrink-0 text-foreground",
+                                      !activeEffort && "invisible",
+                                    )}
+                                  />
+                                </Menu.Item>
+                              );
+                            })}
+                          </Menu.Group>
+                        </Menu.Popup>
+                      </Menu.Positioner>
+                    </Menu.Portal>
+                  </Menu.SubmenuRoot>
+                );
+              })}
             </Menu.Group>
           </Menu.Popup>
         </Menu.Positioner>
@@ -688,88 +954,52 @@ function ModelMenu({
   );
 }
 
-/**
- * How hard the model thinks. A separate control from the model, so it can
- * be turned up for one hard question without opening the model list.
- */
-function EffortMenu({
-  efforts,
-  value,
-  onChange,
-}: {
-  efforts: string[];
-  value: string;
-  onChange: (effort: string) => void;
-}) {
-  const level = Math.max(0, efforts.indexOf(value));
-  return (
-    <Menu.Root>
-      <Menu.Trigger
-        aria-label={`Effort: ${value}. Change`}
-        className={ghostButton}
-      >
-        <EffortBars count={efforts.length} level={level} />
-        <span className="tabular-nums">{value}</span>
-      </Menu.Trigger>
-      <Menu.Portal>
-        <Menu.Positioner
-          align="start"
-          className="z-50"
-          side="top"
-          sideOffset={8}
-        >
-          <Menu.Popup className={cn(menuPanel, "w-60")}>
-            {/* Highest first, so the list reads like the bars: up is more. */}
-            <Menu.RadioGroup
-              onValueChange={(effort: string) => onChange(effort)}
-              value={value}
-            >
-              <Menu.GroupLabel className={menuLabel}>Effort</Menu.GroupLabel>
-              {[...efforts].reverse().map((effort) => {
-                const index = efforts.indexOf(effort);
-                return (
-                  <Menu.RadioItem
-                    className={cn(menuItem, "gap-2.5 rounded-lg px-2 py-1.5")}
-                    closeOnClick
-                    key={effort}
-                    value={effort}
-                  >
-                    <EffortBars count={efforts.length} level={index} />
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-black text-xs dark:text-white">
-                        {effort}
-                      </span>
-                      {EFFORT_HINTS[effort] && (
-                        <span className="block truncate text-[11px] text-black/45 dark:text-white/45">
-                          {EFFORT_HINTS[effort]}
-                        </span>
-                      )}
-                    </span>
-                    <Check
-                      aria-hidden="true"
-                      className={cn(
-                        "size-3.5 shrink-0 text-black dark:text-white",
-                        effort !== value && "invisible"
-                      )}
-                    />
-                  </Menu.RadioItem>
-                );
-              })}
-            </Menu.RadioGroup>
-          </Menu.Popup>
-        </Menu.Positioner>
-      </Menu.Portal>
-    </Menu.Root>
-  );
-}
+const SIZE_STYLES: Record<
+  AIPromptSize,
+  {
+    minHeight: number;
+    maxHeight: number;
+    textareaClass: string;
+    toolbarClass: string;
+  }
+> = {
+  sm: {
+    minHeight: 40,
+    maxHeight: 200,
+    textareaClass:
+      "[&_textarea]:min-h-[40px] [&_textarea]:px-3.5 [&_textarea]:pt-2.5 [&_textarea]:pb-0.5 [&_textarea]:text-[13.5px]",
+    toolbarClass: "px-2 pt-0.5 pb-1.5 sm:px-2 sm:pb-2",
+  },
+  default: {
+    minHeight: 56,
+    maxHeight: 280,
+    textareaClass:
+      "[&_textarea]:min-h-[52px] [&_textarea]:px-4 [&_textarea]:pt-3.5 [&_textarea]:pb-1 [&_textarea]:text-[14px]",
+    toolbarClass: "px-2 pt-1 pb-2 sm:px-2.5 sm:pb-2.5",
+  },
+  lg: {
+    minHeight: 84,
+    maxHeight: 340,
+    textareaClass:
+      "[&_textarea]:min-h-[84px] [&_textarea]:px-4 [&_textarea]:pt-4 [&_textarea]:pb-1.5 [&_textarea]:text-[15px]",
+    toolbarClass: "px-2.5 pt-1.5 pb-2.5 sm:px-3 sm:pb-3",
+  },
+};
 
-export default function AI_Prompt({
+export function AIPrompt({
+  variant = "tray",
+  size = "default",
   models = DEFAULT_MODELS,
-  defaultModel = "Claude Opus 5.6",
+  defaultModel = "Claude Sonnet 4",
   placeholder = "Ask anything. Type / for commands",
-  headerText = "Claude Fable 5.1 is free this weekend",
+  header,
+  toolbarStart,
+  toolbarEnd,
+  footer,
+  allowAttachments = true,
+  headerText = "",
   headerAction = "Try it",
-  promotedModel = "Claude Fable 5.1",
+  promotedModel = "Claude Opus 4",
   onSubmit,
   onStop,
   onAttach,
@@ -792,9 +1022,10 @@ export default function AI_Prompt({
   const nextIdRef = useRef(0);
   // The last message sent, for ↑ in an empty prompt (as in a terminal).
   const lastSentRef = useRef("");
+  const sizeStyle = SIZE_STYLES[size];
   const { textareaRef, adjustHeight } = useAutoResizeTextarea({
-    minHeight: 56,
-    maxHeight: 280,
+    minHeight: sizeStyle.minHeight,
+    maxHeight: sizeStyle.maxHeight,
   });
   // A default that is not in `models` would show a model the menu can't pick.
   const [selectedModel, setSelectedModel] = useState(() =>
@@ -803,14 +1034,24 @@ export default function AI_Prompt({
       : (models[0]?.name ?? defaultModel)
   );
   const currentModel = models.find((m) => m.name === selectedModel);
-  const [effort, setEffort] = useState(() => startEffort(currentModel));
+  const [effortByModel, setEffortByModel] = useState<
+    Record<string, string | null>
+  >(() =>
+    Object.fromEntries(models.map((m) => [m.name, startEffort(m)])),
+  );
+  const effort = effortByModel[selectedModel] ?? startEffort(currentModel);
   const textareaId = useId();
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
-  const pickModel = (next: PromptModel) => {
-    setEffort(carryEffort(currentModel, next, effort));
+  const pickModel = (next: PromptModel, explicitEffort?: string | null) => {
+    const resolvedEffort =
+      explicitEffort !== undefined
+        ? explicitEffort
+        : (effortByModel[next.name] ??
+          carryEffort(currentModel, next, effort));
+    setEffortByModel((prev) => ({ ...prev, [next.name]: resolvedEffort }));
     setSelectedModel(next.name);
     onModelChange?.(next.name);
   };
@@ -973,49 +1214,72 @@ export default function AI_Prompt({
   const hasFiles = (e: React.DragEvent) =>
     Array.from(e.dataTransfer.types).includes("Files");
 
-  const efforts = effortsOf(currentModel);
   const hasTray = attachments.length > 0 || command !== null;
+
+  const shellClass =
+    variant === "tray"
+      ? "rounded-[22px] bg-black/[0.04] p-1 dark:bg-white/[0.04]"
+      : variant === "surface"
+        ? "rounded-[18px]"
+        : "rounded-xl";
+
+  const cardClass =
+    variant === "tray"
+      ? cn(
+          "rounded-[18px] bg-card ring-1 ring-border/80",
+          "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_6px_20px_-10px_rgb(0_0_0/0.12)]"
+        )
+      : variant === "surface"
+        ? "rounded-[18px] bg-card ring-1 ring-border/85 shadow-sm"
+        : "rounded-xl bg-transparent ring-1 ring-border/65 shadow-none";
 
   return (
     <div className={cn("w-full max-w-lg py-4", className)}>
-      <div className="rounded-[22px] bg-black/[0.04] p-1 dark:bg-white/[0.04]">
-        {headerText && (
-          <PromoHeader
-            action={headerAction}
-            canSwitch={models.some((m) => m.name === promotedModel)}
-            inUse={selectedModel === promotedModel}
-            model={promotedModel}
-            onAction={() => {
-              const promoted = models.find((m) => m.name === promotedModel);
-              if (promoted) {
-                pickModel(promoted);
-              }
-              textareaRef.current?.focus();
-            }}
-            text={headerText}
-          />
+      <div className={shellClass}>
+        {header ? (
+          <div className="px-3 py-2">{header}</div>
+        ) : (
+          headerText && (
+            <PromoHeader
+              action={headerAction}
+              canSwitch={models.some((m) => m.name === promotedModel)}
+              inUse={selectedModel === promotedModel}
+              model={promotedModel}
+              onAction={() => {
+                const promoted = models.find((m) => m.name === promotedModel);
+                if (promoted) {
+                  pickModel(promoted);
+                }
+                textareaRef.current?.focus();
+              }}
+              text={headerText}
+            />
+          )
         )}
         {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/noNoninteractiveElementInteractions: drop target for files; keyboard users have the attach button */}
         <div
           className={cn(
-            "relative flex flex-col rounded-[18px] bg-card ring-1 ring-border/80",
-            "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_6px_20px_-10px_rgb(0_0_0/0.12)]",
+            "relative flex flex-col",
+            cardClass,
             "transition-shadow duration-150 has-[textarea:focus-visible]:ring-foreground/30",
-            isDragging && "ring-foreground/50"
+            isDragging && allowAttachments && "ring-foreground/50"
           )}
           onDragLeave={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            if (
+              allowAttachments &&
+              !e.currentTarget.contains(e.relatedTarget as Node | null)
+            ) {
               setIsDragging(false);
             }
           }}
           onDragOver={(e) => {
-            if (hasFiles(e)) {
+            if (allowAttachments && hasFiles(e)) {
               e.preventDefault();
               setIsDragging(true);
             }
           }}
           onDrop={(e) => {
-            if (!hasFiles(e)) {
+            if (!allowAttachments || !hasFiles(e)) {
               return;
             }
             e.preventDefault();
@@ -1086,7 +1350,10 @@ export default function AI_Prompt({
             // announced through aria-controls and the active option.
             aria-controls={menuOpen ? menuId : undefined}
             unstyled
-            className="block w-full [&_textarea]:min-h-[52px] [&_textarea]:w-full [&_textarea]:resize-none [&_textarea]:border-0 [&_textarea]:bg-transparent [&_textarea]:px-4 [&_textarea]:pt-3.5 [&_textarea]:pb-1 [&_textarea]:text-[14px] [&_textarea]:leading-relaxed [&_textarea]:text-foreground [&_textarea]:caret-foreground [&_textarea]:shadow-none [&_textarea]:outline-none [&_textarea]:placeholder:text-muted-foreground [&_textarea]:[scrollbar-width:thin] [&_textarea]:[@media(pointer:coarse)]:text-base"
+            className={cn(
+              "block w-full [&_textarea]:w-full [&_textarea]:resize-none [&_textarea]:border-0 [&_textarea]:bg-transparent [&_textarea]:leading-relaxed [&_textarea]:text-foreground [&_textarea]:caret-foreground [&_textarea]:shadow-none [&_textarea]:outline-none [&_textarea]:placeholder:text-muted-foreground [&_textarea]:[scrollbar-width:thin] [&_textarea]:[@media(pointer:coarse)]:text-base",
+              sizeStyle.textareaClass
+            )}
             id={textareaId}
             onBlur={() => setMenuDismissed(true)}
             onChange={(e) => {
@@ -1098,7 +1365,7 @@ export default function AI_Prompt({
             onFocus={() => setMenuDismissed(false)}
             onKeyDown={handleKeyDown}
             onPaste={(e) => {
-              if (e.clipboardData.files.length > 0) {
+              if (allowAttachments && e.clipboardData.files.length > 0) {
                 e.preventDefault();
                 addFiles(e.clipboardData.files);
               }
@@ -1110,44 +1377,48 @@ export default function AI_Prompt({
             value={value}
           />
 
-          <div className="flex flex-wrap items-center gap-1 px-2 pt-1 pb-2 sm:flex-nowrap sm:px-2.5 sm:pb-2.5">
-            <label
-              className={cn(
-                "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full ring-1 ring-black/10 dark:ring-white/15",
-                "text-black/60 hover:bg-black/5 hover:text-black dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white",
-                "has-focus-visible:ring-2 has-focus-visible:ring-blue-500/60",
-                "transition-[background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
-              )}
-              title="Attach files, or drop or paste them"
-            >
-              <input
-                aria-label="Attach files"
-                className="sr-only"
-                multiple
-                onChange={(e) => {
-                  if (e.target.files?.length) {
-                    addFiles(e.target.files);
-                  }
-                  // Cleared so picking the same file again still fires.
-                  e.target.value = "";
-                }}
-                type="file"
-              />
-              <Plus aria-hidden="true" className="size-4" />
-            </label>
+          <div
+            className={cn(
+              "flex flex-wrap items-center gap-1 sm:flex-nowrap",
+              sizeStyle.toolbarClass
+            )}
+          >
+            {allowAttachments && (
+              <label
+                className={cn(
+                  "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full ring-1 ring-black/10 dark:ring-white/15",
+                  "text-black/60 hover:bg-black/5 hover:text-black dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white",
+                  "has-focus-visible:ring-2 has-focus-visible:ring-ring",
+                  "transition-[background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                )}
+                title="Attach files, or drop or paste them"
+              >
+                <input
+                  aria-label="Attach files"
+                  className="sr-only"
+                  multiple
+                  onChange={(e) => {
+                    if (e.target.files?.length) {
+                      addFiles(e.target.files);
+                    }
+                    // Cleared so picking the same file again still fires.
+                    e.target.value = "";
+                  }}
+                  type="file"
+                />
+                <Plus aria-hidden="true" className="size-4" />
+              </label>
+            )}
             <ModelMenu
+              effort={effort}
+              effortByModel={effortByModel}
               models={models}
               onSelect={pickModel}
               selected={selectedModel}
             />
-            {efforts.length > 0 && effort && (
-              <EffortMenu
-                efforts={efforts}
-                onChange={setEffort}
-                value={effort}
-              />
-            )}
+            {toolbarStart}
             <div className="flex-1" />
+            {toolbarEnd}
             <SendButton
               canSend={canSend}
               onSend={submit}
@@ -1157,17 +1428,25 @@ export default function AI_Prompt({
           </div>
 
           {/* Shown while files are dragged over the prompt. */}
-          <div
-            aria-hidden="true"
-            className={cn(
-              "pointer-events-none absolute inset-0 flex items-center justify-center rounded-[18px] border border-foreground/35 border-dashed bg-card/90 text-foreground text-xs transition-opacity duration-150",
-              isDragging ? "opacity-100" : "opacity-0"
-            )}
-          >
-            Drop files to attach
-          </div>
+          {allowAttachments && (
+            <div
+              aria-hidden="true"
+              className={cn(
+                "pointer-events-none absolute inset-0 flex items-center justify-center border border-foreground/35 border-dashed bg-card/90 text-foreground text-xs transition-opacity duration-150",
+                variant === "minimal" ? "rounded-xl" : "rounded-[18px]",
+                isDragging ? "opacity-100" : "opacity-0"
+              )}
+            >
+              Drop files to attach
+            </div>
+          )}
         </div>
       </div>
+      {footer ? (
+        <div className="mt-2 px-1 text-xs text-muted-foreground">{footer}</div>
+      ) : null}
     </div>
   );
 }
+
+export default AIPrompt;

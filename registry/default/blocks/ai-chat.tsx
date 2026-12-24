@@ -271,7 +271,7 @@ export default function AIChat({
   onRetry,
   onFeedback,
   models,
-  defaultModel = "Claude Opus 5.6",
+  defaultModel = "Claude Sonnet 4",
   commands,
   model: modelHeaderProp,
   initialMessages = DEMO_HISTORY,

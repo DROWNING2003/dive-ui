@@ -70,3 +70,39 @@ export async function getRegistryComponentSource(
     highlightedHtml,
   };
 }
+
+export async function getDemoFileSource(
+  name: string,
+  relativeFilePath: string,
+): Promise<LoadedRegistrySource | null> {
+  const normalized = relativeFilePath
+    .replace(/^\/+/, "")
+    .replace(/^src\/components\/docs\/demos\//, "");
+  if (normalized.includes("..")) {
+    return null;
+  }
+  const absolutePath = path.join(
+    process.cwd(),
+    "src/components/docs/demos",
+    normalized,
+  );
+  try {
+    const code = await fs.readFile(absolutePath, "utf-8");
+    const highlightedHtml = await codeToHtml(code.trimEnd(), {
+      lang: "tsx",
+      themes: {
+        light: "github-light",
+        dark: "github-dark-default",
+      },
+      defaultColor: false,
+    });
+    return {
+      name,
+      filePath: `src/components/docs/demos/${normalized}`,
+      code: code.trimEnd(),
+      highlightedHtml,
+    };
+  } catch {
+    return null;
+  }
+}

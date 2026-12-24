@@ -1,8 +1,19 @@
-import { getRegistryComponentSource } from "@/lib/registry";
+import { getDemoFileSource, getRegistryComponentSource } from "@/lib/registry";
 import { ComponentPreviewClient } from "./component-preview-client";
 
-export async function ComponentPreview({ name }: { name: string }) {
-  const source = await getRegistryComponentSource(name);
+export async function ComponentPreview({
+  name,
+  demo,
+  demoFile,
+}: {
+  name: string;
+  demo?: string;
+  demoFile?: string;
+}) {
+  const previewName = demo ?? name;
+  const source = demoFile
+    ? await getDemoFileSource(previewName, demoFile)
+    : await getRegistryComponentSource(name);
 
   if (!source) {
     return (
@@ -15,7 +26,7 @@ export async function ComponentPreview({ name }: { name: string }) {
 
   return (
     <ComponentPreviewClient
-      name={name}
+      name={previewName}
       filePath={source.filePath}
       code={source.code}
       highlightedHtml={source.highlightedHtml}

@@ -1,6 +1,6 @@
 ---
 title: AI Prompt
-description: AI Prompt component built on Dive UI primitives.
+description: Composable AI prompt composer with provider brand icons, nested thinking effort menus, slash commands, file attachments, variants, and extensible toolbar slots.
 ---
 
 <ComponentPreview name="ai-prompt" />
@@ -8,3 +8,89 @@ description: AI Prompt component built on Dive UI primitives.
 ## Installation
 
 <InstallCommand name="@dive/ai-prompt" />
+
+## Usage
+
+```tsx
+import { AIPrompt } from "@/components/blocks/ai-prompt";
+
+export function Example() {
+  return (
+    <AIPrompt
+      defaultModel="Claude Sonnet 4"
+      onSubmit={async (value, model, { effort, files, command }) => {
+        console.log({ value, model, effort, files, command });
+      }}
+    />
+  );
+}
+```
+
+## Variants
+
+`AIPrompt` ships with three visual variants via the `variant` prop:
+
+- `tray` *(default)* — Double-bezel tactile container with soft inner specular highlight.
+- `surface` — Single-layer bordered card suited for sidebars and dense panels.
+- `minimal` — Lightweight hairline composer for inline chat drawers.
+
+<ComponentPreview
+  name="ai-prompt"
+  demo="ai-prompt-variants"
+  demoFile="src/components/docs/demos/ai-prompt-variants-demo.tsx"
+/>
+
+## Sizing
+
+Adjust the composer density and initial textarea height with `size` (`sm`, `default`, `lg`):
+
+<ComponentPreview
+  name="ai-prompt"
+  demo="ai-prompt-sizing"
+  demoFile="src/components/docs/demos/ai-prompt-sizing-demo.tsx"
+/>
+
+## Slots
+
+Extend the composer without forking its source using `header`, `toolbarStart`, `toolbarEnd`, and `footer`, paired with the exported `AIPromptAction` button primitive:
+
+<ComponentPreview
+  name="ai-prompt"
+  demo="ai-prompt-slots"
+  demoFile="src/components/docs/demos/ai-prompt-slots-demo.tsx"
+/>
+
+## API Reference
+
+### AIPrompt
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"tray" \| "surface" \| "minimal"` | `"tray"` | Visual frame style of the composer. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Initial textarea min-height and density. |
+| `models` | `PromptModel[]` | Built-in Claude / GPT / Gemini / Grok | Models displayed in the menu, each with its own `efforts` submenu. |
+| `defaultModel` | `string` | `"Claude Sonnet 4"` | Initially selected model name. |
+| `commands` | `PromptCommand[]` | 4 built-in commands | Slash commands opened when typing `/`. Pass `[]` to disable. |
+| `header` | `ReactNode` | — | Custom slot above the input card. |
+| `toolbarStart` | `ReactNode` | — | Custom controls placed after the model selector. |
+| `toolbarEnd` | `ReactNode` | — | Custom controls placed before the send button. |
+| `footer` | `ReactNode` | — | Custom footer rendered below the container. |
+| `allowAttachments` | `boolean` | `true` | Toggles file picker, paste, and drag-and-drop attachments. |
+| `responding` | `boolean` | — | Controlled streaming state (switches Send to Stop). |
+| `onSubmit` | `(value, model, options) => unknown` | — | Fires on submit with `{ effort, files, signal, command }`. |
+| `onModelChange` | `(model: string) => void` | — | Fires whenever the selected model changes. |
+| `onStop` | `() => void` | — | Fires when Stop or `Esc` is pressed while responding. |
+
+### AIPromptAction
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `active` | `boolean` | `false` | Renders the active toggle state (`aria-pressed`). |
+| `iconOnly` | `boolean` | `false` | Renders a circular `32×32` icon button. |
+
+### Exported Sub-Primitives
+
+- `AIPrompt` *(and default export `AI_Prompt`)*
+- `AIPromptAction`
+- `AIPromptEffortBars`
+- `AIPromptModelIcon`
