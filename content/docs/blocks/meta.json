@@ -60,6 +60,7 @@
     "smooth-tab",
     "---Status & Notifications---",
     "navbar",
+    "bottom-nav",
     "notification-stack",
     "promise-toast",
     "status-island",

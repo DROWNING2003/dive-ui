@@ -6378,6 +6378,24 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "bottom-nav",
+      "type": "registry:block",
+      "title": "Bottom Nav",
+      "description": "Responsive bottom navigation bar with floating double-bezel dock, full-width safe-area docked, and minimal variants.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@dive/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/bottom-nav.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

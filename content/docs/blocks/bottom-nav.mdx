@@ -1,0 +1,52 @@
+---
+title: Bottom Nav
+description: A responsive bottom navigation bar with floating double-bezel dock, full-width safe-area docked, and minimal variants.
+---
+
+<ComponentPreview name="bottom-nav" />
+
+## Installation
+
+<InstallCommand name="@dive/bottom-nav" />
+
+## Usage
+
+```tsx
+import { Compass, Home, Inbox, User } from "lucide-react";
+import { BottomNav } from "@/components/blocks/bottom-nav";
+
+export function MobileDock() {
+  return (
+    <BottomNav
+      variant="floating"
+      showLabels="active"
+      items={[
+        { id: "home", label: "Home", icon: <Home />, href: "/" },
+        { id: "explore", label: "Explore", icon: <Compass />, href: "/explore" },
+        { id: "inbox", label: "Inbox", icon: <Inbox />, badge: 3, href: "/inbox" },
+        { id: "profile", label: "Profile", icon: <User />, href: "/profile" },
+      ]}
+    />
+  );
+}
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `BottomNavItem[]` | — | Navigation destinations with `id`, `label`, `icon`, optional `href` and `badge`. |
+| `activeId` | `string` | — | Controlled active item id. |
+| `defaultActiveId` | `string` | `items[0]?.id` | Initial active item id when uncontrolled. |
+| `onSelect` | `(item: BottomNavItem) => void` | — | Callback fired when an item is selected. |
+| `variant` | `"floating" \| "docked" \| "minimal"` | `"floating"` | Floating double-bezel pill dock, full-width safe-area bar, or compact card strip. |
+| `showLabels` | `"always" \| "active" \| "never"` | `"always"` | Controls when item labels are shown alongside icons. |
+| `renderLink` | `(item, className, children, onSelect) => ReactNode` | — | Custom router link adapter (e.g. Next.js `<Link>`). |
+
+### Exports
+
+- `BottomNav`
+- `BottomNavProps`
+- `BottomNavItem`
+- `BottomNavVariant`
+- `BottomNavLabelMode`
