@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: Slide to Confirm
- * @version: 1.0.0
- * @date: 2026-10-21
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI Slide to Confirm — tactile drag-to-confirm pill with spring rewind.
  */
 
 import { ArrowRight, Check } from "lucide-react";
@@ -79,9 +73,9 @@ function band(raw: number, max: number) {
 }
 
 export default function SlideToConfirm({
-  label = "Slide to pay $48.00",
-  confirmingLabel = "Paying",
-  doneLabel = "Paid",
+  label = "Slide to deploy",
+  confirmingLabel = "Deploying",
+  doneLabel = "Deployed",
   onConfirm = () => wait(1200),
   resetAfter = 2600,
   disabled = false,
@@ -291,7 +285,7 @@ export default function SlideToConfirm({
       <motion.div
         className={cn(
           "relative overflow-hidden rounded-full border",
-          "border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900",
+          "border-border bg-muted/60",
           disabled && "opacity-50"
         )}
         ref={trackRef}
@@ -302,32 +296,23 @@ export default function SlideToConfirm({
             centers and reads as centered. */}
         <motion.span
           aria-hidden
-          className="absolute inset-0 flex items-center justify-center whitespace-nowrap pl-6 font-medium text-sm text-zinc-500 dark:text-zinc-400"
+          className="absolute inset-0 flex items-center justify-center whitespace-nowrap pl-6 font-medium text-sm text-muted-foreground"
           style={{ opacity: labelOpacity }}
         >
           {label}
         </motion.span>
 
-        {/* The ink the thumb leaves behind, with the label in white on it. It
-            turns emerald in place when the work is done. */}
+        {/* Monochrome high-contrast ink fill as the thumb sweeps across. */}
         <motion.div
           aria-hidden
-          className={cn(
-            "absolute inset-0 transition-colors duration-300 ease-out motion-reduce:transition-none",
-            done
-              ? "bg-emerald-600 dark:bg-emerald-500"
-              : "bg-zinc-900 dark:bg-zinc-100"
-          )}
+          className="absolute inset-0 bg-foreground transition-colors duration-300 ease-out motion-reduce:transition-none"
           style={{ clipPath: fillClip, opacity: fillOpacity }}
         >
           <AnimatePresence initial={false} mode="popLayout">
             <motion.span
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               className={cn(
-                "absolute inset-0 flex items-center justify-center gap-2 whitespace-nowrap font-medium text-sm",
-                done
-                  ? "text-white dark:text-emerald-950"
-                  : "text-white dark:text-zinc-900",
+                "absolute inset-0 flex items-center justify-center gap-2 whitespace-nowrap font-medium text-sm text-background",
                 phase === "idle" || phase === "dragging" ? "pl-6" : "pr-6"
               )}
               exit={{ opacity: 0, y: -8, filter: "blur(2px)" }}
@@ -349,9 +334,8 @@ export default function SlideToConfirm({
           aria-label={`${label}. Press Enter to confirm.`}
           className={cn(
             "absolute flex touch-none items-center justify-center rounded-full outline-none",
-            "bg-white text-zinc-900 shadow-[0_1px_2px_rgb(0_0_0/0.12),0_0_0_1px_rgb(0_0_0/0.06)]",
-            "dark:bg-zinc-800 dark:text-zinc-100 dark:shadow-[0_1px_2px_rgb(0_0_0/0.5),0_0_0_1px_rgb(255_255_255/0.08)]",
-            "focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-100 dark:focus-visible:ring-offset-zinc-900",
+            "bg-card text-foreground shadow-sm ring-1 ring-border/70",
+            "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
             phase === "idle" && !disabled && "cursor-grab",
             phase === "dragging" && "cursor-grabbing"
           )}
@@ -382,7 +366,7 @@ export default function SlideToConfirm({
             <Check
               aria-hidden
               className={cn(
-                "absolute inset-0 size-5 text-emerald-600 transition-[opacity,scale,filter] duration-200 ease-out motion-reduce:transition-none dark:text-emerald-400",
+                "absolute inset-0 size-5 text-foreground transition-[opacity,scale,filter] duration-200 ease-out motion-reduce:transition-none",
                 done ? "scale-100 opacity-100" : "scale-50 opacity-0 blur-[2px]"
               )}
               strokeWidth={2.5}
@@ -400,7 +384,7 @@ export default function SlideToConfirm({
             >
               <title>Working</title>
               <circle
-                className="stroke-zinc-200 dark:stroke-zinc-700"
+                className="stroke-border"
                 cx="12"
                 cy="12"
                 fill="none"

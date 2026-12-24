@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: Typing Text
- * @version: 1.1.0
- * @date: 2026-10-14
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — Typing Text
  */
 
 import { motion, useInView, useReducedMotion } from "motion/react";

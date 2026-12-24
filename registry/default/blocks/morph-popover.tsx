@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: Morph Popover
- * @version: 1.0.0
- * @date: 2026-10-15
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI Morph Popover — pill trigger that morphs into an inline popover form.
  */
 
 import {
@@ -261,17 +255,17 @@ export default function MorphPopover({
           <motion.div
             animate={{
               ...target,
-              borderRadius: expanded ? 16 : BUTTON_HEIGHT / 2,
+              borderRadius: expanded ? 18 : BUTTON_HEIGHT / 2,
             }}
             className={cn(
-              "absolute top-0 z-20 overflow-hidden border border-zinc-200 bg-white text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100",
+              "absolute top-0 z-20 overflow-hidden border border-border bg-card text-card-foreground",
               align === "start" ? "left-0" : "right-0",
               expanded
-                ? "shadow-xl shadow-zinc-950/10 dark:shadow-black/40"
-                : "shadow-sm shadow-zinc-950/5",
+                ? "shadow-xl shadow-black/10 dark:shadow-black/45"
+                : "shadow-xs",
               // The shell clips the button, so its focus ring is drawn here.
               phase === "idle" &&
-                "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-zinc-400 has-[:focus-visible]:ring-offset-2 dark:has-[:focus-visible]:ring-offset-zinc-950"
+                "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background"
             )}
             initial={false}
             onKeyDown={handleKeyDown}
@@ -283,7 +277,7 @@ export default function MorphPopover({
                   animate={{ opacity: 1 }}
                   aria-expanded={false}
                   aria-haspopup="dialog"
-                  className="flex h-[34px] items-center gap-2 whitespace-nowrap px-3.5 font-medium text-sm transition-colors duration-150 hover:bg-zinc-50 focus-visible:outline-none active:bg-zinc-100 dark:active:bg-zinc-700 dark:hover:bg-zinc-800"
+                  className="flex h-[34px] items-center gap-2 whitespace-nowrap px-3.5 font-medium text-sm transition-colors duration-150 hover:bg-muted/60 focus-visible:outline-none active:bg-muted"
                   exit={{ opacity: 0, transition: { duration: 0.1 } }}
                   initial={{ opacity: 0 }}
                   key="idle"
@@ -292,7 +286,7 @@ export default function MorphPopover({
                   type="button"
                 >
                   <motion.span
-                    className="text-zinc-500 dark:text-zinc-400"
+                    className="text-muted-foreground"
                     layoutId="icon"
                   >
                     {icon}
@@ -315,7 +309,7 @@ export default function MorphPopover({
                 >
                   <div className="flex items-center gap-2 px-3.5 pt-2.5 font-medium text-sm">
                     <motion.span
-                      className="text-zinc-500 dark:text-zinc-400"
+                      className="text-muted-foreground"
                       layoutId="icon"
                     >
                       {icon}
@@ -332,7 +326,7 @@ export default function MorphPopover({
                       {placeholder}
                     </label>
                     <textarea
-                      className="h-28 w-full resize-none bg-transparent px-3.5 pt-2 text-sm text-zinc-900 leading-relaxed outline-none placeholder:text-zinc-400 disabled:opacity-60 dark:text-zinc-100 dark:placeholder:text-zinc-500"
+                      className="h-28 w-full resize-none bg-transparent px-3.5 pt-2 text-sm text-foreground leading-relaxed outline-none placeholder:text-muted-foreground disabled:opacity-60"
                       disabled={phase === "sending"}
                       id={`${id}-text`}
                       onChange={(event) => setValue(event.target.value)}
@@ -340,18 +334,18 @@ export default function MorphPopover({
                       ref={textareaRef}
                       value={value}
                     />
-                    <div className="flex items-center justify-between gap-3 border-zinc-100 border-t bg-zinc-50/70 px-3 py-2 dark:border-zinc-800 dark:bg-zinc-950/40">
-                      <span className="flex items-center gap-1 text-xs text-zinc-400 dark:text-zinc-500">
-                        <kbd className="rounded border border-zinc-200 bg-white px-1 font-sans text-[11px] text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400">
+                    <div className="flex items-center justify-between gap-3 border-border/70 border-t bg-muted/40 px-3 py-2">
+                      <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                        <kbd className="rounded border border-border bg-background px-1 font-sans text-[11px] text-muted-foreground">
                           {shortcut}
                         </kbd>
-                        <kbd className="rounded border border-zinc-200 bg-white px-1 font-sans text-[11px] text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400">
+                        <kbd className="rounded border border-border bg-background px-1 font-sans text-[11px] text-muted-foreground">
                           ↵
                         </kbd>
                         <span className="ml-1">to send</span>
                       </span>
                       <button
-                        className="flex h-7 items-center gap-1.5 rounded-lg bg-zinc-900 px-3 font-medium text-white text-xs transition-colors duration-150 hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-300 dark:bg-white dark:text-zinc-900 dark:disabled:bg-zinc-700 dark:disabled:text-zinc-400 dark:hover:bg-zinc-200"
+                        className="flex h-7 items-center gap-1.5 rounded-full bg-foreground px-3 font-medium text-background text-xs transition-opacity duration-150 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-35"
                         disabled={!value.trim() || phase === "sending"}
                         type="submit"
                       >
@@ -375,7 +369,7 @@ export default function MorphPopover({
                 >
                   <svg
                     aria-hidden="true"
-                    className="size-4 text-emerald-500"
+                    className="size-4 text-foreground"
                     fill="none"
                     viewBox="0 0 16 16"
                   >

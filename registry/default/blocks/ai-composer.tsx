@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI Composer
- * @version: 1.0.0
- * @date: 2026-12-06
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Composer
  */
 
 import { Menu } from "@base-ui/react/menu";

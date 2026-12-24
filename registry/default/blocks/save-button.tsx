@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: Save Button
- * @version: 1.0.0
- * @date: 2026-10-21
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — Save Button
  */
 
 import { Check, Plus } from "lucide-react";

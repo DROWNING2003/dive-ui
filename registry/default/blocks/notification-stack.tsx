@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: Notification Stack
- * @version: 1.1.0
- * @date: 2026-10-14
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — Notification Stack
  */
 
 import { CalendarDays, CreditCard, Mail, MessageCircle, X } from "lucide-react";

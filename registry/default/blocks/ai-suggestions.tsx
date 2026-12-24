@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI Suggestions
- * @version: 1.0.0
- * @date: 2026-12-07
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Suggestions
  */
 
 import {
@@ -474,9 +468,9 @@ function DemoTurn({
         {reply || <Orb spinning />}
         {streaming && reply ? (
           <motion.span
-            animate={{ opacity: [1, 0.45, 1] }}
+            animate={{ opacity: [1, 0.35, 1] }}
             aria-hidden="true"
-            className="ml-1 inline-block size-2 translate-y-[-1px] rounded-full bg-gradient-to-br from-violet-400 to-fuchsia-500 align-middle shadow-[0_0_8px_rgb(168_85_247/0.6)]"
+            className="ml-1 inline-block size-2 translate-y-[-1px] rounded-full bg-foreground align-middle"
             transition={{
               duration: 1,
               ease: "easeInOut",

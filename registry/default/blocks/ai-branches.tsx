@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI Conversation Branches
- * @version: 1.1.0
- * @date: 2026-10-21
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Conversation Branches
  */
 
 import { ChevronLeft, ChevronRight, Pencil } from "lucide-react";

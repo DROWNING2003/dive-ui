@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: Command Palette with ⌘K, nested pages, fuzzy matching and in-row action progress
- * @version: 2.0.0
- * @date: 2026-10-14
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — Command Palette with ⌘K, nested pages, fuzzy matching and in-row action progress
  */
 
 import {

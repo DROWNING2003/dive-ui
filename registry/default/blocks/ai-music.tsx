@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI Music
- * @version: 1.0.0
- * @date: 2026-12-22
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Music
  */
 
 import { Pause, Play } from "lucide-react";

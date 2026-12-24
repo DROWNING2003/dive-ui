@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI Connect
- * @version: 1.1.0
- * @date: 2026-10-31
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Connect
  */
 
 import { Ban, Check, Eye, GitPullRequest, Lock, Pause, X } from "lucide-react";

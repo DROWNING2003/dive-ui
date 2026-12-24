@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI Plan
- * @version: 1.0.0
- * @date: 2026-12-07
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Plan
  */
 
 import { ChevronRight, X } from "lucide-react";
@@ -183,16 +177,16 @@ export default function AIPlan({
           <button
             aria-controls={listId}
             aria-expanded={open}
-            className="flex w-full items-end gap-3 rounded-[18px] px-4 pt-3.5 pb-3 text-left outline-hidden focus-visible:ring-2 focus-visible:ring-orange-500/40"
+            className="flex w-full items-end gap-3 rounded-[18px] px-4 pt-3.5 pb-3 text-left outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
             disabled={!finished}
             onClick={() => setOpen((o) => !o)}
             type="button"
           >
             <span className="min-w-0 flex-1">
-              <span className="flex items-center gap-1.5 text-[11.5px] text-zinc-400 dark:text-zinc-500">
+              <span className="flex items-center gap-1.5 text-[11.5px] text-muted-foreground">
                 <svg
                   aria-hidden="true"
-                  className="size-3 text-orange-500 dark:text-orange-400"
+                  className="size-3 text-foreground"
                   fill="none"
                   viewBox="0 0 12 12"
                 >
@@ -439,7 +433,7 @@ function Live({
     key = `run-${running.id}`;
     text = (
       <>
-        <span className="font-mono text-[11px] text-orange-600 tabular-nums dark:text-orange-400">
+        <span className="font-mono text-[11px] text-foreground tabular-nums">
           {at + 1}
         </span>
         <Shimmer>{running.detail ?? running.title}</Shimmer>
@@ -476,12 +470,12 @@ function Live({
   );
 }
 
-/** An orange light that runs across the live segment, over and over. */
+/** A subtle monochrome sweep that runs across the live segment. */
 function Sweep() {
   return (
     <motion.span
       animate={{ transform: "translateX(100%)" }}
-      className="absolute inset-y-0 left-0 w-full max-w-48 bg-gradient-to-r from-transparent via-orange-400 to-transparent dark:via-orange-300"
+      className="absolute inset-y-0 left-0 w-full max-w-48 bg-gradient-to-r from-transparent via-foreground/60 to-transparent"
       initial={{ transform: "translateX(-100%)" }}
       transition={{
         duration: 1.1,
@@ -557,7 +551,7 @@ function Row({
           <span
             aria-hidden="true"
             className={cn(
-              "absolute top-8 bottom-[-8px] left-[11.5px] w-px origin-top bg-gradient-to-b from-orange-500 to-rose-500 transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none dark:from-orange-400 dark:to-rose-400",
+              "absolute top-8 bottom-[-8px] left-[11.5px] w-px origin-top bg-foreground transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none",
               filled ? "scale-y-100" : "scale-y-0"
             )}
           />
@@ -599,10 +593,10 @@ function Node({ status, index }: { status: PlanStepStatus; index: number }) {
       <span
         className={cn(
           shell,
-          "bg-white font-medium text-[11px] tabular-nums dark:bg-zinc-900",
+          "bg-card font-medium text-[11px] tabular-nums",
           status === "running"
-            ? "text-orange-600 shadow-[0_0_0_4px_rgb(249_115_22/0.1)] ring-1 ring-orange-500/30 dark:text-orange-300 dark:shadow-[0_0_0_4px_rgb(251_146_60/0.12),0_0_16px_rgb(251_146_60/0.25)]"
-            : "text-zinc-400 outline-dashed outline-1 outline-zinc-300 -outline-offset-1 dark:text-zinc-500 dark:outline-zinc-600",
+            ? "text-foreground ring-1 ring-foreground/40"
+            : "text-muted-foreground outline-dashed outline-1 outline-border -outline-offset-1",
           status === "done" || status === "error" ? "opacity-0" : "opacity-100"
         )}
       >
@@ -612,7 +606,7 @@ function Node({ status, index }: { status: PlanStepStatus; index: number }) {
         <motion.svg
           animate={{ rotate: 360 }}
           aria-hidden="true"
-          className="absolute inset-0 size-6 text-orange-500 dark:text-orange-400"
+          className="absolute inset-0 size-6 text-foreground"
           fill="none"
           transition={{
             duration: 0.9,
@@ -623,8 +617,8 @@ function Node({ status, index }: { status: PlanStepStatus; index: number }) {
         >
           <defs>
             <linearGradient id={arcId} x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0%" stopColor="#fb923c" stopOpacity="0" />
-              <stop offset="100%" stopColor="#f97316" />
+              <stop offset="0%" stopColor="currentColor" stopOpacity="0" />
+              <stop offset="100%" stopColor="currentColor" />
             </linearGradient>
           </defs>
           <path
@@ -639,8 +633,8 @@ function Node({ status, index }: { status: PlanStepStatus; index: number }) {
         className={cn(
           shell,
           status === "error"
-            ? "bg-rose-500 text-white"
-            : "bg-gradient-to-b from-orange-400 to-orange-600 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_1px_3px_rgb(234_88_12/0.35)] dark:from-orange-400 dark:to-rose-500",
+            ? "bg-destructive text-destructive-foreground"
+            : "bg-foreground text-background",
           status === "done" || status === "error" ? "opacity-100" : "opacity-0"
         )}
       >

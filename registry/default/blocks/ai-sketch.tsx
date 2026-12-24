@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI Sketch
- * @version: 1.0.0
- * @date: 2026-12-22
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Sketch
  */
 
 import { ArrowUp, Check, Eraser, Pencil, Undo2 } from "lucide-react";

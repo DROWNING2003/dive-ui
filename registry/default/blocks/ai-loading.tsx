@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI State Loading
- * @version: 2.0.0
- * @date: 2026-10-14
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI State Loading
  */
 
 import { ChevronDown } from "lucide-react";

@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: Widget Grid
- * @version: 3.0.0
- * @date: 2026-10-14
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — Widget Grid
  */
 
 import {

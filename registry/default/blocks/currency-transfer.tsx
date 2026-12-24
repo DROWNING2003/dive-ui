@@ -1,25 +1,14 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: Currency Transfer
- * @version: 3.0.0
- * @date: 2026-10-15
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI Currency Transfer — multi-step transfer tracker with rolling FX readout.
  */
 
 import { CheckIcon, CopyIcon, RotateCcwIcon, XIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
-/**
- * A Notionists face by Zoish (CC0), drawn by DiceBear from the name. It sits
- * over the initials, so they still show if the image can't load.
- */
-const face = (name: string) =>
-  `url(/brand/dive-helmet-dark.png)`;
+const face = (_name: string) => `url(/brand/dive-helmet-dark.png)`;
 
 export type TransferStatus = "processing" | "completed" | "failed";
 
@@ -65,7 +54,7 @@ const DEFAULT_FROM: TransferAccount = {
   amount: 500,
   currency: "USD",
   symbol: "$",
-  bank: "Chase",
+  bank: "Dive Treasury",
   last4: "4589",
 };
 
@@ -73,9 +62,9 @@ const DEFAULT_TO: TransferAccount = {
   amount: 460,
   currency: "EUR",
   symbol: "€",
-  bank: "Deutsche Bank",
+  bank: "Studio Vault",
   last4: "7823",
-  name: "Lena Fischer",
+  name: "Dive Archive",
 };
 
 const EASE_OUT_CSS = "cubic-bezier(0.23, 1, 0.32, 1)";

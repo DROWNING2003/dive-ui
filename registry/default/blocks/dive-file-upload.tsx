@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: File Upload
- * @version: 2.0.0
- * @date: 2026-10-16
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — File Upload
  */
 
 import { RotateCw, Upload, X } from "lucide-react";

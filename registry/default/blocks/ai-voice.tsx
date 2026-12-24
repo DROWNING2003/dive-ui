@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI Voice
- * @version: 2.1.0
- * @date: 2026-10-14
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Voice
  */
 
 import { ArrowUp, Mic, Pause, Play, X } from "lucide-react";

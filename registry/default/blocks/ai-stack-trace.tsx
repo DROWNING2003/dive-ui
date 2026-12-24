@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI Stack Trace
- * @version: 1.0.0
- * @date: 2026-12-07
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Stack Trace
  */
 
 import { ChevronRight, RotateCcw, Wrench, X } from "lucide-react";

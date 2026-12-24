@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: Promise Toast
- * @version: 1.1.0
- * @date: 2026-11-08
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — Promise Toast
  */
 
 import { Download, Globe, UserPlus, X } from "lucide-react";

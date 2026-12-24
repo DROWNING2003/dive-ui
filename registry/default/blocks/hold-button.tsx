@@ -1,17 +1,7 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: Hold Button
- * @version: 2.0.0
- * @date: 2026-10-16
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
- *
- * Press and hold to confirm. The fill tracks the hold, drains back at a speed
- * that matches how far it got when released early, and on completion the
- * button turns solid and the label rolls to a drawn check.
+ * Dive UI — Hold Button
  */
 
 import { cva, type VariantProps } from "class-variance-authority";

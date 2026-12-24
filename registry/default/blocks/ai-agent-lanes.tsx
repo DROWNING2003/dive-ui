@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI Agent Lanes
- * @version: 1.1.0
- * @date: 2026-10-21
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Agent Lanes
  */
 
 import { Check, Pause, Play, RotateCcw } from "lucide-react";

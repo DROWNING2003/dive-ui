@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: Swipe Tabs
- * @version: 2.0.0
- * @date: 2026-10-14
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI Smooth Tab — swipeable tabs with spring indicator and rubber-banding.
  */
 
 import type { LucideIcon } from "lucide-react";
@@ -29,12 +23,7 @@ import {
 } from "react";
 import { cn } from "@/lib/utils";
 
-/**
- * A Notionists face by Zoish (CC0), drawn by DiceBear from the name. It sits
- * over the initials, so they still show if the image can't load.
- */
-const face = (name: string) =>
-  `url(/brand/dive-helmet-dark.png)`;
+const face = (_name: string) => `url(/brand/dive-helmet-dark.png)`;
 
 export interface SwipeTabItem {
   id: string;
@@ -136,9 +125,9 @@ function rubberBand(raw: number, last: number): number {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg bg-zinc-100 px-3 py-2.5 dark:bg-zinc-900">
-      <p className="text-[11px] text-zinc-500 dark:text-zinc-400">{label}</p>
-      <p className="mt-0.5 font-medium text-sm text-zinc-900 tabular-nums dark:text-zinc-100">
+    <div className="rounded-xl border border-border/60 bg-muted/45 px-3 py-2.5">
+      <p className="text-[11px] text-muted-foreground">{label}</p>
+      <p className="mt-0.5 font-medium text-sm text-foreground tabular-nums">
         {value}
       </p>
     </div>
@@ -148,17 +137,17 @@ function Stat({ label, value }: { label: string; value: string }) {
 const BARS = [38, 52, 44, 61, 57, 72, 66, 80, 74, 88, 69, 92];
 
 const ACTIVITY = [
-  ["Deploy #418 promoted to production", "2m"],
-  ["Preview built for fix/auth-redirect", "14m"],
-  ["Environment variable rotated", "1h"],
-  ["Domain app.example.com verified", "3h"],
+  ["@dive/ai-prompt published to registry", "2m"],
+  ["Base UI audit passed (0 Radix deps)", "14m"],
+  ["MCP /api/mcp schema updated", "1h"],
+  ["Domain dive-ui.top verified", "3h"],
 ];
 
 const MEMBERS = [
-  ["AL", "Avery Lane", "Owner"],
-  ["JR", "Jordan Reyes", "Admin"],
-  ["SK", "Sam Kato", "Developer"],
-  ["RM", "Riley Moss", "Viewer"],
+  ["DN", "Dive Core", "Maintainer"],
+  ["SY", "System Tokens", "Design"],
+  ["MC", "MCP Server", "Runtime"],
+  ["RG", "Registry Bot", "Release"],
 ];
 
 const DEFAULT_TABS: SwipeTabItem[] = [
@@ -168,18 +157,16 @@ const DEFAULT_TABS: SwipeTabItem[] = [
     content: (
       <div className="flex h-full flex-col gap-4">
         <div className="grid grid-cols-3 gap-2">
-          <Stat label="Requests" value="24.1k" />
-          <Stat label="Errors" value="0.12%" />
-          <Stat label="p95" value="182 ms" />
+          <Stat label="Registry" value="302" />
+          <Stat label="Radix Deps" value="0" />
+          <Stat label="p95 Build" value="182 ms" />
         </div>
         <div aria-hidden="true" className="flex h-24 items-end gap-1.5">
           {BARS.map((h, i) => (
             <span
               className={cn(
                 "flex-1 rounded-sm",
-                i === BARS.length - 1
-                  ? "bg-zinc-900 dark:bg-zinc-100"
-                  : "bg-zinc-200 dark:bg-zinc-800"
+                i === BARS.length - 1 ? "bg-foreground" : "bg-muted"
               )}
               key={`bar-${i.toString()}`}
               style={{ height: `${h}%` }}
@@ -193,16 +180,14 @@ const DEFAULT_TABS: SwipeTabItem[] = [
     id: "activity",
     title: "Activity",
     content: (
-      <ol className="flex flex-col divide-y divide-zinc-200 dark:divide-zinc-800">
+      <ol className="flex flex-col divide-y divide-border/70">
         {ACTIVITY.map(([text, time]) => (
           <li
             className="flex items-center justify-between gap-3 py-2.5 first:pt-0"
             key={text}
           >
-            <span className="truncate text-sm text-zinc-700 dark:text-zinc-300">
-              {text}
-            </span>
-            <span className="shrink-0 text-xs text-zinc-400 tabular-nums">
+            <span className="truncate text-sm text-foreground/85">{text}</span>
+            <span className="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
               {time}
             </span>
           </li>
@@ -217,7 +202,7 @@ const DEFAULT_TABS: SwipeTabItem[] = [
       <ul className="flex flex-col gap-3">
         {MEMBERS.map(([initials, name, role]) => (
           <li className="flex items-center gap-3" key={name}>
-            <span className="relative flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-zinc-100 font-medium text-[11px] text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300">
+            <span className="relative flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted font-medium text-[11px] text-muted-foreground ring-1 ring-border/60">
               {initials}
               <span
                 aria-hidden="true"
@@ -225,41 +210,37 @@ const DEFAULT_TABS: SwipeTabItem[] = [
                 style={{ backgroundImage: face(name) }}
               />
             </span>
-            <span className="flex-1 truncate text-sm text-zinc-800 dark:text-zinc-200">
+            <span className="flex-1 truncate text-sm text-foreground">
               {name}
             </span>
-            <span className="text-xs text-zinc-500 dark:text-zinc-400">
-              {role}
-            </span>
+            <span className="text-xs text-muted-foreground">{role}</span>
           </li>
         ))}
       </ul>
     ),
   },
   {
-    id: "billing",
-    title: "Billing",
+    id: "quota",
+    title: "Quota",
     content: (
       <div className="flex h-full flex-col gap-5">
         <div className="flex items-baseline justify-between">
-          <p className="font-medium text-sm text-zinc-900 dark:text-zinc-100">
-            Pro plan
-          </p>
-          <p className="text-sm text-zinc-500 tabular-nums dark:text-zinc-400">
-            $20 / month
+          <p className="font-medium text-sm text-foreground">Dive Registry</p>
+          <p className="font-mono text-xs text-muted-foreground tabular-nums">
+            MIT · Open
           </p>
         </div>
         <div>
-          <div className="mb-1.5 flex justify-between text-xs text-zinc-500 dark:text-zinc-400">
-            <span>Bandwidth</span>
-            <span className="tabular-nums">64 / 100 GB</span>
+          <div className="mb-1.5 flex justify-between text-xs text-muted-foreground">
+            <span>Static Artifacts</span>
+            <span className="tabular-nums">302 / 320</span>
           </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-900">
-            <div className="h-full w-[64%] rounded-full bg-zinc-900 dark:bg-zinc-100" />
+          <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+            <div className="h-full w-[94%] rounded-full bg-foreground" />
           </div>
         </div>
-        <p className="mt-auto text-xs text-zinc-500 dark:text-zinc-400">
-          Next invoice on Nov 1 · Card ending 4242
+        <p className="mt-auto text-xs text-muted-foreground">
+          Edge CDN · dive-ui.top/r/&#123;name&#125;.json
         </p>
       </div>
     ),
@@ -272,8 +253,8 @@ export default function SmoothTab({
   value,
   onChange,
   className,
-  activeColor = "bg-zinc-900 dark:bg-zinc-100",
-  activeTextColor = "text-white dark:text-zinc-900",
+  activeColor = "bg-foreground",
+  activeTextColor = "text-background",
   label = "Sections",
 }: SmoothTabProps) {
   const count = items.length;
@@ -541,7 +522,7 @@ export default function SmoothTab({
       <div className="flex justify-center">
         <div
           aria-label={label}
-          className="relative inline-flex max-w-full rounded-full bg-zinc-100 p-1 dark:bg-zinc-900"
+          className="relative inline-flex max-w-full rounded-full border border-border/70 bg-muted/60 p-1"
           ref={tablistRef}
           role="tablist"
         >
@@ -554,8 +535,8 @@ export default function SmoothTab({
                 aria-selected={isSelected}
                 className={cn(
                   "relative flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium text-sm",
-                  "text-zinc-500 transition-colors duration-150 ease-out hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100",
-                  "outline-none focus-visible:outline-2 focus-visible:outline-zinc-400 focus-visible:outline-offset-2"
+                  "text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground",
+                  "outline-none focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
                 )}
                 id={tabId(i)}
                 key={item.id}
@@ -604,49 +585,51 @@ export default function SmoothTab({
         </div>
       </div>
 
-      <div
-        className="relative touch-pan-y select-none overflow-hidden rounded-2xl border border-zinc-200 bg-white data-dragging:cursor-grabbing dark:border-zinc-800 dark:bg-zinc-950"
-        onClickCapture={(e) => {
-          if (suppressClick.current) {
-            suppressClick.current = false;
-            e.preventDefault();
-            e.stopPropagation();
-          }
-        }}
-        onLostPointerCapture={(e) => endDrag(e, false)}
-        onPointerCancel={(e) => endDrag(e, true)}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={(e) => endDrag(e, false)}
-      >
+      <div className="rounded-[22px] border border-border/60 bg-muted/40 p-1.5">
         <div
-          className="flex will-change-transform"
-          ref={trackRef}
-          style={{
-            width: `${count * 100}%`,
-            transform: `translate3d(${(-initial * 100) / count}%, 0, 0)`,
+          className="relative touch-pan-y select-none overflow-hidden rounded-[18px] border border-border/70 bg-card data-dragging:cursor-grabbing"
+          onClickCapture={(e) => {
+            if (suppressClick.current) {
+              suppressClick.current = false;
+              e.preventDefault();
+              e.stopPropagation();
+            }
           }}
+          onLostPointerCapture={(e) => endDrag(e, false)}
+          onPointerCancel={(e) => endDrag(e, true)}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={(e) => endDrag(e, false)}
         >
-          {items.map((item, i) => (
-            <div
-              aria-labelledby={tabId(i)}
-              className="min-h-[220px] p-5 outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-inset"
-              id={panelId(i)}
-              inert={i !== selected}
-              key={item.id}
-              ref={(el) => {
-                panelRefs.current[i] = el;
-              }}
-              role="tabpanel"
-              style={{
-                width: `${100 / count}%`,
-                opacity: i === initial ? 1 : NEIGHBOUR_OPACITY,
-              }}
-              tabIndex={i === selected ? 0 : -1}
-            >
-              {item.content}
-            </div>
-          ))}
+          <div
+            className="flex will-change-transform"
+            ref={trackRef}
+            style={{
+              width: `${count * 100}%`,
+              transform: `translate3d(${(-initial * 100) / count}%, 0, 0)`,
+            }}
+          >
+            {items.map((item, i) => (
+              <div
+                aria-labelledby={tabId(i)}
+                className="min-h-[220px] p-5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                id={panelId(i)}
+                inert={i !== selected}
+                key={item.id}
+                ref={(el) => {
+                  panelRefs.current[i] = el;
+                }}
+                role="tabpanel"
+                style={{
+                  width: `${100 / count}%`,
+                  opacity: i === initial ? 1 : NEIGHBOUR_OPACITY,
+                }}
+                tabIndex={i === selected ? 0 : -1}
+              >
+                {item.content}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>

@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI Post
- * @version: 1.0.0
- * @date: 2026-11-28
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Post
  */
 
 import { Check, LoaderCircle } from "lucide-react";

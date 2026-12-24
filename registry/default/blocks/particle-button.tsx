@@ -1,17 +1,7 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: Particle Button
- * @version: 2.0.0
- * @date: 2026-10-16
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
- *
- * A status button for async actions. Return a promise from `onClick` and the
- * label crossfades to a spinner, then to a drawn check with a burst of
- * particles, or to an error with a shake. The width follows every label.
+ * Dive UI Particle Button — async action button with monochrome particle burst.
  */
 
 import type { VariantProps } from "class-variance-authority";
@@ -472,10 +462,10 @@ export default function ParticleButton({
         aria-disabled={status === "pending" || undefined}
         className={cn(
           buttonVariants({ variant, size }),
-          "group/status relative overflow-visible",
+          "group/status relative overflow-visible rounded-full",
           "transition-[background-color,color,opacity] duration-200 ease-out",
           status === "error" &&
-            "bg-red-600 text-white hover:bg-red-600/90 dark:bg-red-500 dark:text-white dark:hover:bg-red-500/90",
+            "bg-destructive text-destructive-foreground hover:bg-destructive/90",
           className
         )}
         data-status={status}

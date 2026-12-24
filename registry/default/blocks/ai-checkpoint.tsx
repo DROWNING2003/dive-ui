@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI Checkpoint
- * @version: 1.0.0
- * @date: 2026-12-07
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Checkpoint
  */
 
 import { ArrowUp, History, Redo2 } from "lucide-react";
@@ -293,16 +287,15 @@ function Checkpoint({
       <span className="flex items-center gap-1.5 text-[11.5px] text-zinc-400 transition-colors duration-200 group-hover/cp:text-zinc-700 dark:text-zinc-500 dark:group-hover/cp:text-zinc-200">
         <History
           aria-hidden="true"
-          className="size-3 transition-colors duration-200 group-hover/cp:text-sky-500 dark:group-hover/cp:text-sky-400"
+          className="size-3 transition-colors duration-200 group-hover/cp:text-foreground"
         />
         Checkpoint{time ? ` · ${time}` : ""}
       </span>
       <button
         className={cn(
-          "absolute top-1/2 right-0 z-10 h-6 -translate-y-1/2 rounded-full bg-gradient-to-b from-sky-400 to-sky-600 px-2.5 font-medium text-[11.5px] text-white outline-hidden",
-          "shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_1px_2px_rgb(2_132_199/0.35),0_4px_12px_-4px_rgb(14_165_233/0.5)]",
-          "transition-[opacity,translate,filter] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:brightness-110 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-sky-500/50 focus-visible:ring-offset-2 dark:ring-offset-zinc-950",
-          "[@media(hover:none)]:bg-none [@media(hover:none)]:bg-sky-500/10 [@media(hover:none)]:text-sky-700 [@media(hover:none)]:shadow-none dark:[@media(hover:none)]:text-sky-300",
+          "absolute top-1/2 right-0 z-10 h-6 -translate-y-1/2 rounded-full bg-foreground px-2.5 font-medium text-[11.5px] text-background outline-hidden",
+          "transition-[opacity,translate,filter] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:opacity-90 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "[@media(hover:none)]:bg-muted [@media(hover:none)]:text-foreground",
           "[@media(hover:hover)]:translate-x-1 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/cp:translate-x-0 [@media(hover:hover)]:group-hover/cp:opacity-100"
         )}
         onClick={onRestore}
@@ -315,7 +308,7 @@ function Checkpoint({
   );
 }
 
-/** A hairline that fades out toward its end and lights sky on hover. */
+/** A hairline that fades out toward its end and sharpens on hover. */
 function Line({ side }: { side: "left" | "right" }) {
   return (
     <span
@@ -324,13 +317,13 @@ function Line({ side }: { side: "left" | "right" }) {
     >
       <span
         className={cn(
-          "absolute inset-0 from-transparent to-zinc-200 dark:to-zinc-800",
+          "absolute inset-0 from-transparent to-border",
           side === "left" ? "bg-gradient-to-r" : "bg-gradient-to-l"
         )}
       />
       <span
         className={cn(
-          "absolute inset-0 from-transparent to-sky-500/70 opacity-0 transition-opacity duration-200 group-hover/cp:opacity-100 dark:to-sky-400/70",
+          "absolute inset-0 from-transparent to-foreground/50 opacity-0 transition-opacity duration-200 group-hover/cp:opacity-100",
           side === "left" ? "bg-gradient-to-r" : "bg-gradient-to-l"
         )}
       />
@@ -392,14 +385,14 @@ function Undone({
             }}
           />
         ))}
-        <div className="relative isolate flex h-11 items-center gap-2 overflow-hidden rounded-2xl bg-white px-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.04)] ring-1 ring-black/[0.07] dark:bg-zinc-900 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] dark:ring-white/[0.08]">
+        <div className="relative isolate flex h-11 items-center gap-2 overflow-hidden rounded-2xl bg-card px-3.5 shadow-xs ring-1 ring-border">
           <span
             aria-hidden="true"
-            className="absolute inset-y-0 left-0 -z-10 w-24 bg-gradient-to-r from-sky-500/[0.12] to-transparent dark:from-sky-400/[0.14]"
+            className="absolute inset-y-0 left-0 -z-10 w-24 bg-gradient-to-r from-muted to-transparent"
           />
           <History
             aria-hidden="true"
-            className="size-3.5 text-sky-600 dark:text-sky-400"
+            className="size-3.5 text-foreground"
           />
           <span className="text-[13px] text-zinc-700 dark:text-zinc-300">
             Restored to {time ?? "checkpoint"}

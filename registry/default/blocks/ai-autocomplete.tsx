@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: AI Autocomplete
- * @version: 1.0.0
- * @date: 2026-10-16
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Autocomplete
  */
 
 import {

@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI Schedule
- * @version: 1.1.0
- * @date: 2026-11-05
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Schedule
  */
 
 import { Globe, Video } from "lucide-react";

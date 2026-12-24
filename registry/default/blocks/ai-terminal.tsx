@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI Terminal
- * @version: 1.0.0
- * @date: 2026-12-07
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Terminal
  */
 
 import { Check, ChevronDown, Copy, X } from "lucide-react";

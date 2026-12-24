@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI Todo
- * @version: 1.0.0
- * @date: 2026-12-07
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Todo
  */
 
 import { ChevronRight } from "lucide-react";
@@ -205,7 +199,7 @@ export default function AITodo({
             </span>
             <span className="ml-auto flex items-center gap-1 text-[12px] text-zinc-500 tabular-nums dark:text-zinc-400">
               {finished ? (
-                <span className="text-indigo-600 dark:text-indigo-300">
+                <span className="font-medium text-foreground">
                   All done
                 </span>
               ) : (
@@ -242,7 +236,7 @@ export default function AITodo({
                 <button
                   aria-controls={doneId}
                   aria-expanded={doneOpen}
-                  className="mx-1.5 mt-1 flex h-8 items-center gap-1.5 rounded-full px-2.5 text-[12px] text-zinc-500 outline-hidden transition-colors duration-150 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-indigo-500/40 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  className="mx-1.5 mt-1 flex h-8 items-center gap-1.5 rounded-full px-2.5 text-[12px] text-muted-foreground outline-hidden transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                   onClick={() => setDoneOpen((o) => !o)}
                   type="button"
                 >
@@ -312,14 +306,14 @@ function Row({ todo, fresh }: { todo: TodoItem; fresh: boolean }) {
       <div
         className={cn(
           "relative flex min-h-9 items-start gap-3 overflow-hidden rounded-xl px-2.5 py-2 transition-colors duration-700",
-          fresh ? "bg-fuchsia-50 dark:bg-fuchsia-500/10" : "bg-transparent"
+          fresh ? "bg-muted/70" : "bg-transparent"
         )}
       >
-        {/* The running task sits on a soft indigo wash that fades in. */}
+        {/* Subtle monochrome surface wash for the active task. */}
         <span
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-r from-indigo-500/[0.09] via-indigo-500/[0.03] to-transparent ring-1 ring-indigo-500/[0.12] ring-inset transition-opacity duration-300 dark:from-indigo-400/[0.14] dark:via-indigo-400/[0.04] dark:ring-indigo-400/[0.16]",
+            "pointer-events-none absolute inset-0 rounded-xl bg-muted/60 ring-1 ring-border/70 ring-inset transition-opacity duration-300",
             active ? "opacity-100" : "opacity-0"
           )}
         />
@@ -387,8 +381,8 @@ function Check({ status }: { status: TodoStatus }) {
         className={cn(
           "absolute inset-0 size-4 transition-colors duration-200",
           status === "in_progress"
-            ? "text-indigo-500 dark:text-indigo-400"
-            : "text-zinc-300 dark:text-zinc-600"
+            ? "text-foreground"
+            : "text-muted-foreground/50"
         )}
         fill="none"
         viewBox="0 0 16 16"
@@ -406,7 +400,7 @@ function Check({ status }: { status: TodoStatus }) {
         <motion.svg
           animate={{ rotate: 360 }}
           aria-hidden="true"
-          className="absolute inset-0 size-4 text-indigo-500 dark:text-indigo-400"
+          className="absolute inset-0 size-4 text-foreground"
           transition={{
             duration: 2.4,
             ease: "linear",
@@ -420,7 +414,7 @@ function Check({ status }: { status: TodoStatus }) {
       {burst > 0 ? (
         <motion.span
           animate={{ opacity: 0, transform: "scale(2)" }}
-          className="absolute inset-0 rounded-full ring-2 ring-indigo-500/60 dark:ring-indigo-400/60"
+          className="absolute inset-0 rounded-full ring-2 ring-foreground/40"
           initial={{ opacity: 0.8, transform: "scale(1)" }}
           key={burst}
           transition={{ duration: 0.55, ease: EASE_OUT }}
@@ -428,7 +422,7 @@ function Check({ status }: { status: TodoStatus }) {
       ) : null}
       <span
         className={cn(
-          "absolute inset-0 flex items-center justify-center rounded-full bg-gradient-to-b from-indigo-400 to-indigo-600 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_1px_2px_rgb(79_70_229/0.4)] transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] dark:from-indigo-400 dark:to-violet-500",
+          "absolute inset-0 flex items-center justify-center rounded-full bg-foreground text-background transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
           complete ? "scale-100 opacity-100" : "scale-90 opacity-0"
         )}
       >

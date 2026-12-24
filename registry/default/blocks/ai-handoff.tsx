@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI Handoff
- * @version: 1.1.0
- * @date: 2026-11-05
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Handoff
  */
 
 import { Headset } from "lucide-react";

@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: Account Menu
- * @version: 2.0.0
- * @date: 2026-10-14
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI Profile Dropdown — account switcher with inline theme, status, and hold-to-sign-out.
  */
 
 import {
@@ -46,12 +40,7 @@ import {
 } from "react";
 import { cn } from "@/lib/utils";
 
-/**
- * A Notionists face by Zoish (CC0), drawn by DiceBear from the name. It sits
- * over the initials, so they still show if the image can't load.
- */
-const face = (name: string) =>
-  `url(/brand/dive-helmet-dark.png)`;
+const face = (_name: string) => `url(/brand/dive-helmet-dark.png)`;
 
 export interface Account {
   id: string;
@@ -103,22 +92,22 @@ interface ProfileDropdownProps
 const SAMPLE_ACCOUNTS: Account[] = [
   {
     id: "personal",
-    name: "Maya Ortega",
-    email: "maya@ortega.me",
-    plan: "Pro",
+    name: "Dive Studio",
+    email: "studio@dive-ui.top",
+    plan: "Core",
     face: true,
   },
   {
-    id: "studio",
-    name: "Fieldwork Studio",
-    email: "team@fieldwork.studio",
+    id: "registry",
+    name: "Registry Team",
+    email: "registry@dive-ui.top",
     plan: "Team",
   },
   {
-    id: "side",
-    name: "Night Shift",
-    email: "hello@nightshift.dev",
-    plan: "Free",
+    id: "sandbox",
+    name: "Local Sandbox",
+    email: "dev@dive-ui.top",
+    plan: "MIT",
   },
 ];
 

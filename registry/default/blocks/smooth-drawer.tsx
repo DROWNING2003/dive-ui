@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: Smooth Drawer
- * @version: 2.0.0
- * @date: 2026-10-16
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI Smooth Drawer — snap-point bottom sheet with rolling totals.
  */
 
 import { ChevronUp, CreditCard } from "lucide-react";
@@ -69,15 +63,15 @@ export interface SmoothDrawerProps {
 }
 
 const DEFAULT_ITEMS: OrderItem[] = [
-  { id: "overshirt", name: "Linen overshirt", detail: "Sand · M", price: 88 },
+  { id: "print", name: "Abyssal 35mm Print", detail: "Archival Matte · A2", price: 96 },
   {
-    id: "socks",
-    name: "Merino crew socks",
-    detail: "Charcoal · 2 pairs",
-    price: 14,
+    id: "contact-sheet",
+    name: "Contact Sheet Folio",
+    detail: "Monochrome · 2 editions",
+    price: 24,
     quantity: 2,
   },
-  { id: "tote", name: "Canvas tote", detail: "Natural", price: 32 },
+  { id: "sleeve", name: "Protective Tube", detail: "Matte Black", price: 18 },
 ];
 
 const DELIVERY = {
@@ -283,16 +277,16 @@ export default function SmoothDrawer({
       <Drawer.Trigger
         className={cn(
           buttonVariants({ variant: "outline" }),
-          "h-10 rounded-lg px-4"
+          "h-9 rounded-full px-4"
         )}
       >
         {triggerLabel}
       </Drawer.Trigger>
       <Drawer.Portal>
-        <Drawer.Overlay className="fixed inset-0 z-50 bg-black/50" />
+        <Drawer.Overlay className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px]" />
         <Drawer.Content
           className={cn(
-            "fixed inset-x-0 bottom-0 z-50 mx-auto flex w-full max-w-[420px] flex-col rounded-t-2xl border border-zinc-200 border-b-0 bg-white outline-none dark:border-zinc-800 dark:bg-zinc-950",
+            "fixed inset-x-0 bottom-0 z-50 mx-auto flex w-full max-w-[420px] flex-col rounded-t-[24px] border border-border border-b-0 bg-card text-card-foreground shadow-2xl outline-none",
             // Sit flush on the bottom edge even if the host styles dialogs with a
             // margin.
             "mb-0!"
@@ -307,32 +301,32 @@ export default function SmoothDrawer({
               aria-hidden="true"
               className="flex h-6 shrink-0 items-center justify-center"
             >
-              <span className="h-1 w-9 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+              <span className="h-1 w-9 rounded-full bg-border" />
             </div>
 
             <div className="shrink-0 px-5 pt-1">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <Drawer.Title className="font-semibold text-[15px] text-zinc-900 tracking-tight dark:text-zinc-50">
+                  <Drawer.Title className="font-semibold text-[15px] text-foreground tracking-tight">
                     {title}
                   </Drawer.Title>
-                  <Drawer.Description className="mt-0.5 text-[13px] text-zinc-500 dark:text-zinc-400">
+                  <Drawer.Description className="mt-0.5 text-[13px] text-muted-foreground">
                     {description ??
                       `${itemCount} ${itemCount === 1 ? "item" : "items"} · ${arrival}`}
                   </Drawer.Description>
                 </div>
                 <div className="shrink-0 text-right">
-                  <p className="text-[13px] text-zinc-500 dark:text-zinc-400">
+                  <p className="text-[12px] text-muted-foreground">
                     Total
                   </p>
-                  <p className="mt-0.5 font-semibold text-lg text-zinc-900 leading-6 tracking-tight dark:text-zinc-50">
+                  <p className="mt-0.5 font-semibold text-lg text-foreground leading-6 tracking-tight">
                     <RollingAmount format={money.format(total)} value={total} />
                   </p>
                 </div>
               </div>
 
               <button
-                className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-zinc-900 font-medium text-sm text-white outline-none transition-colors duration-150 ease-out hover:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white active:bg-zinc-700 dark:bg-zinc-50 dark:text-zinc-900 dark:active:bg-zinc-300 dark:focus-visible:ring-offset-zinc-950 dark:hover:bg-zinc-200"
+                className="mt-4 flex h-10 w-full items-center justify-center gap-2 rounded-full bg-foreground font-medium text-sm text-background outline-none transition-opacity duration-150 ease-out hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card active:opacity-80"
                 onClick={handleConfirm}
                 type="button"
               >
@@ -341,7 +335,7 @@ export default function SmoothDrawer({
 
               <button
                 aria-expanded={expanded}
-                className="mt-1 flex h-10 w-full items-center justify-center gap-1.5 rounded-lg text-[13px] text-zinc-500 outline-none transition-colors duration-150 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-400 dark:hover:text-zinc-100"
+                className="mt-1 flex h-9 w-full items-center justify-center gap-1.5 rounded-full text-[13px] text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                 onClick={() => setSnap(!expanded)}
                 type="button"
               >
@@ -367,24 +361,24 @@ export default function SmoothDrawer({
               inert={!expanded}
               ref={detailsRef}
             >
-              <div className="border-zinc-200 border-t pt-4 dark:border-zinc-800">
+              <div className="border-border border-t pt-4">
                 <ul className="space-y-3">
                   {items.map((item) => (
                     <li className="flex items-center gap-3" key={item.id}>
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 font-medium text-sm text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-muted/60 font-medium text-sm text-muted-foreground">
                         {item.name.charAt(0)}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-medium text-sm text-zinc-900 dark:text-zinc-100">
+                        <p className="truncate font-medium text-sm text-foreground">
                           {item.name}
                         </p>
                         {item.detail ? (
-                          <p className="truncate text-[13px] text-zinc-500 dark:text-zinc-400">
+                          <p className="truncate text-[13px] text-muted-foreground">
                             {item.detail}
                           </p>
                         ) : null}
                       </div>
-                      <span className="text-sm text-zinc-900 tabular-nums dark:text-zinc-100">
+                      <span className="text-sm text-foreground tabular-nums">
                         {money.format(item.price * (item.quantity ?? 1))}
                       </span>
                     </li>
@@ -392,7 +386,7 @@ export default function SmoothDrawer({
                 </ul>
 
                 <fieldset className="mt-5">
-                  <legend className="font-medium text-[13px] text-zinc-500 dark:text-zinc-400">
+                  <legend className="font-medium text-[12px] text-muted-foreground uppercase tracking-[0.08em]">
                     Delivery
                   </legend>
                   <div className="mt-2 grid grid-cols-2 gap-2">
@@ -402,10 +396,10 @@ export default function SmoothDrawer({
                       return (
                         <label
                           className={cn(
-                            "relative flex cursor-pointer flex-col rounded-xl border px-3 py-2.5 transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-zinc-400",
+                            "relative flex cursor-pointer flex-col rounded-xl border px-3 py-2.5 transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
                             checked
-                              ? "border-zinc-900 bg-zinc-50 dark:border-zinc-200 dark:bg-zinc-900"
-                              : "border-zinc-200 hover:border-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700"
+                              ? "border-foreground bg-muted/60"
+                              : "border-border hover:border-foreground/30"
                           )}
                           key={speed}
                         >
@@ -418,16 +412,16 @@ export default function SmoothDrawer({
                             value={speed}
                           />
                           <span className="flex items-baseline justify-between gap-2">
-                            <span className="font-medium text-sm text-zinc-900 dark:text-zinc-100">
+                            <span className="font-medium text-sm text-foreground">
                               {option.label}
                             </span>
-                            <span className="text-[13px] text-zinc-900 tabular-nums dark:text-zinc-100">
+                            <span className="text-[13px] text-foreground tabular-nums">
                               {option.price === 0
                                 ? "Free"
                                 : money.format(option.price)}
                             </span>
                           </span>
-                          <span className="mt-0.5 text-[13px] text-zinc-500 dark:text-zinc-400">
+                          <span className="mt-0.5 text-[12px] text-muted-foreground">
                             {option.eta}
                           </span>
                         </label>
@@ -437,33 +431,33 @@ export default function SmoothDrawer({
                 </fieldset>
 
                 <dl className="mt-5 space-y-1.5 text-sm tabular-nums">
-                  <div className="flex justify-between text-zinc-500 dark:text-zinc-400">
+                  <div className="flex justify-between text-muted-foreground">
                     <dt>Subtotal</dt>
                     <dd>{money.format(subtotal)}</dd>
                   </div>
-                  <div className="flex justify-between text-zinc-500 dark:text-zinc-400">
+                  <div className="flex justify-between text-muted-foreground">
                     <dt>Delivery</dt>
                     <dd>{shipping === 0 ? "Free" : money.format(shipping)}</dd>
                   </div>
-                  <div className="flex justify-between text-zinc-500 dark:text-zinc-400">
+                  <div className="flex justify-between text-muted-foreground">
                     <dt>Estimated tax</dt>
                     <dd>{money.format(tax)}</dd>
                   </div>
-                  <div className="flex justify-between border-zinc-200 border-t pt-2 font-medium text-zinc-900 dark:border-zinc-800 dark:text-zinc-100">
+                  <div className="flex justify-between border-border border-t pt-2 font-medium text-foreground">
                     <dt>Total</dt>
                     <dd>{money.format(total)}</dd>
                   </div>
                 </dl>
 
-                <div className="mt-5 flex items-center gap-3 rounded-xl border border-zinc-200 px-3 py-2.5 dark:border-zinc-800">
+                <div className="mt-5 flex items-center gap-3 rounded-xl border border-border bg-muted/40 px-3 py-2.5">
                   <CreditCard
                     aria-hidden="true"
-                    className="size-4 text-zinc-500 dark:text-zinc-400"
+                    className="size-4 text-muted-foreground"
                   />
-                  <span className="flex-1 text-sm text-zinc-900 dark:text-zinc-100">
-                    Visa ending 4242
+                  <span className="flex-1 text-sm text-foreground">
+                    Card ending 4242
                   </span>
-                  <span className="text-[13px] text-zinc-500 dark:text-zinc-400">
+                  <span className="text-[12px] text-muted-foreground">
                     Default
                   </span>
                 </div>

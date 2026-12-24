@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI File Tree
- * @version: 1.0.0
- * @date: 2026-12-07
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI File Tree
  */
 
 import {
@@ -514,10 +508,10 @@ function File({
       <button
         aria-current={selected ? "true" : undefined}
         className={cn(
-          "relative isolate flex h-7 w-full items-center gap-1.5 overflow-hidden rounded-lg pr-2 text-left text-[13px] outline-hidden transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-violet-500/40",
+          "relative isolate flex h-7 w-full items-center gap-1.5 overflow-hidden rounded-lg pr-2 text-left text-[13px] outline-hidden transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring",
           selected
-            ? "bg-violet-500/[0.08] text-zinc-950 ring-1 ring-violet-500/15 ring-inset dark:bg-violet-400/[0.12] dark:text-white dark:ring-violet-400/20"
-            : "text-zinc-600 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-white/[0.04]"
+            ? "bg-muted text-foreground ring-1 ring-border ring-inset"
+            : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
         )}
         data-row=""
         data-state={file.writing ? "writing" : file.status}
@@ -601,7 +595,7 @@ function WritingDot() {
     <motion.span
       animate={{ opacity: [0.35, 1, 0.35] }}
       aria-label="Writing"
-      className="size-1.5 shrink-0 rounded-full bg-gradient-to-br from-violet-400 to-fuchsia-500 shadow-[0_0_6px_rgb(168_85_247/0.7)]"
+      className="size-1.5 shrink-0 rounded-full bg-foreground"
       role="img"
       transition={{
         duration: 1,
@@ -612,13 +606,13 @@ function WritingDot() {
   );
 }
 
-/** A violet light that passes along the row while the agent writes it. */
+/** A subtle monochrome sweep that passes along the row while writing. */
 function Sweep() {
   return (
     <motion.span
       animate={{ transform: "translateX(100%)" }}
       aria-hidden="true"
-      className="absolute inset-0 -z-10 bg-gradient-to-r from-transparent via-violet-500/[0.12] to-transparent dark:via-violet-400/[0.16]"
+      className="absolute inset-0 -z-10 bg-gradient-to-r from-transparent via-foreground/[0.08] to-transparent"
       initial={{ transform: "translateX(-100%)" }}
       transition={{
         duration: 1.4,

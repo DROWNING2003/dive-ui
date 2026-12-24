@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI Reasoning
- * @version: 1.0.0
- * @date: 2026-12-07
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Reasoning
  */
 
 import { ChevronRight, FileText, Search } from "lucide-react";
@@ -114,13 +108,13 @@ const domainOf = (url: string) => {
   }
 };
 
-/** A tint per site, from its name, so the same site keeps its colour. */
+/** Restrained monochrome neutral tones per source domain. */
 const TINTS = [
-  "from-teal-400 to-teal-600",
-  "from-sky-400 to-blue-600",
-  "from-orange-400 to-orange-600",
-  "from-violet-400 to-violet-600",
-  "from-rose-400 to-rose-600",
+  "from-zinc-700 to-zinc-900",
+  "from-zinc-600 to-zinc-800",
+  "from-neutral-700 to-neutral-900",
+  "from-stone-600 to-stone-800",
+  "from-zinc-800 to-zinc-950",
 ];
 const tintOf = (domain: string) =>
   TINTS[

@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @drowning
- * @description: AI Input Selector
- * @version: 2.0.0
- * @date: 2026-10-15
- * @license: MIT
- * @website: https://dive-ui.top
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI — AI Input Selector
  */
 
 import { Menu } from "@base-ui/react/menu";

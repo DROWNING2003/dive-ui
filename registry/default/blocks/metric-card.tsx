@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: Metric Card
- * @version: 2.0.0
- * @date: 2026-10-17
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI Metric Card — interactive scrubbable spline chart with period morphing.
  */
 
 import {
@@ -118,8 +112,8 @@ function demoData(days: number, end: string): MetricPoint[] {
 
 const DEFAULT_DATA = demoData(180, "2026-10-14");
 const DEFAULT_EVENTS: MetricEvent[] = [
-  { date: DEFAULT_DATA[180 - 27].date, label: "Fall promo" },
-  { date: DEFAULT_DATA[180 - 12].date, label: "New pricing" },
+  { date: DEFAULT_DATA[180 - 27].date, label: "Registry v2" },
+  { date: DEFAULT_DATA[180 - 12].date, label: "MCP launch" },
 ];
 
 const formatDay = (date: string) =>
@@ -624,244 +618,243 @@ export default function MetricCard({
   return (
     <div
       className={cn(
-        "w-full max-w-md select-none rounded-3xl border border-zinc-200 bg-white p-5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100",
+        "w-full max-w-md select-none rounded-[24px] border border-border/60 bg-muted/40 p-1.5",
         className
       )}
     >
-      <div className="flex items-center justify-between gap-4">
-        <p className="truncate text-sm text-zinc-500 dark:text-zinc-400">
-          {label}
-          {focus !== null && (
-            <span className="text-zinc-900 dark:text-zinc-100">
-              {" "}
-              · {segments[focus]}
-            </span>
-          )}
+      <div className="rounded-[20px] border border-border/70 bg-card p-5 text-card-foreground">
+        <div className="flex items-center justify-between gap-4">
+          <p className="truncate text-sm text-muted-foreground">
+            {label}
+            {focus !== null && (
+              <span className="text-foreground"> · {segments[focus]}</span>
+            )}
+          </p>
+          <div className="relative flex shrink-0 rounded-full border border-border/70 bg-muted/60 p-0.5 text-xs">
+            {/* One pill slides between the periods. */}
+            <span
+              aria-hidden
+              className="absolute top-0.5 bottom-0.5 left-0.5 w-10 rounded-full bg-card shadow-xs transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none"
+              style={{ transform: `translateX(${periodIndex * 100}%)` }}
+            />
+            {periods.map((days) => (
+              <button
+                aria-pressed={days === period}
+                className={cn(
+                  "relative w-10 rounded-full py-1 font-medium tabular-nums outline-none transition-colors duration-200 ease-out focus-visible:ring-2 focus-visible:ring-ring",
+                  days === period
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+                key={days}
+                onClick={() => choosePeriod(days)}
+                type="button"
+              >
+                {days}D
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <p className="mt-3 font-semibold text-4xl text-foreground tracking-tight">
+          <span className="sr-only">{formatted}</span>
+          <RollingNumber value={formatted} />
         </p>
-        <div className="relative flex shrink-0 rounded-full bg-zinc-100 p-0.5 text-xs dark:bg-zinc-900">
-          {/* One pill slides between the periods. */}
+        <div className="mt-1.5 flex min-h-5 items-center gap-2 text-sm tabular-nums">
           <span
-            aria-hidden
-            className="absolute top-0.5 bottom-0.5 left-0.5 w-10 rounded-full bg-white shadow-sm transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none dark:bg-zinc-700"
-            style={{ transform: `translateX(${periodIndex * 100}%)` }}
-          />
-          {periods.map((days) => (
+            className={cn(
+              "shrink-0 font-medium",
+              up
+                ? "text-emerald-600 dark:text-emerald-400"
+                : "text-rose-600 dark:text-rose-400"
+            )}
+          >
+            {up ? "▲" : "▼"} {Math.abs(delta * 100).toFixed(1)}%
+          </span>
+          <span
+            aria-live="polite"
+            className="truncate text-muted-foreground"
+          >
+            {caption}
+            {event && (
+              <span className="font-medium text-foreground">
+                {" "}
+                · {event.label}
+              </span>
+            )}
+          </span>
+          {ranged && (
             <button
-              aria-pressed={days === period}
-              className={cn(
-                "relative w-10 rounded-full py-1 font-medium tabular-nums outline-none transition-colors duration-200 ease-out focus-visible:ring-2 focus-visible:ring-zinc-400",
-                days === period
-                  ? "text-zinc-900 dark:text-zinc-50"
-                  : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-              )}
-              key={days}
-              onClick={() => choosePeriod(days)}
+              className="ml-auto shrink-0 rounded-full px-2 py-0.5 text-xs text-muted-foreground outline-none transition-colors duration-150 ease-out hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              onClick={clearRead}
               type="button"
             >
-              {days}D
+              Clear
             </button>
-          ))}
+          )}
         </div>
-      </div>
 
-      <p className="mt-3 font-semibold text-4xl tracking-tight">
-        <span className="sr-only">{formatted}</span>
-        <RollingNumber value={formatted} />
-      </p>
-      <div className="mt-1.5 flex min-h-5 items-center gap-2 text-sm tabular-nums">
-        <span
-          className={cn(
-            "shrink-0 font-medium",
-            up
-              ? "text-emerald-600 dark:text-emerald-400"
-              : "text-rose-600 dark:text-rose-400"
-          )}
+        <div
+          aria-label={`${label} over the last ${period} days. Arrow keys read each day; hold Shift to select a range.`}
+          aria-valuemax={info.current.length}
+          aria-valuemin={1}
+          aria-valuenow={span ? span.hi + 1 : info.current.length}
+          aria-valuetext={valueText}
+          className="relative mt-5 h-32 cursor-crosshair touch-pan-y rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-card"
+          onBlur={() => setCursor(null)}
+          onKeyDown={handleKeyDown}
+          onLostPointerCapture={release}
+          onPointerCancel={release}
+          onPointerDown={handlePointerDown}
+          onPointerLeave={() => {
+            if (drag.current === null && !range) {
+              setCursor(null);
+            }
+          }}
+          onPointerMove={handlePointerMove}
+          onPointerUp={release}
+          ref={chartRef}
+          role="slider"
+          tabIndex={0}
         >
-          {up ? "▲" : "▼"} {Math.abs(delta * 100).toFixed(1)}%
-        </span>
-        <span
-          aria-live="polite"
-          className="truncate text-zinc-500 dark:text-zinc-400"
-        >
-          {caption}
-          {event && (
-            <span className="text-orange-600 dark:text-orange-400">
-              {" "}
-              · {event.label}
-            </span>
-          )}
-        </span>
-        {ranged && (
-          <button
-            className="ml-auto shrink-0 rounded-full px-2 py-0.5 text-xs text-zinc-500 outline-none transition-colors duration-150 ease-out hover:bg-zinc-100 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
-            onClick={clearRead}
-            type="button"
+          <svg
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full overflow-visible"
+            preserveAspectRatio="none"
+            viewBox={`0 0 ${W} ${H}`}
           >
-            Clear
-          </button>
-        )}
-      </div>
+            <defs>
+              <clipPath id={clipId}>
+                <rect
+                  height={H + 20}
+                  width={Math.max(0, litTo - litFrom)}
+                  x={litFrom}
+                  y={-10}
+                />
+              </clipPath>
+            </defs>
+            <line
+              className="stroke-border"
+              vectorEffect="non-scaling-stroke"
+              x1={0}
+              x2={W}
+              y1={H - 0.5}
+              y2={H - 0.5}
+            />
+            <path
+              className="fill-none stroke-muted-foreground/40"
+              d={info.paths.previous}
+              ref={previousRef}
+              strokeDasharray="3 4"
+              strokeWidth={1.25}
+              vectorEffect="non-scaling-stroke"
+            />
+            {/* The area only fills the part being read. */}
+            <path
+              className="fill-foreground/[0.06]"
+              clipPath={`url(#${clipId})`}
+              d={toArea(info.paths.current)}
+              ref={areaRef}
+            />
+            <path
+              className="fill-none stroke-foreground/25"
+              d={info.paths.current}
+              ref={currentDimRef}
+              strokeLinecap="round"
+              strokeWidth={2}
+              vectorEffect="non-scaling-stroke"
+            />
+            <path
+              className="fill-none stroke-foreground"
+              clipPath={`url(#${clipId})`}
+              d={info.paths.current}
+              ref={currentRef}
+              strokeLinecap="round"
+              strokeWidth={2}
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
 
-      <div
-        aria-label={`${label} over the last ${period} days. Arrow keys read each day; hold Shift to select a range.`}
-        aria-valuemax={info.current.length}
-        aria-valuemin={1}
-        aria-valuenow={span ? span.hi + 1 : info.current.length}
-        aria-valuetext={valueText}
-        className="relative mt-5 h-32 cursor-crosshair touch-pan-y rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-4 dark:focus-visible:ring-offset-zinc-950"
-        onBlur={() => setCursor(null)}
-        onKeyDown={handleKeyDown}
-        onLostPointerCapture={release}
-        onPointerCancel={release}
-        onPointerDown={handlePointerDown}
-        onPointerLeave={() => {
-          if (drag.current === null && !range) {
-            setCursor(null);
-          }
-        }}
-        onPointerMove={handlePointerMove}
-        onPointerUp={release}
-        ref={chartRef}
-        role="slider"
-        tabIndex={0}
-      >
-        <svg
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full overflow-visible"
-          preserveAspectRatio="none"
-          viewBox={`0 0 ${W} ${H}`}
-        >
-          <defs>
-            <clipPath id={clipId}>
-              <rect
-                height={H + 20}
-                width={Math.max(0, litTo - litFrom)}
-                x={litFrom}
-                y={-10}
-              />
-            </clipPath>
-          </defs>
-          <line
-            className="stroke-zinc-200 dark:stroke-zinc-800"
-            vectorEffect="non-scaling-stroke"
-            x1={0}
-            x2={W}
-            y1={H - 0.5}
-            y2={H - 0.5}
-          />
-          <path
-            className="fill-none stroke-zinc-300 dark:stroke-zinc-700"
-            d={info.paths.previous}
-            ref={previousRef}
-            strokeDasharray="3 4"
-            strokeWidth={1.25}
-            vectorEffect="non-scaling-stroke"
-          />
-          {/* The area only fills the part being read. */}
-          <path
-            className="fill-zinc-900/[0.05] dark:fill-zinc-100/[0.06]"
-            clipPath={`url(#${clipId})`}
-            d={toArea(info.paths.current)}
-            ref={areaRef}
-          />
-          <path
-            className="fill-none stroke-zinc-900/25 dark:stroke-zinc-100/25"
-            d={info.paths.current}
-            ref={currentDimRef}
-            strokeLinecap="round"
-            strokeWidth={2}
-            vectorEffect="non-scaling-stroke"
-          />
-          <path
-            className="fill-none stroke-zinc-900 dark:stroke-zinc-100"
-            clipPath={`url(#${clipId})`}
-            d={info.paths.current}
-            ref={currentRef}
-            strokeLinecap="round"
-            strokeWidth={2}
-            vectorEffect="non-scaling-stroke"
-          />
-        </svg>
-
-        {pinned.map((e) => (
-          <div
-            aria-hidden
-            className="pointer-events-none absolute top-0 bottom-0 w-px -translate-x-1/2"
-            key={e.date}
-            style={{ left: `${pct(e.at)}%` }}
-          >
-            <div className="absolute inset-y-0 left-0 border-orange-500/30 border-l border-dashed dark:border-orange-400/30" />
-            <div className="absolute bottom-0 left-1/2 size-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-orange-500 ring-2 ring-white dark:bg-orange-400 dark:ring-zinc-950" />
-          </div>
-        ))}
-
-        {ranged &&
-          span &&
-          [span.lo, span.hi].map((i) => (
+          {pinned.map((e) => (
             <div
               aria-hidden
-              className="pointer-events-none absolute top-0 bottom-0 w-px bg-zinc-300 dark:bg-zinc-700"
-              key={i}
-              style={{ left: `${pct(i)}%` }}
-            />
+              className="pointer-events-none absolute top-0 bottom-0 w-px -translate-x-1/2"
+              key={e.date}
+              style={{ left: `${pct(e.at)}%` }}
+            >
+              <div className="absolute inset-y-0 left-0 border-foreground/25 border-l border-dashed" />
+              <div className="absolute bottom-0 left-1/2 size-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-foreground ring-2 ring-card" />
+            </div>
           ))}
 
-        {day && span && (
-          <>
-            <div
-              aria-hidden
-              className="pointer-events-none absolute top-0 bottom-0 w-px bg-zinc-200 dark:bg-zinc-800"
-              style={{ left: `${pct(span.lo)}%` }}
-            />
-            {twin && (
+          {ranged &&
+            span &&
+            [span.lo, span.hi].map((i) => (
               <div
                 aria-hidden
-                className="pointer-events-none absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-950"
+                className="pointer-events-none absolute top-0 bottom-0 w-px bg-border"
+                key={i}
+                style={{ left: `${pct(i)}%` }}
+              />
+            ))}
+
+          {day && span && (
+            <>
+              <div
+                aria-hidden
+                className="pointer-events-none absolute top-0 bottom-0 w-px bg-border"
+                style={{ left: `${pct(span.lo)}%` }}
+              />
+              {twin && (
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-border bg-card"
+                  style={{
+                    left: `${pct(span.lo)}%`,
+                    top: `${(yOf(info.norm(info.before[span.lo])) / H) * 100}%`,
+                  }}
+                />
+              )}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground ring-4 ring-card"
                 style={{
                   left: `${pct(span.lo)}%`,
-                  top: `${(yOf(info.norm(info.before[span.lo])) / H) * 100}%`,
+                  top: `${(yOf(info.norm(info.now[span.lo])) / H) * 100}%`,
                 }}
               />
-            )}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-zinc-900 ring-4 ring-white dark:bg-zinc-100 dark:ring-zinc-950"
-              style={{
-                left: `${pct(span.lo)}%`,
-                top: `${(yOf(info.norm(info.now[span.lo])) / H) * 100}%`,
-              }}
-            />
-          </>
-        )}
-
-        {/* Today, at rest. It rides the morph to the new end. */}
-        <div
-          aria-hidden
-          className={cn(
-            "pointer-events-none absolute right-0 size-2 translate-x-1/2 -translate-y-1/2 rounded-full bg-zinc-900 ring-4 ring-white transition-[top,opacity] duration-[420ms] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none dark:bg-zinc-100 dark:ring-zinc-950",
-            span ? "opacity-0" : "opacity-100"
+            </>
           )}
-          style={{ top: `${(endY / H) * 100}%` }}
+
+          {/* Today, at rest. It rides the morph to the new end. */}
+          <div
+            aria-hidden
+            className={cn(
+              "pointer-events-none absolute right-0 size-2 translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground ring-4 ring-card transition-[top,opacity] duration-[420ms] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none",
+              span ? "opacity-0" : "opacity-100"
+            )}
+            style={{ top: `${(endY / H) * 100}%` }}
+          />
+        </div>
+
+        <div className="mt-2 flex justify-between text-xs text-muted-foreground tabular-nums">
+          <span>{firstDay ? formatShort(firstDay.date) : ""}</span>
+          <span className="flex items-center gap-1.5">
+            <span className="h-px w-3 border-muted-foreground/50 border-t border-dashed" />
+            Previous period
+          </span>
+          <span>{lastDay ? formatShort(lastDay.date) : ""}</span>
+        </div>
+
+        <Breakdown
+          focus={focus}
+          format={(v) => money.format(v)}
+          label={label}
+          onChoose={chooseSegment}
+          parts={parts}
+          segments={segments}
         />
       </div>
-
-      <div className="mt-2 flex justify-between text-xs text-zinc-400 tabular-nums dark:text-zinc-500">
-        <span>{firstDay ? formatShort(firstDay.date) : ""}</span>
-        <span className="flex items-center gap-1.5">
-          <span className="h-px w-3 border-zinc-300 border-t border-dashed dark:border-zinc-700" />
-          Previous period
-        </span>
-        <span>{lastDay ? formatShort(lastDay.date) : ""}</span>
-      </div>
-
-      <Breakdown
-        focus={focus}
-        format={(v) => money.format(v)}
-        label={label}
-        onChoose={chooseSegment}
-        parts={parts}
-        segments={segments}
-      />
     </div>
   );
 }

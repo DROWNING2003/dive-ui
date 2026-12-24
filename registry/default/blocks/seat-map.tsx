@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: Seat Map
- * @version: 1.0.0
- * @date: 2026-10-21
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI Seat Map — interactive row-drag seat picker with stranded-seat detection.
  */
 
 import { Accessibility, X } from "lucide-react";
@@ -111,8 +105,8 @@ const seatOrder = (a: Seat, b: Seat) =>
   a.row === b.row ? a.number - b.number : a.row.localeCompare(b.row);
 
 export default function SeatMap({
-  title = "Dune: Part Three",
-  subtitle = "Today · 19:30 · Screen 4",
+  title = "Dive 35mm Screening",
+  subtitle = "Tonight · 19:30 · Hall 04",
   tiers = DEFAULT_TIERS,
   blocks = [3, 6, 3],
   taken = DEFAULT_TAKEN,
@@ -320,192 +314,192 @@ export default function SeatMap({
   return (
     <div
       className={cn(
-        "w-full max-w-md rounded-3xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-950",
+        "w-full max-w-md rounded-[24px] border border-border/60 bg-muted/40 p-1.5",
         className
       )}
     >
-      <div className="flex items-baseline justify-between gap-3">
-        <div className="min-w-0">
-          <p className="truncate font-semibold text-zinc-900 dark:text-zinc-50">
-            {title}
-          </p>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">{subtitle}</p>
-        </div>
-        <p className="shrink-0 text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
-          {perRow * rows.length - taken.length - selected.length} left
-        </p>
-      </div>
-
-      {/* The screen, curved toward the seats. */}
-      <div className="relative mx-auto mt-6 w-[86%]">
-        <svg
-          aria-hidden
-          className="h-4 w-full overflow-visible"
-          preserveAspectRatio="none"
-          viewBox="0 0 100 10"
-        >
-          <title>Screen</title>
-          <path
-            className="stroke-zinc-300 dark:stroke-zinc-700"
-            d="M0 9 Q50 0 100 9"
-            fill="none"
-            strokeLinecap="round"
-            strokeWidth="2"
-            vectorEffect="non-scaling-stroke"
-          />
-        </svg>
-        <p className="text-center text-[10px] text-zinc-400 tracking-[0.2em] dark:text-zinc-500">
-          SCREEN
-        </p>
-      </div>
-
-      {/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: the grid only routes drags and arrow keys to the seat buttons inside it. */}
-      <fieldset
-        className="mt-4 touch-pan-y select-none"
-        onKeyDown={onGridKeyDown}
-        onLostPointerCapture={endPaint}
-        onPointerCancel={endPaint}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={endPaint}
-        ref={gridRef}
-      >
-        <legend className="sr-only">Seats</legend>
-        {tiers.map((tier, tierIndex) => (
-          <div className={cn(tierIndex > 0 && "mt-3")} key={tier.name}>
-            <p className="mb-1.5 flex items-center gap-2 text-[11px] text-zinc-400 dark:text-zinc-500">
-              <span className="h-px flex-1 bg-zinc-100 dark:bg-zinc-900" />
-              {tier.name} · {money(tier.price)}
-              <span className="h-px flex-1 bg-zinc-100 dark:bg-zinc-900" />
-            </p>
-            <div className="space-y-1">
-              {tier.rows.map((row) => (
-                <div className="flex items-center gap-2" key={row}>
-                  <span className="w-3 text-center font-medium text-[10px] text-zinc-400 dark:text-zinc-500">
-                    {row}
-                  </span>
-                  <div
-                    className="grid flex-1 gap-1"
-                    style={{ gridTemplateColumns: columns }}
-                  >
-                    {Array.from({ length: perRow }, (_, i) => {
-                      const id = `${row}${i + 1}`;
-                      const seat = seats.get(id);
-                      if (!seat) {
-                        return null;
-                      }
-                      // Aisles are empty grid tracks between blocks.
-                      const column = i + 1 + seat.block;
-                      return (
-                        <SeatButton
-                          column={column}
-                          isAccessible={accessibleSet.has(id)}
-                          isSelected={selectedSet.has(id)}
-                          isStranded={strandedSet.has(id)}
-                          isTaken={takenSet.has(id)}
-                          key={id}
-                          label={`Row ${row}, seat ${seat.number}, ${tier.name}, ${money(tier.price)}${accessibleSet.has(id) ? ", wheelchair space" : ""}`}
-                          onClick={(event) => onSeatClick(event, seat)}
-                          onFocus={() => setFocused(id)}
-                          seat={seat}
-                          tabIndex={tabStop === id ? 0 : -1}
-                        />
-                      );
-                    })}
-                  </div>
-                  <span className="w-3 text-center font-medium text-[10px] text-zinc-400 dark:text-zinc-500">
-                    {row}
-                  </span>
-                </div>
-              ))}
-            </div>
+      <div className="rounded-[20px] border border-border/70 bg-card p-5 text-card-foreground">
+        <div className="flex items-baseline justify-between gap-3">
+          <div className="min-w-0">
+            <p className="truncate font-semibold text-foreground">{title}</p>
+            <p className="text-sm text-muted-foreground">{subtitle}</p>
           </div>
-        ))}
-      </fieldset>
-
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-zinc-500 dark:text-zinc-400">
-        <Legend
-          className="bg-zinc-100 ring-1 ring-zinc-200 ring-inset dark:bg-zinc-900 dark:ring-zinc-800"
-          label="Free"
-        />
-        <Legend className="bg-zinc-900 dark:bg-zinc-100" label="Yours" />
-        <Legend
-          className="bg-[repeating-linear-gradient(135deg,var(--tw-gradient-from)_0_2px,transparent_2px_4px)] from-zinc-300 dark:from-zinc-700"
-          label="Sold"
-        />
-        <span className="ml-auto">Drag along a row to pick several</span>
-      </div>
-
-      <div className="mt-4 border-zinc-200 border-t pt-4 dark:border-zinc-800">
-        <div className="flex min-h-7 flex-wrap gap-1.5">
-          <AnimatePresence initial={false} mode="popLayout">
-            {picked.length === 0 && (
-              <motion.p
-                animate={{ opacity: 1 }}
-                className="text-sm text-zinc-400 leading-7 dark:text-zinc-500"
-                exit={{ opacity: 0, transition: { duration: 0.08 } }}
-                initial={{ opacity: 0 }}
-                key="empty"
-              >
-                No seats yet
-              </motion.p>
-            )}
-            {picked.map((seat) => (
-              <motion.button
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                aria-label={`Remove ${seat.id}`}
-                className="group/chip inline-flex h-7 items-center gap-1 rounded-full bg-zinc-100 pr-1.5 pl-2.5 font-medium text-xs text-zinc-900 tabular-nums outline-none transition-colors duration-150 hover:bg-zinc-200 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
-                exit={{
-                  opacity: 0,
-                  y: 6,
-                  filter: "blur(2px)",
-                  transition: { duration: 0.12 },
-                }}
-                initial={{ opacity: 0, y: -8, filter: "blur(2px)" }}
-                key={seat.id}
-                layout={reduceMotion ? false : "position"}
-                onClick={() => update(selected.filter((id) => id !== seat.id))}
-                transition={{ duration: 0.22, ease: EASE_OUT }}
-                type="button"
-              >
-                {seat.id}
-                <X
-                  aria-hidden
-                  className="size-3 text-zinc-400 group-hover/chip:text-zinc-600 dark:group-hover/chip:text-zinc-300"
-                />
-              </motion.button>
-            ))}
-          </AnimatePresence>
+          <p className="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
+            {perRow * rows.length - taken.length - selected.length} left
+          </p>
         </div>
 
-        <Notice limitHit={limitHit} maxSeats={maxSeats} stranded={stranded} />
+        {/* The screen, curved toward the seats. */}
+        <div className="relative mx-auto mt-6 w-[86%]">
+          <svg
+            aria-hidden
+            className="h-4 w-full overflow-visible"
+            preserveAspectRatio="none"
+            viewBox="0 0 100 10"
+          >
+            <title>Screen</title>
+            <path
+              className="stroke-border"
+              d="M0 9 Q50 0 100 9"
+              fill="none"
+              strokeLinecap="round"
+              strokeWidth="2"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+          <p className="text-center font-mono text-[10px] text-muted-foreground tracking-[0.2em]">
+            SCREEN
+          </p>
+        </div>
 
-        <button
-          className={cn(
-            "mt-3 flex h-11 w-full items-center justify-between rounded-2xl px-4 font-medium text-sm outline-none transition-colors duration-150",
-            "focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950",
-            picked.length > 0
-              ? "bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
-              : "bg-zinc-100 text-zinc-400 dark:bg-zinc-900 dark:text-zinc-600"
-          )}
-          disabled={picked.length === 0}
-          onClick={() =>
-            onContinue?.(
-              picked.map((seat) => seat.id),
-              total
-            )
-          }
-          type="button"
+        {/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: the grid only routes drags and arrow keys to the seat buttons inside it. */}
+        <fieldset
+          className="mt-4 touch-pan-y select-none"
+          onKeyDown={onGridKeyDown}
+          onLostPointerCapture={endPaint}
+          onPointerCancel={endPaint}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endPaint}
+          ref={gridRef}
         >
-          <span>
-            {picked.length > 0
-              ? `${picked.length} ${picked.length === 1 ? "seat" : "seats"}`
-              : "Pick your seats"}
-          </span>
-          <span className="tabular-nums">
-            {picked.length > 0 ? `Continue · ${money(total)}` : ""}
-          </span>
-        </button>
+          <legend className="sr-only">Seats</legend>
+          {tiers.map((tier, tierIndex) => (
+            <div className={cn(tierIndex > 0 && "mt-3")} key={tier.name}>
+              <p className="mb-1.5 flex items-center gap-2 text-[11px] text-muted-foreground">
+                <span className="h-px flex-1 bg-border/60" />
+                {tier.name} · {money(tier.price)}
+                <span className="h-px flex-1 bg-border/60" />
+              </p>
+              <div className="space-y-1">
+                {tier.rows.map((row) => (
+                  <div className="flex items-center gap-2" key={row}>
+                    <span className="w-3 text-center font-medium text-[10px] text-muted-foreground">
+                      {row}
+                    </span>
+                    <div
+                      className="grid flex-1 gap-1"
+                      style={{ gridTemplateColumns: columns }}
+                    >
+                      {Array.from({ length: perRow }, (_, i) => {
+                        const id = `${row}${i + 1}`;
+                        const seat = seats.get(id);
+                        if (!seat) {
+                          return null;
+                        }
+                        // Aisles are empty grid tracks between blocks.
+                        const column = i + 1 + seat.block;
+                        return (
+                          <SeatButton
+                            column={column}
+                            isAccessible={accessibleSet.has(id)}
+                            isSelected={selectedSet.has(id)}
+                            isStranded={strandedSet.has(id)}
+                            isTaken={takenSet.has(id)}
+                            key={id}
+                            label={`Row ${row}, seat ${seat.number}, ${tier.name}, ${money(tier.price)}${accessibleSet.has(id) ? ", wheelchair space" : ""}`}
+                            onClick={(event) => onSeatClick(event, seat)}
+                            onFocus={() => setFocused(id)}
+                            seat={seat}
+                            tabIndex={tabStop === id ? 0 : -1}
+                          />
+                        );
+                      })}
+                    </div>
+                    <span className="w-3 text-center font-medium text-[10px] text-muted-foreground">
+                      {row}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </fieldset>
+
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
+          <Legend
+            className="bg-muted ring-1 ring-border ring-inset"
+            label="Free"
+          />
+          <Legend className="bg-foreground" label="Yours" />
+          <Legend
+            className="bg-[repeating-linear-gradient(135deg,var(--border)_0_2px,transparent_2px_4px)]"
+            label="Sold"
+          />
+          <span className="ml-auto">Drag along a row to pick several</span>
+        </div>
+
+        <div className="mt-4 border-border border-t pt-4">
+          <div className="flex min-h-7 flex-wrap gap-1.5">
+            <AnimatePresence initial={false} mode="popLayout">
+              {picked.length === 0 && (
+                <motion.p
+                  animate={{ opacity: 1 }}
+                  className="text-sm text-muted-foreground leading-7"
+                  exit={{ opacity: 0, transition: { duration: 0.08 } }}
+                  initial={{ opacity: 0 }}
+                  key="empty"
+                >
+                  No seats yet
+                </motion.p>
+              )}
+              {picked.map((seat) => (
+                <motion.button
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  aria-label={`Remove ${seat.id}`}
+                  className="group/chip inline-flex h-7 items-center gap-1 rounded-full border border-border bg-muted/60 pr-1.5 pl-2.5 font-medium text-xs text-foreground tabular-nums outline-none transition-colors duration-150 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+                  exit={{
+                    opacity: 0,
+                    y: 6,
+                    filter: "blur(2px)",
+                    transition: { duration: 0.12 },
+                  }}
+                  initial={{ opacity: 0, y: -8, filter: "blur(2px)" }}
+                  key={seat.id}
+                  layout={reduceMotion ? false : "position"}
+                  onClick={() => update(selected.filter((id) => id !== seat.id))}
+                  transition={{ duration: 0.22, ease: EASE_OUT }}
+                  type="button"
+                >
+                  {seat.id}
+                  <X
+                    aria-hidden
+                    className="size-3 text-muted-foreground group-hover/chip:text-foreground"
+                  />
+                </motion.button>
+              ))}
+            </AnimatePresence>
+          </div>
+
+          <Notice limitHit={limitHit} maxSeats={maxSeats} stranded={stranded} />
+
+          <button
+            className={cn(
+              "mt-3 flex h-10 w-full items-center justify-between rounded-full px-4 font-medium text-sm outline-none transition-opacity duration-150",
+              "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card",
+              picked.length > 0
+                ? "bg-foreground text-background hover:opacity-90"
+                : "bg-muted text-muted-foreground"
+            )}
+            disabled={picked.length === 0}
+            onClick={() =>
+              onContinue?.(
+                picked.map((seat) => seat.id),
+                total
+              )
+            }
+            type="button"
+          >
+            <span>
+              {picked.length > 0
+                ? `${picked.length} ${picked.length === 1 ? "seat" : "seats"}`
+                : "Pick your seats"}
+            </span>
+            <span className="tabular-nums">
+              {picked.length > 0 ? `Continue · ${money(total)}` : ""}
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -542,15 +536,13 @@ function SeatButton({
       className={cn(
         "group/seat relative flex aspect-[1/0.92] items-center justify-center rounded-t-[7px] rounded-b-[4px] outline-none",
         "transition-[background-color,box-shadow,color] duration-150 ease-out",
-        "focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1 dark:focus-visible:ring-offset-zinc-950",
+        "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-card",
         isTaken &&
-          "cursor-not-allowed bg-[repeating-linear-gradient(135deg,var(--tw-gradient-from)_0_2px,transparent_2px_4px)] from-zinc-200 dark:from-zinc-800",
+          "cursor-not-allowed bg-[repeating-linear-gradient(135deg,var(--border)_0_2px,transparent_2px_4px)]",
         !(isTaken || isSelected) &&
-          "cursor-pointer bg-zinc-100 text-zinc-400 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)] hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-500 dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)] dark:hover:bg-zinc-800",
-        isSelected &&
-          "cursor-pointer bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900",
-        isStranded &&
-          "shadow-[inset_0_0_0_1.5px_rgb(234_88_12)] dark:shadow-[inset_0_0_0_1.5px_rgb(251_146_60)]"
+          "cursor-pointer bg-muted text-muted-foreground ring-1 ring-border/70 ring-inset hover:bg-muted-foreground/15",
+        isSelected && "cursor-pointer bg-foreground text-background",
+        isStranded && "ring-[1.5px] ring-foreground/80 ring-inset"
       )}
       data-seat={seat.id}
       onClick={onClick}
@@ -616,7 +608,7 @@ function Notice({
         {message && (
           <motion.p
             animate={{ opacity: 1, y: 0 }}
-            className="text-orange-600 text-xs dark:text-orange-400"
+            className="text-foreground/80 text-xs"
             exit={{ opacity: 0, y: -4 }}
             initial={{ opacity: 0, y: 4 }}
             key={message}

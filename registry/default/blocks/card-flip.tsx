@@ -1,13 +1,7 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: Flick Card
- * @version: 2.0.0
- * @date: 2026-10-14
- * @license: MIT
- * @website: https://dive-ui.dev
- * @github: https://github.com/drowning/dive-ui
+ * Dive UI Card Flip — physics-driven 3D flippable card with drag velocity.
  */
 
 import {
@@ -468,8 +462,8 @@ export default function CardFlip({
       aria-label={label}
       aria-roledescription="flip card"
       className={cn(
-        "group/flick relative aspect-[7/10] w-[260px] select-none rounded-2xl outline-hidden [perspective:1100px]",
-        "focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-4 focus-visible:ring-offset-white dark:focus-visible:ring-offset-zinc-950",
+        "group/flick relative aspect-[7/10] w-[260px] select-none rounded-[20px] outline-hidden [perspective:1100px]",
+        "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background",
         axis === "y" ? "touch-pan-y" : "touch-pan-x",
         className
       )}
@@ -571,12 +565,12 @@ function LightBand({
 /* Demo faces: an event ticket. Pass your own front and back to replace them. */
 
 const TICKET = {
-  event: "Fieldwork Sessions",
-  edition: "Vol. 04",
+  event: "Dive Studio",
+  edition: "Plate 04 · 35mm",
   date: "Sat 21 Nov",
   time: "19:30",
-  venue: "Hall B, Pier 7",
-  holder: "Jordan Vale",
+  venue: "Tank B, Pier 7",
+  holder: "Dive Archive",
   number: "004182",
   gate: "C",
   section: "Floor",
@@ -588,19 +582,19 @@ function TicketFront() {
   return (
     <div className="flex h-full flex-col p-5">
       <div className="flex items-center justify-between">
-        <span className="font-medium text-[11px] text-zinc-500 uppercase tracking-[0.14em] dark:text-zinc-400">
-          Admit one
+        <span className="font-medium text-[11px] text-muted-foreground uppercase tracking-[0.14em]">
+          Studio Pass
         </span>
-        <span className="rounded-md bg-orange-500 px-1.5 py-0.5 font-medium text-[11px] text-white tracking-wide">
-          GA
+        <span className="rounded-full bg-foreground px-2 py-0.5 font-medium text-[10px] text-background tracking-wider uppercase">
+          04
         </span>
       </div>
 
       <div className="mt-6">
-        <p className="font-medium text-orange-600 text-xs tabular-nums dark:text-orange-400">
+        <p className="font-mono text-muted-foreground text-xs tabular-nums">
           {TICKET.edition}
         </p>
-        <h2 className="mt-1 font-semibold text-[26px] leading-[1.05] tracking-tight">
+        <h2 className="mt-1 font-semibold text-[26px] text-foreground leading-[1.05] tracking-tight">
           {TICKET.event}
         </h2>
       </div>
@@ -611,14 +605,14 @@ function TicketFront() {
         <TicketField label="Venue" value={TICKET.venue} wide />
       </dl>
 
-      <div className="-mx-5 my-4 border-zinc-300 border-t border-dashed dark:border-zinc-700" />
+      <div className="-mx-5 my-4 border-border border-t border-dashed" />
 
       <div className="flex items-end justify-between">
         <div>
-          <p className="text-[11px] text-zinc-500 dark:text-zinc-400">Holder</p>
-          <p className="font-medium text-sm">{TICKET.holder}</p>
+          <p className="text-[11px] text-muted-foreground">Holder</p>
+          <p className="font-medium text-sm text-foreground">{TICKET.holder}</p>
         </div>
-        <p className="font-mono text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
+        <p className="font-mono text-xs text-muted-foreground tabular-nums">
           No. {TICKET.number}
         </p>
       </div>
@@ -630,15 +624,15 @@ function TicketBack() {
   return (
     <div className="flex h-full flex-col p-5">
       <div className="flex items-center justify-between">
-        <span className="font-medium text-[11px] text-zinc-500 uppercase tracking-[0.14em] dark:text-zinc-400">
+        <span className="font-medium text-[11px] text-muted-foreground uppercase tracking-[0.14em]">
           Scan at entry
         </span>
-        <span className="font-mono text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
+        <span className="font-mono text-xs text-muted-foreground tabular-nums">
           #{TICKET.number}
         </span>
       </div>
 
-      <div className="mx-auto mt-4 w-[62%] rounded-xl bg-white p-2.5 ring-1 ring-zinc-200 dark:ring-0">
+      <div className="mx-auto mt-4 w-[62%] rounded-xl bg-white p-2.5 ring-1 ring-border">
         <svg
           aria-label={`Entry code ${TICKET.number}`}
           className="block h-auto w-full"
@@ -646,7 +640,7 @@ function TicketBack() {
           shapeRendering="crispEdges"
           viewBox={`0 0 ${QR_SIZE} ${QR_SIZE}`}
         >
-          <path d={QR_PATH} fill="#18181b" />
+          <path d={QR_PATH} fill="#09090b" />
         </svg>
       </div>
 
@@ -657,8 +651,8 @@ function TicketBack() {
         <TicketField label="Seat" value={TICKET.seat} />
       </dl>
 
-      <p className="mt-4 border-zinc-200 border-t pt-3 text-[11px] text-zinc-500 leading-snug dark:border-zinc-800 dark:text-zinc-400">
-        Valid for one entry. Re-entry with wristband only.
+      <p className="mt-4 border-border border-t pt-3 text-[11px] text-muted-foreground leading-snug">
+        Valid for one archival session. Present pass on entry.
       </p>
     </div>
   );
@@ -675,8 +669,8 @@ function TicketField({
 }) {
   return (
     <div className={cn(wide && "col-span-2")}>
-      <dt className="text-[11px] text-zinc-500 dark:text-zinc-400">{label}</dt>
-      <dd className="font-medium text-sm">{value}</dd>
+      <dt className="text-[11px] text-muted-foreground">{label}</dt>
+      <dd className="font-medium text-sm text-foreground">{value}</dd>
     </div>
   );
 }
