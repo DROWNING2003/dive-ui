@@ -655,10 +655,70 @@ export function getLocalizedDocDescription(
   return fallback;
 }
 
-export function localizePageTree<T extends { children?: unknown[]; type?: string; url?: string; description?: unknown }>(
-  node: T,
-  locale: Locale,
-): T {
+const SIDEBAR_LABELS_ZH: Record<string, string> = {
+  // Root tabs
+  Guides: "指南",
+  Components: "基础组件",
+  Blocks: "复合区块",
+  AI: "AI 组件",
+  Web3: "Web3 组件",
+  // Guides
+  "Getting Started": "快速开始",
+  // Components
+  "Actions & Triggers": "操作与触发",
+  "Text & Numeric Inputs": "文本与数字输入",
+  "Pickers & Selection": "选择器与拾取",
+  "Form Structure": "表单结构",
+  "Overlays & Dialogs": "弹窗与浮层",
+  "Menus & Command": "菜单与命令",
+  Navigation: "导航",
+  "Data Display": "数据展示",
+  "Feedback & Status": "反馈与状态",
+  "Layout & Containers": "布局与容器",
+  // Blocks
+  "Tables, Trees & Filters": "表格、树与筛选",
+  "Calendars & Planning": "日历与排期",
+  "Code & Sandbox": "代码与沙盒",
+  "Media & Upload": "媒体与上传",
+  "Metrics & Domain Cards": "指标与业务卡片",
+  "Motion Surfaces & Overlays": "动效卡片与浮层",
+  "Status & Notifications": "状态与通知",
+  "Interactive Controls & Text": "微交互控件与文字",
+  // AI
+  "Conversations & Threads": "会话与线程",
+  "Messages & Streaming": "消息与流式输出",
+  "Prompt & Input": "提示词与输入",
+  "Reasoning & Planning": "思考与规划",
+  "Tools & Traces": "工具调用与追踪",
+  "Search & Citations": "检索与引用",
+  "Approval & Governance": "审批与治理",
+  "Multi-Agent & Jobs": "多智能体与任务",
+  "Code & Artifacts": "代码与画布产物",
+  Multimodal: "多模态交互",
+  "Reports & Structured UI": "报告与结构化视图",
+  // Web3
+  "Wallet & Identity": "钱包与身份",
+  "Tokens & Market": "代币与行情",
+  "Inputs & Swap": "输入与兑换",
+};
+
+const TAB_DESCRIPTIONS_ZH: Record<string, string> = {
+  "Setup, CLI registry, and MCP": "安装配置、CLI 注册表与 MCP 接入",
+  "Accessible UI components": "基于 Base UI 的无障碍基础原语",
+  "Composite product blocks": "面向业务场景的复合交互区块",
+  "Chat, reasoning, and agent UI": "对话、推理与智能体界面组件",
+  "Wallet, identity, tokens, and swap UI": "钱包连接、链上身份、代币与兑换界面",
+};
+
+export function localizePageTree<
+  T extends {
+    children?: unknown[];
+    type?: string;
+    name?: unknown;
+    url?: string;
+    description?: unknown;
+  },
+>(node: T, locale: Locale): T {
   const localizedChildren = Array.isArray(node.children)
     ? node.children.map((child) =>
         child && typeof child === "object"
@@ -667,17 +727,45 @@ export function localizePageTree<T extends { children?: unknown[]; type?: string
       )
     : undefined;
 
+  let nextName = node.name;
+  let nextDescription = node.description;
+
+  if (
+    locale === "zh" &&
+    (node.type === "folder" || node.type === "separator") &&
+    typeof node.name === "string"
+  ) {
+    nextName = SIDEBAR_LABELS_ZH[node.name] ?? node.name;
+  }
+
+  if (
+    locale === "zh" &&
+    node.type === "folder" &&
+    typeof node.description === "string"
+  ) {
+    nextDescription = TAB_DESCRIPTIONS_ZH[node.description] ?? node.description;
+  }
+
   if (node.type === "page" && typeof node.url === "string") {
     const leaf = node.url.split("/").filter(Boolean).at(-1);
     const localized = leaf ? COMPONENT_DESCRIPTIONS[leaf]?.[locale] : undefined;
     if (localized) {
-      return {
-        ...node,
-        description: localized,
-        ...(localizedChildren ? { children: localizedChildren } : {}),
-      };
+      nextDescription = localized;
     }
   }
 
-  return localizedChildren ? { ...node, children: localizedChildren } : node;
+  if (
+    nextName !== node.name ||
+    nextDescription !== node.description ||
+    localizedChildren
+  ) {
+    return {
+      ...node,
+      name: nextName,
+      description: nextDescription,
+      ...(localizedChildren ? { children: localizedChildren } : {}),
+    };
+  }
+
+  return node;
 }
