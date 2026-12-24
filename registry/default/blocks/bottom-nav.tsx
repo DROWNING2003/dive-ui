@@ -125,26 +125,31 @@ export function BottomNav({
     [currentId, indicatorOpacity, indicatorWidth, indicatorX, reduceMotion],
   );
 
+  const measureActiveRef = React.useRef(measureActive);
+  measureActiveRef.current = measureActive;
+
   // Sync indicator on selection, variant, or label mode changes.
   React.useLayoutEffect(() => {
     measureActive(false);
   }, [measureActive, variant, showLabels, items.length]);
 
-  // Keep indicator locked to exact DOM geometry on resize or label width transitions.
+  // Keep indicator locked to DOM geometry on actual container resize (never cancel tab-switch springs).
   React.useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
+    let initialFire = true;
     const ro = new ResizeObserver(() => {
+      if (initialFire) {
+        initialFire = false;
+        return;
+      }
       if (!scrubRef.current?.active) {
-        measureActive(true);
+        measureActiveRef.current(true);
       }
     });
     ro.observe(track);
-    for (const el of itemRefs.current.values()) {
-      ro.observe(el);
-    }
     return () => ro.disconnect();
-  }, [measureActive, items]);
+  }, [variant, showLabels, items.length]);
 
   // 1:1 horizontal pointer scrubbing across the bar (iOS Tab Bar feel).
   const itemAtClientX = (clientX: number): BottomNavItem | null => {
