@@ -133,23 +133,16 @@ export function BottomNav({
     measureActive(false);
   }, [measureActive, variant, showLabels, items.length]);
 
-  // Keep indicator locked to DOM geometry on actual container resize (never cancel tab-switch springs).
+  // Keep indicator locked on viewport resize without interrupting tab-switch springs.
   React.useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    let initialFire = true;
-    const ro = new ResizeObserver(() => {
-      if (initialFire) {
-        initialFire = false;
-        return;
-      }
+    const onResize = () => {
       if (!scrubRef.current?.active) {
         measureActiveRef.current(true);
       }
-    });
-    ro.observe(track);
-    return () => ro.disconnect();
-  }, [variant, showLabels, items.length]);
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   // 1:1 horizontal pointer scrubbing across the bar (iOS Tab Bar feel).
   const itemAtClientX = (clientX: number): BottomNavItem | null => {
@@ -297,7 +290,19 @@ export function BottomNav({
           {renderBadge(item.badge, active)}
         </span>
         {labelVisible ? (
-          <span className="truncate leading-none">{item.label}</span>
+          showLabels === "active" ? (
+            <motion.span
+              key={`${item.id}-active-label`}
+              initial={{ opacity: 0, filter: "blur(2px)" }}
+              animate={{ opacity: 1, filter: "blur(0px)" }}
+              transition={{ duration: 0.18, delay: 0.06, ease: [0.23, 1, 0.32, 1] }}
+              className="truncate leading-none"
+            >
+              {item.label}
+            </motion.span>
+          ) : (
+            <span className="truncate leading-none">{item.label}</span>
+          )
         ) : (
           <span className="sr-only">{item.label}</span>
         )}
