@@ -1,6 +1,6 @@
 ---
 title: Input
-description: Input component built on @base-ui/react and Tailwind CSS v4.
+description: Text input primitive built on Base UI Input with sizing, validation ring states, and unstyled composition mode.
 ---
 
 <ComponentPreview name="input" />
@@ -8,3 +8,43 @@ description: Input component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/input" />
+
+## Usage
+
+```tsx
+import { Input } from "@/components/ui/input";
+
+export function Example() {
+  return <Input placeholder="Enter your email..." type="email" />;
+}
+```
+
+## Sizing
+
+Adjust control height and padding with `size` (`sm`, `default`, `lg`):
+
+<ComponentPreview
+  name="input"
+  demo="input-sizing"
+  demoFile="src/components/docs/demos/input-showcase-demos.tsx"
+/>
+
+## States
+
+Supports native `aria-invalid`, `disabled`, and browser autofill styling via Tailwind v4 semantic tokens:
+
+<ComponentPreview
+  name="input"
+  demo="input-states"
+  demoFile="src/components/docs/demos/input-showcase-demos.tsx"
+/>
+
+## API Reference
+
+### Input
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "default" \| "lg" \| number` | `"default"` | Visual density preset (or native HTML `size` when passing a number). |
+| `unstyled` | `boolean` | `false` | Strips outer wrapper border/shadow for embedding inside composite inputs. |
+| `nativeInput` | `boolean` | `false` | Renders a plain `<input>` instead of `InputPrimitive` when needed. |

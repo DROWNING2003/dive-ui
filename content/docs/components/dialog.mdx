@@ -1,6 +1,6 @@
 ---
 title: Dialog
-description: Dialog component built on @base-ui/react and Tailwind CSS v4.
+description: Accessible modal dialog built on Base UI Dialog with blurred backdrop, mobile bottom-sheet behavior, nested dialog scaling, and built-in ScrollArea panel.
 ---
 
 <ComponentPreview name="dialog" />
@@ -8,3 +8,64 @@ description: Dialog component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/dialog" />
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogPanel,
+  DialogPopup,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+
+export function Example() {
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button variant="outline" />}>
+        Open Dialog
+      </DialogTrigger>
+      <DialogPopup>
+        <DialogHeader>
+          <DialogTitle>Confirm Action</DialogTitle>
+          <DialogDescription>
+            This dialog uses Base UI render composition without asChild.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogPanel>Dialog content goes here.</DialogPanel>
+        <DialogFooter>
+          <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
+          <Button>Confirm</Button>
+        </DialogFooter>
+      </DialogPopup>
+    </Dialog>
+  );
+}
+```
+
+## API Reference
+
+### DialogPopup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `showCloseButton` | `boolean` | `true` | Renders the top-right close button automatically. |
+| `bottomStickOnMobile` | `boolean` | `true` | Sticks to the bottom edge as a sheet on narrow mobile viewports. |
+
+### DialogFooter
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "bare"` | `"default"` | `"default"` adds a subtle top border and muted surface; `"bare"` keeps it flush. |
+
+### DialogPanel
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `scrollFade` | `boolean` | `true` | Wraps panel body in `@dive/scroll-area` with soft overflow fades. |

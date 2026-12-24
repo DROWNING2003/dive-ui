@@ -1,6 +1,6 @@
 ---
 title: Button
-description: Polymorphic button primitive built on Base UI useRender and class-variance-authority.
+description: Polymorphic button primitive built on Base UI useRender and class-variance-authority with 7 variants, 10 sizes, and built-in loading state.
 ---
 
 <ComponentPreview name="button" />
@@ -25,6 +25,43 @@ export function Example() {
 }
 ```
 
-## Polymorphic Composition
+## Variants
 
-`Button` uses `@base-ui/react/use-render` under the hood. Pass any React element to the `render` prop to render a link or custom element while merging classes, event handlers, and refs.
+`Button` supports seven semantic variants (`default`, `secondary`, `outline`, `ghost`, `link`, `destructive`, `destructive-outline`):
+
+<ComponentPreview
+  name="button"
+  demo="button-variants"
+  demoFile="src/components/docs/demos/button-showcase-demos.tsx"
+/>
+
+## Sizing
+
+Choose from `xs`, `sm`, `default`, `lg`, `xl` plus matching square icon sizes (`icon-xs`, `icon-sm`, `icon`, `icon-lg`, `icon-xl`):
+
+<ComponentPreview
+  name="button"
+  demo="button-sizing"
+  demoFile="src/components/docs/demos/button-showcase-demos.tsx"
+/>
+
+## States
+
+Pass `loading` to display a centered `@dive/spinner` while preserving button width and locking interaction:
+
+<ComponentPreview
+  name="button"
+  demo="button-states"
+  demoFile="src/components/docs/demos/button-showcase-demos.tsx"
+/>
+
+## API Reference
+
+### Button
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "link" \| "destructive" \| "destructive-outline"` | `"default"` | Visual style of the button. |
+| `size` | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg" \| "icon-xl"` | `"default"` | Height, padding, and icon sizing. |
+| `loading` | `boolean` | `false` | Disables the button and overlays an inline spinner. |
+| `render` | `ReactElement` | — | Base UI `useRender` prop to compose links or custom elements without `asChild`. |

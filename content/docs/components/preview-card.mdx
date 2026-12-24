@@ -1,6 +1,6 @@
 ---
 title: Preview Card
-description: Preview Card component built on @base-ui/react and Tailwind CSS v4.
+description: Hover-triggered preview popover built on Base UI PreviewCard with placement, sizing, and optional arrow support.
 ---
 
 <ComponentPreview name="preview-card" />
@@ -8,3 +8,72 @@ description: Preview Card component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/preview-card" />
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+import {
+  PreviewCard,
+  PreviewCardPopup,
+  PreviewCardTrigger,
+} from "@/components/ui/preview-card";
+
+export function Example() {
+  return (
+    <PreviewCard>
+      <PreviewCardTrigger render={<Button variant="ghost" />}>
+        dive-ui.top
+      </PreviewCardTrigger>
+      <PreviewCardPopup showArrow>
+        <div className="space-y-1">
+          <h4 className="text-sm font-medium">Dive UI</h4>
+          <p className="text-xs text-muted-foreground">
+            Base UI-only React component registry with Tailwind CSS v4 tokens.
+          </p>
+        </div>
+      </PreviewCardPopup>
+    </PreviewCard>
+  );
+}
+```
+
+## Placement
+
+Pass `side` (`"top" | "right" | "bottom" | "left"`), `align`, `sideOffset`, and `alignOffset` directly to `PreviewCardPopup`:
+
+<ComponentPreview
+  name="preview-card"
+  demo="preview-card-sides"
+  demoFile="src/components/docs/demos/preview-card-sides-demo.tsx"
+/>
+
+## Sizing & Arrow
+
+Use `size` (`"sm" | "default" | "lg"`) and `showArrow` to adapt the card density and pointer:
+
+<ComponentPreview
+  name="preview-card"
+  demo="preview-card-sizing"
+  demoFile="src/components/docs/demos/preview-card-sizing-demo.tsx"
+/>
+
+## API Reference
+
+### PreviewCardPopup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | Preferred side relative to the trigger. |
+| `align` | `"start" \| "center" \| "end"` | `"center"` | Alignment along the chosen side. |
+| `sideOffset` | `number` | `6` | Distance in pixels from the trigger. |
+| `alignOffset` | `number` | — | Fine offset along the alignment axis. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Card width and padding preset. |
+| `showArrow` | `boolean` | `false` | Renders a directional `PreviewCardPrimitive.Arrow`. |
+| `anchor` | `Element \| RefObject` | — | Optional custom positioning anchor. |
+
+### Aliases
+
+- `HoverCard` → `PreviewCard`
+- `HoverCardTrigger` → `PreviewCardTrigger`
+- `HoverCardContent` → `PreviewCardPopup`

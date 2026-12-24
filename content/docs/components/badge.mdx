@@ -1,6 +1,6 @@
 ---
 title: Badge
-description: Badge component built on @base-ui/react and Tailwind CSS v4.
+description: Polymorphic status and metadata badge built on Base UI useRender with semantic color variants and three sizes.
 ---
 
 <ComponentPreview name="badge" />
@@ -8,3 +8,43 @@ description: Badge component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/badge" />
+
+## Usage
+
+```tsx
+import { Badge } from "@/components/ui/badge";
+
+export function Example() {
+  return <Badge variant="outline">Base UI</Badge>;
+}
+```
+
+## Variants
+
+Eight semantic variants (`default`, `secondary`, `outline`, `info`, `success`, `warning`, `error`, `destructive`):
+
+<ComponentPreview
+  name="badge"
+  demo="badge-variants"
+  demoFile="src/components/docs/demos/badge-showcase-demos.tsx"
+/>
+
+## Sizing
+
+Available in `sm`, `default`, and `lg`:
+
+<ComponentPreview
+  name="badge"
+  demo="badge-sizing"
+  demoFile="src/components/docs/demos/badge-showcase-demos.tsx"
+/>
+
+## API Reference
+
+### Badge
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "secondary" \| "outline" \| "info" \| "success" \| "warning" \| "error" \| "destructive"` | `"default"` | Semantic surface and text tone. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Height and font scale. |
+| `render` | `ReactElement` | — | Base UI `useRender` prop to render interactive `<button>` or `<a>` badges. |

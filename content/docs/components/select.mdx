@@ -1,6 +1,6 @@
 ---
 title: Select
-description: Select component built on @base-ui/react and Tailwind CSS v4.
+description: Keyboard-accessible select dropdown built on Base UI Select with sizing, grouping, scroll arrows, and collision-aware positioning.
 ---
 
 <ComponentPreview name="select" />
@@ -8,3 +8,45 @@ description: Select component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/select" />
+
+## Usage
+
+```tsx
+import {
+  Select,
+  SelectItem,
+  SelectPopup,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+export function Example() {
+  return (
+    <Select defaultValue="sonnet">
+      <SelectTrigger className="w-48">
+        <SelectValue placeholder="Choose model" />
+      </SelectTrigger>
+      <SelectPopup>
+        <SelectItem value="sonnet">Claude Sonnet 4</SelectItem>
+        <SelectItem value="gpt5">GPT-5</SelectItem>
+        <SelectItem value="gemini">Gemini 2.5 Pro</SelectItem>
+      </SelectPopup>
+    </Select>
+  );
+}
+```
+
+## API Reference
+
+### SelectTrigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Trigger height and padding density. |
+
+### SelectPopup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `alignItemWithTrigger` | `boolean` | `true` | Aligns the active item directly over the trigger (macOS native feel). |
+| `sideOffset` | `number` | `4` | Distance in pixels when not item-aligned. |

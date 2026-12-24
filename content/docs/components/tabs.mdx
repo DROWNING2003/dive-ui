@@ -1,6 +1,6 @@
 ---
 title: Tabs
-description: Tabs component built on @base-ui/react and Tailwind CSS v4.
+description: Animated tabs primitive built on Base UI Tabs with sliding indicator, segmented and underline variants, and horizontal or vertical orientation.
 ---
 
 <ComponentPreview name="tabs" />
@@ -8,3 +8,46 @@ description: Tabs component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/tabs" />
+
+## Usage
+
+```tsx
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
+
+export function Example() {
+  return (
+    <Tabs defaultValue="account">
+      <TabsList>
+        <TabsTab value="account">Account</TabsTab>
+        <TabsTab value="security">Security</TabsTab>
+      </TabsList>
+      <TabsPanel value="account">Account settings</TabsPanel>
+      <TabsPanel value="security">Security settings</TabsPanel>
+    </Tabs>
+  );
+}
+```
+
+## Variants
+
+Switch between the default segmented pill indicator and the minimal `underline` variant:
+
+<ComponentPreview
+  name="tabs"
+  demo="tabs-variants"
+  demoFile="src/components/docs/demos/tabs-showcase-demos.tsx"
+/>
+
+## API Reference
+
+### TabsList
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "underline" \| "line"` | `"default"` | Visual style of the active tab indicator. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Size propagated to child `TabsTab` items. |
+
+### Aliases
+
+- `TabsTrigger` → `TabsTab`
+- `TabsContent` → `TabsPanel`

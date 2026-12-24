@@ -1,6 +1,6 @@
 ---
 title: Popover
-description: Popover component built on @base-ui/react and Tailwind CSS v4.
+description: Floating popover built on Base UI Popover with Portal, Positioner, smooth enter/exit transitions, and compact tooltipStyle mode.
 ---
 
 <ComponentPreview name="popover" />
@@ -8,3 +8,52 @@ description: Popover component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/popover" />
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+import {
+  Popover,
+  PopoverDescription,
+  PopoverPopup,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+
+export function Example() {
+  return (
+    <Popover>
+      <PopoverTrigger render={<Button variant="outline" />}>
+        Open Popover
+      </PopoverTrigger>
+      <PopoverPopup className="w-64">
+        <PopoverTitle>Workspace</PopoverTitle>
+        <PopoverDescription>Manage quick settings in place.</PopoverDescription>
+      </PopoverPopup>
+    </Popover>
+  );
+}
+```
+
+## Placement
+
+Pass `side`, `align`, `sideOffset`, and `alignOffset` directly to `PopoverPopup`:
+
+<ComponentPreview
+  name="popover"
+  demo="popover-sides"
+  demoFile="src/components/docs/demos/popover-showcase-demos.tsx"
+/>
+
+## API Reference
+
+### PopoverPopup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | Preferred placement side. |
+| `align` | `"start" \| "center" \| "end"` | `"center"` | Alignment along the chosen side. |
+| `sideOffset` | `number` | `4` | Distance in pixels from the trigger. |
+| `alignOffset` | `number` | `0` | Fine offset along the alignment axis. |
+| `tooltipStyle` | `boolean` | `false` | Uses compact tooltip padding and typography. |

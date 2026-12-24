@@ -1,6 +1,6 @@
 ---
 title: Tooltip
-description: Tooltip component built on @base-ui/react and Tailwind CSS v4.
+description: Delay-managed floating tooltip built on Base UI Tooltip with shared provider timing and collision-aware placement.
 ---
 
 <ComponentPreview name="tooltip" />
@@ -8,3 +8,49 @@ description: Tooltip component built on @base-ui/react and Tailwind CSS v4.
 ## Installation
 
 <InstallCommand name="@dive/tooltip" />
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+
+export function Example() {
+  return (
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger render={<Button variant="outline" />}>
+          Hover me
+        </TooltipTrigger>
+        <TooltipPopup>Quick keyboard shortcut: ⌘K</TooltipPopup>
+      </Tooltip>
+    </TooltipProvider>
+  );
+}
+```
+
+## Placement
+
+Pass `side`, `align`, `sideOffset`, and `alignOffset` to `TooltipPopup`:
+
+<ComponentPreview
+  name="tooltip"
+  demo="tooltip-sides"
+  demoFile="src/components/docs/demos/tooltip-showcase-demos.tsx"
+/>
+
+## API Reference
+
+### TooltipPopup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `side` | `"top" \| "right" \| "bottom" \| "left"` | `"top"` | Preferred side relative to the trigger. |
+| `align` | `"start" \| "center" \| "end"` | `"center"` | Alignment along the chosen side. |
+| `sideOffset` | `number` | `4` | Distance in pixels from the trigger. |
+| `alignOffset` | `number` | — | Fine offset along the alignment axis. |

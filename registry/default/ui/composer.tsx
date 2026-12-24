@@ -385,7 +385,7 @@ export function ComposerItem({
     "data-slot": "composer-item",
     disabled,
     className: cn(
-      "flex min-h-8 w-full cursor-default select-none items-center gap-2 rounded-sm px-2 py-1 text-start text-base outline-none data-disabled:pointer-events-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-64 sm:min-h-7 sm:text-sm",
+      "flex min-h-7 w-full cursor-default select-none items-center gap-2 rounded-sm px-2 py-1 text-start text-sm outline-none data-disabled:pointer-events-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-64",
       className,
     ),
   };
