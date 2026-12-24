@@ -1,6 +1,6 @@
 "use client";
 
-import { faker } from "@faker-js/faker";
+import { useState } from "react";
 import type { DragEndEvent } from "@/registry/default/blocks/list";
 import {
   ListGroup,
@@ -9,66 +9,32 @@ import {
   ListItems,
   ListProvider,
 } from "@/registry/default/blocks/list";
-import { useState } from "react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/registry/default/ui/avatar";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/registry/default/ui/avatar";
+import { DIVE_FEATURES, DIVE_STATUSES } from "../dive-roadmap-data";
 
-const capitalize = (str: string) => str.charAt(0).toUpperCase() + str.slice(1);
-
-const statuses = [
-  { id: faker.string.uuid(), name: "Planned", color: "#6B7280" },
-  { id: faker.string.uuid(), name: "In Progress", color: "#F59E0B" },
-  { id: faker.string.uuid(), name: "Done", color: "#10B981" },
-];
-
-const users = Array.from({ length: 4 })
-  .fill(null)
-  .map(() => ({
-    id: faker.string.uuid(),
-    name: faker.person.fullName(),
-    image: "/brand/dive-helmet-dark.png",
-  }));
-
-const exampleFeatures = Array.from({ length: 20 })
-  .fill(null)
-  .map(() => ({
-    id: faker.string.uuid(),
-    name: capitalize(faker.company.buzzPhrase()),
-    startAt: faker.date.recent({ days: 180 }),
-    endAt: faker.date.soon({ days: 180 }),
-    status: faker.helpers.arrayElement(statuses),
-    owner: faker.helpers.arrayElement(users),
-  }));
-
-const Example = () => {
-  const [features, setFeatures] = useState(exampleFeatures);
+export default function ListDemo() {
+  const [features, setFeatures] = useState(DIVE_FEATURES);
 
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
+    if (!over) return;
+    const status = DIVE_STATUSES.find((item) => item.name === over.id);
+    if (!status) return;
 
-    if (!over) {
-      return;
-    }
-
-    const status = statuses.find((status) => status.name === over.id);
-
-    if (!status) {
-      return;
-    }
-
-    setFeatures(
-      features.map((feature) => {
-        if (feature.id === active.id) {
-          return { ...feature, status };
-        }
-
-        return feature;
-      })
+    setFeatures((prev) =>
+      prev.map((feature) =>
+        feature.id === active.id ? { ...feature, status } : feature,
+      ),
     );
   };
 
   return (
     <ListProvider onDragEnd={handleDragEnd}>
-      {statuses.map((status) => (
+      {DIVE_STATUSES.map((status) => (
         <ListGroup id={status.name} key={status.name}>
           <ListHeader color={status.color} name={status.name} />
           <ListItems>
@@ -83,20 +49,22 @@ const Example = () => {
                   parent={feature.status.name}
                 >
                   <div
-                    className="h-2 w-2 shrink-0 rounded-full"
+                    className="size-2 shrink-0 rounded-full"
                     style={{ backgroundColor: feature.status.color }}
                   />
-                  <p className="m-0 flex-1 font-medium text-sm">
+                  <p className="m-0 flex-1 text-xs font-medium text-foreground">
                     {feature.name}
                   </p>
-                  {feature.owner && (
-                    <Avatar className="h-4 w-4 shrink-0">
-                      <AvatarImage src={feature.owner.image} />
-                      <AvatarFallback>
-                        {feature.owner.name?.slice(0, 2)}
-                      </AvatarFallback>
-                    </Avatar>
-                  )}
+                  <Avatar className="size-4 shrink-0 bg-zinc-900 dark:bg-muted">
+                    <AvatarImage
+                      alt={feature.owner.name}
+                      className="object-contain p-0.5"
+                      src={feature.owner.image}
+                    />
+                    <AvatarFallback>
+                      {feature.owner.name.slice(0, 2)}
+                    </AvatarFallback>
+                  </Avatar>
                 </ListItem>
               ))}
           </ListItems>
@@ -104,6 +72,4 @@ const Example = () => {
       ))}
     </ListProvider>
   );
-};
-
-export default Example;
+}

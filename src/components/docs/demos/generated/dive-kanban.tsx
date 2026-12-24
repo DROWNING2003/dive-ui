@@ -1,6 +1,6 @@
 "use client";
 
-import { faker } from "@faker-js/faker";
+import { useState } from "react";
 import {
   KanbanBoard,
   KanbanCard,
@@ -8,49 +8,31 @@ import {
   KanbanHeader,
   KanbanProvider,
 } from "@/registry/default/blocks/dive-kanban";
-import { useState } from "react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/registry/default/ui/avatar";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/registry/default/ui/avatar";
+import { DIVE_FEATURES, DIVE_STATUSES } from "../dive-roadmap-data";
 
-const capitalize = (str: string) => str.charAt(0).toUpperCase() + str.slice(1);
+const columns = [...DIVE_STATUSES];
 
-const columns = [
-  { id: faker.string.uuid(), name: "Planned", color: "#6B7280" },
-  { id: faker.string.uuid(), name: "In Progress", color: "#F59E0B" },
-  { id: faker.string.uuid(), name: "Done", color: "#10B981" },
-];
-
-const users = Array.from({ length: 4 })
-  .fill(null)
-  .map(() => ({
-    id: faker.string.uuid(),
-    name: faker.person.fullName(),
-    image: "/brand/dive-helmet-dark.png",
-  }));
-
-const exampleFeatures = Array.from({ length: 20 })
-  .fill(null)
-  .map(() => ({
-    id: faker.string.uuid(),
-    name: capitalize(faker.company.buzzPhrase()),
-    startAt: faker.date.recent({ days: 180 }),
-    endAt: faker.date.soon({ days: 180 }),
-    column: faker.helpers.arrayElement(columns).id,
-    owner: faker.helpers.arrayElement(users),
-  }));
-
-const dateFormatter = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-});
+const initialFeatures = DIVE_FEATURES.map((f) => ({
+  id: f.id,
+  name: f.name,
+  startAt: f.startAt,
+  endAt: f.endAt,
+  column: f.status.id,
+  owner: f.owner,
+}));
 
 const shortDateFormatter = new Intl.DateTimeFormat("en-US", {
   month: "short",
   day: "numeric",
 });
 
-const Example = () => {
-  const [features, setFeatures] = useState(exampleFeatures);
+export default function DiveKanbanDemo() {
+  const [features, setFeatures] = useState(initialFeatures);
 
   return (
     <KanbanProvider
@@ -63,7 +45,7 @@ const Example = () => {
           <KanbanHeader>
             <div className="flex items-center gap-2">
               <div
-                className="h-2 w-2 rounded-full"
+                className="size-2 rounded-full"
                 style={{ backgroundColor: column.color }}
               />
               <span>{column.name}</span>
@@ -78,23 +60,22 @@ const Example = () => {
                 name={feature.name}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex flex-col gap-1">
-                    <p className="m-0 flex-1 font-medium text-sm">
-                      {feature.name}
-                    </p>
-                  </div>
-                  {feature.owner && (
-                    <Avatar className="h-4 w-4 shrink-0">
-                      <AvatarImage src={feature.owner.image} />
-                      <AvatarFallback>
-                        {feature.owner.name?.slice(0, 2)}
-                      </AvatarFallback>
-                    </Avatar>
-                  )}
+                  <p className="m-0 flex-1 text-xs font-medium text-foreground">
+                    {feature.name}
+                  </p>
+                  <Avatar className="size-4 shrink-0 bg-zinc-900 dark:bg-muted">
+                    <AvatarImage
+                      alt={feature.owner.name}
+                      className="object-contain p-0.5"
+                      src={feature.owner.image}
+                    />
+                    <AvatarFallback>
+                      {feature.owner.name.slice(0, 2)}
+                    </AvatarFallback>
+                  </Avatar>
                 </div>
-                <p className="m-0 text-muted-foreground text-xs">
-                  {shortDateFormatter.format(feature.startAt)} -{" "}
-                  {dateFormatter.format(feature.endAt)}
+                <p className="m-0 font-mono text-[11px] text-muted-foreground">
+                  {`${shortDateFormatter.format(feature.startAt)} – ${shortDateFormatter.format(feature.endAt)}`}
                 </p>
               </KanbanCard>
             )}
@@ -103,6 +84,4 @@ const Example = () => {
       )}
     </KanbanProvider>
   );
-};
-
-export default Example;
+}

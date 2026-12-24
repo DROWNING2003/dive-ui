@@ -1,6 +1,5 @@
 "use client";
 
-import { faker } from "@faker-js/faker";
 import {
   GanttCreateMarkerTrigger,
   GanttFeatureItem,
@@ -26,80 +25,10 @@ import {
   ContextMenuTrigger,
 } from "@/registry/default/ui/context-menu";
 
-const capitalize = (str: string) => str.charAt(0).toUpperCase() + str.slice(1);
+import { DIVE_FEATURES, DIVE_MARKERS } from "../dive-roadmap-data";
 
-const statuses = [
-  { id: faker.string.uuid(), name: "Planned", color: "#6B7280" },
-  { id: faker.string.uuid(), name: "In Progress", color: "#F59E0B" },
-  { id: faker.string.uuid(), name: "Done", color: "#10B981" },
-];
-
-const users = Array.from({ length: 4 })
-  .fill(null)
-  .map(() => ({
-    id: faker.string.uuid(),
-    name: faker.person.fullName(),
-    image: "/brand/dive-helmet-dark.png",
-  }));
-
-const exampleGroups = Array.from({ length: 6 })
-  .fill(null)
-  .map(() => ({
-    id: faker.string.uuid(),
-    name: capitalize(faker.company.buzzPhrase()),
-  }));
-
-const exampleProducts = Array.from({ length: 4 })
-  .fill(null)
-  .map(() => ({
-    id: faker.string.uuid(),
-    name: capitalize(faker.company.buzzPhrase()),
-  }));
-
-const exampleInitiatives = Array.from({ length: 2 })
-  .fill(null)
-  .map(() => ({
-    id: faker.string.uuid(),
-    name: capitalize(faker.company.buzzPhrase()),
-  }));
-
-const exampleReleases = Array.from({ length: 3 })
-  .fill(null)
-  .map(() => ({
-    id: faker.string.uuid(),
-    name: capitalize(faker.company.buzzPhrase()),
-  }));
-
-const exampleFeatures = Array.from({ length: 20 })
-  .fill(null)
-  .map(() => ({
-    id: faker.string.uuid(),
-    name: capitalize(faker.company.buzzPhrase()),
-    startAt: faker.date.recent({ days: 180 }),
-    endAt: faker.date.soon({ days: 180 }),
-    status: faker.helpers.arrayElement(statuses),
-    owner: faker.helpers.arrayElement(users),
-    group: faker.helpers.arrayElement(exampleGroups),
-    product: faker.helpers.arrayElement(exampleProducts),
-    initiative: faker.helpers.arrayElement(exampleInitiatives),
-    release: faker.helpers.arrayElement(exampleReleases),
-  }));
-
-const exampleMarkers = Array.from({ length: 6 })
-  .fill(null)
-  .map(() => ({
-    id: faker.string.uuid(),
-    date: faker.date.recent({ days: 180 }),
-    label: capitalize(faker.company.buzzPhrase()),
-    className: faker.helpers.arrayElement([
-      "bg-blue-100 text-blue-900",
-      "bg-green-100 text-green-900",
-      "bg-purple-100 text-purple-900",
-      "bg-red-100 text-red-900",
-      "bg-orange-100 text-orange-900",
-      "bg-teal-100 text-teal-900",
-    ]),
-  }));
+const exampleFeatures = DIVE_FEATURES;
+const exampleMarkers = DIVE_MARKERS;
 
 const Example = () => {
   const [features, setFeatures] = useState(exampleFeatures);

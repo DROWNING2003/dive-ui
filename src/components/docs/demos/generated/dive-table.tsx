@@ -1,11 +1,6 @@
 "use client";
 
-import { faker } from "@faker-js/faker";
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@/registry/default/ui/avatar";
+import { ChevronRightIcon } from "lucide-react";
 import type { DiveColumnDef as ColumnDef } from "@/registry/default/blocks/dive-table";
 import {
   TableBody,
@@ -17,77 +12,25 @@ import {
   TableProvider,
   TableRow,
 } from "@/registry/default/blocks/dive-table";
-import { ChevronRightIcon } from "lucide-react";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/registry/default/ui/avatar";
+import { DIVE_FEATURES } from "../dive-roadmap-data";
 
-const capitalize = (str: string) => str.charAt(0).toUpperCase() + str.slice(1);
+type FeatureRow = (typeof DIVE_FEATURES)[number];
 
-const statuses = [
-  { id: faker.string.uuid(), name: "Planned", color: "#6B7280" },
-  { id: faker.string.uuid(), name: "In Progress", color: "#F59E0B" },
-  { id: faker.string.uuid(), name: "Done", color: "#10B981" },
-];
-
-const users = Array.from({ length: 4 })
-  .fill(null)
-  .map(() => ({
-    id: faker.string.uuid(),
-    name: faker.person.fullName(),
-    image: "/brand/dive-helmet-dark.png",
-  }));
-
-const exampleGroups = Array.from({ length: 6 })
-  .fill(null)
-  .map(() => ({
-    id: faker.string.uuid(),
-    name: capitalize(faker.company.buzzPhrase()),
-  }));
-
-const exampleProducts = Array.from({ length: 4 })
-  .fill(null)
-  .map(() => ({
-    id: faker.string.uuid(),
-    name: capitalize(faker.company.buzzPhrase()),
-  }));
-
-const exampleInitiatives = Array.from({ length: 2 })
-  .fill(null)
-  .map(() => ({
-    id: faker.string.uuid(),
-    name: capitalize(faker.company.buzzPhrase()),
-  }));
-
-const exampleReleases = Array.from({ length: 3 })
-  .fill(null)
-  .map(() => ({
-    id: faker.string.uuid(),
-    name: capitalize(faker.company.buzzPhrase()),
-  }));
-
-const exampleFeatures = Array.from({ length: 20 })
-  .fill(null)
-  .map(() => ({
-    id: faker.string.uuid(),
-    name: capitalize(faker.company.buzzPhrase()),
-    startAt: faker.date.recent({ days: 180 }),
-    endAt: faker.date.soon({ days: 180 }),
-    status: faker.helpers.arrayElement(statuses),
-    owner: faker.helpers.arrayElement(users),
-    group: faker.helpers.arrayElement(exampleGroups),
-    product: faker.helpers.arrayElement(exampleProducts),
-    initiative: faker.helpers.arrayElement(exampleInitiatives),
-    release: faker.helpers.arrayElement(exampleReleases),
-  }));
-
-const Example = () => {
-  const columns: ColumnDef<(typeof exampleFeatures)[number]>[] = [
+export default function DiveTableDemo() {
+  const columns: ColumnDef<FeatureRow>[] = [
     {
       accessorKey: "name",
       header: ({ column }) => (
-        <TableColumnHeader column={column} title="Name" />
+        <TableColumnHeader column={column} title="Feature" />
       ),
       cell: ({ row }) => (
-        <div className="flex items-center gap-2">
-          <div className="relative">
+        <div className="flex items-center gap-2.5">
+          <div className="relative shrink-0">
             <Avatar className="size-6 bg-zinc-900 dark:bg-muted">
               <AvatarImage
                 alt={row.original.owner.name}
@@ -95,19 +38,21 @@ const Example = () => {
                 src={row.original.owner.image}
               />
               <AvatarFallback>
-                {row.original.owner.name?.slice(0, 2)}
+                {row.original.owner.name.slice(0, 2)}
               </AvatarFallback>
             </Avatar>
             <div
-              className="absolute right-0 bottom-0 h-2 w-2 rounded-full ring-2 ring-background"
+              className="absolute right-0 bottom-0 size-2 rounded-full ring-2 ring-background"
               style={{
                 backgroundColor: row.original.status.color,
               }}
             />
           </div>
-          <div>
-            <span className="font-medium">{row.original.name}</span>
-            <div className="flex items-center gap-1 text-muted-foreground text-xs">
+          <div className="min-w-0">
+            <span className="font-medium text-foreground">
+              {row.original.name}
+            </span>
+            <div className="flex items-center gap-1 text-xs text-muted-foreground">
               <span>{row.original.product.name}</span>
               <ChevronRightIcon size={12} />
               <span>{row.original.group.name}</span>
@@ -119,7 +64,7 @@ const Example = () => {
     {
       accessorKey: "startAt",
       header: ({ column }) => (
-        <TableColumnHeader column={column} title="Start At" />
+        <TableColumnHeader column={column} title="Start" />
       ),
       cell: ({ row }) =>
         new Intl.DateTimeFormat("en-US", {
@@ -129,7 +74,7 @@ const Example = () => {
     {
       accessorKey: "endAt",
       header: ({ column }) => (
-        <TableColumnHeader column={column} title="End At" />
+        <TableColumnHeader column={column} title="Target" />
       ),
       cell: ({ row }) =>
         new Intl.DateTimeFormat("en-US", {
@@ -142,12 +87,16 @@ const Example = () => {
       header: ({ column }) => (
         <TableColumnHeader column={column} title="Release" />
       ),
-      cell: ({ row }) => row.original.release.name,
+      cell: ({ row }) => (
+        <span className="font-mono text-xs text-muted-foreground">
+          {row.original.release.name}
+        </span>
+      ),
     },
   ];
 
   return (
-    <TableProvider columns={columns} data={exampleFeatures}>
+    <TableProvider columns={columns} data={DIVE_FEATURES}>
       <TableHeader>
         {({ headerGroup }) => (
           <TableHeaderGroup headerGroup={headerGroup} key={headerGroup.id}>
@@ -164,6 +113,4 @@ const Example = () => {
       </TableBody>
     </TableProvider>
   );
-};
-
-export default Example;
+}
