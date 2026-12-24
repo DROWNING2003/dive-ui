@@ -903,203 +903,123 @@ const NAV_BUTTON =
   "flex size-8 shrink-0 items-center justify-center rounded-full border border-zinc-200 text-zinc-600 transition-colors duration-150 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 active:translate-y-px dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100";
 
 // ---------------------------------------------------------------------------
-// Demo artwork: flat zinc compositions with one accent, drawn inline so the
-// component ships with no image files.
+// Default cards: Dive UI 35mm monochrome underwater archival plates.
 // ---------------------------------------------------------------------------
 
-const BG = "fill-zinc-100 dark:fill-zinc-800";
-const MID = "fill-zinc-300 dark:fill-zinc-700";
-const INK = "fill-zinc-800 dark:fill-zinc-300";
-const ACCENT = { fill: "var(--deck-accent)" };
-
-function Art({ children, dark }: { children: ReactNode; dark?: boolean }) {
+function PlateImage({ src, alt }: { src: string; alt: string }) {
   return (
-    <svg
-      aria-hidden="true"
-      className="absolute inset-0 size-full"
-      preserveAspectRatio="xMidYMid slice"
-      viewBox="0 0 320 320"
-    >
-      <rect
-        className={dark ? "fill-zinc-900 dark:fill-zinc-950" : BG}
-        height="320"
-        width="320"
+    <div className="relative size-full bg-zinc-950">
+      {/* biome-ignore lint/performance/noImgElement: local static plate preview */}
+      <img
+        alt={alt}
+        className="pointer-events-none size-full object-cover select-none"
+        draggable={false}
+        src={src}
       />
-      {children}
-    </svg>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10"
+      />
+    </div>
   );
 }
 
-const STRIPES = [0, 1, 2, 3, 4, 5, 6];
-
-function LowSunArt() {
+function EmblemPlate() {
   return (
-    <Art>
-      <circle cx="160" cy="176" r="72" style={ACCENT} />
-      <rect className={MID} height="144" width="320" y="176" />
-      {STRIPES.map((i) => (
-        <rect
-          height={4 - i * 0.4}
-          key={i}
-          style={ACCENT}
-          width={120 - i * 14}
-          x={100 + i * 7}
-          y={190 + i * 14}
-        />
-      ))}
-    </Art>
-  );
-}
-
-function RidgeArt() {
-  return (
-    <Art>
-      <circle cx="232" cy="108" r="22" style={ACCENT} />
-      <polygon
-        className={MID}
-        points="0,200 64,132 112,172 176,96 248,164 320,120 320,320 0,320"
+    <div className="relative flex size-full items-center justify-center bg-zinc-950">
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 size-full"
+        viewBox="0 0 320 320"
+      >
+        {[48, 84, 120, 156].map((r) => (
+          <circle
+            className="fill-none stroke-white/10"
+            cx="160"
+            cy="160"
+            key={r}
+            r={r}
+            strokeWidth="1"
+          />
+        ))}
+      </svg>
+      {/* biome-ignore lint/performance/noImgElement: static Dive emblem */}
+      <img
+        alt="Dive UI emblem"
+        className="pointer-events-none relative size-24 object-contain opacity-95 select-none"
+        draggable={false}
+        src="/brand/dive-helmet-dark.png"
       />
-      <polygon
-        className={INK}
-        points="0,240 88,176 148,220 224,160 320,236 320,320 0,320"
-      />
-    </Art>
-  );
-}
-
-const RINGS = [24, 48, 72, 96, 120, 144, 168, 192];
-
-function TideArt() {
-  return (
-    <Art>
-      {RINGS.map((r) => (
-        <circle
-          className="fill-none stroke-zinc-300 dark:stroke-zinc-700"
-          cx="132"
-          cy="188"
-          key={r}
-          r={r}
-          strokeWidth="2"
-        />
-      ))}
-      <circle cx="132" cy="188" r="14" style={ACCENT} />
-      <circle className={INK} cx="244" cy="104" r="6" />
-    </Art>
-  );
-}
-
-const WINDOWS = Array.from({ length: 30 }, (_, i) => i);
-const LIT = new Set([7, 16, 23]);
-
-function NightArt() {
-  return (
-    <Art dark>
-      {WINDOWS.map((i) => (
-        <rect
-          className={
-            LIT.has(i) ? undefined : "fill-zinc-700 dark:fill-zinc-800"
-          }
-          height="30"
-          key={i}
-          rx="2"
-          style={LIT.has(i) ? ACCENT : undefined}
-          width="30"
-          x={52 + (i % 5) * 46}
-          y={52 + Math.floor(i / 5) * 40}
-        />
-      ))}
-    </Art>
-  );
-}
-
-function SaltArt() {
-  return (
-    <Art>
-      <circle cx="96" cy="108" r="14" style={ACCENT} />
-      <rect
-        className="fill-zinc-200 dark:fill-zinc-700"
-        height="148"
-        width="320"
-        y="172"
-      />
-      <polygon
-        className="fill-zinc-300 dark:fill-zinc-600"
-        points="214,172 40,196 40,200 218,173"
-      />
-      <rect className={INK} height="56" width="4" x="212" y="116" />
-    </Art>
+    </div>
   );
 }
 
 const DEFAULT_CARDS: DeckCard[] = [
   {
-    id: "low-sun",
-    title: "Low Sun",
-    subtitle: "Print 01 · Risograph",
-    art: <LowSunArt />,
+    id: "abyssal-still",
+    title: "Abyssal Still",
+    subtitle: "Plate 01 · 35mm Monochrome",
+    art: (
+      <PlateImage
+        alt="Submerged classical sculpture in monochrome water"
+        src="/brand/dive-hero-still.jpg"
+      />
+    ),
     description:
-      "The last ten minutes of light over open water, pulled in two passes on warm cream stock.",
+      "Submerged classical form suspended in deep water. High-contrast silver-gelatin study calibrating Dive UI's dark surface.",
     specs: [
-      { label: "Size", value: "A3" },
-      { label: "Paper", value: "Cream 120g" },
-      { label: "Edition", value: "of 50" },
+      { label: "Depth", value: "42m" },
+      { label: "Stock", value: "Tri-X 400" },
+      { label: "Surface", value: "Dark" },
     ],
-    price: "$48",
   },
   {
-    id: "ridge-line",
-    title: "Ridge Line",
-    subtitle: "Print 02 · Screen print",
-    art: <RidgeArt />,
+    id: "rising-plume",
+    title: "Rising Plume",
+    subtitle: "Plate 02 · Caustic Study",
+    art: (
+      <PlateImage
+        alt="Rising air bubbles in monochrome water"
+        src="/brand/dive-plume-still.jpg"
+      />
+    ),
     description:
-      "Two ranges, one sun. Hand-pulled in three layers, with a slight misregister on purpose.",
+      "Air bubbles ascending toward the refraction plane. Fine analog grain with quiet vertical rhythm.",
     specs: [
-      { label: "Size", value: "50 × 70" },
-      { label: "Paper", value: "Natural 300g" },
-      { label: "Edition", value: "of 30" },
+      { label: "Depth", value: "18m" },
+      { label: "Stock", value: "HP5 Plus" },
+      { label: "Surface", value: "Mid" },
     ],
-    price: "$72",
   },
   {
-    id: "tide-pools",
-    title: "Tide Pools",
-    subtitle: "Print 03 · Risograph",
-    art: <TideArt />,
+    id: "surface-light",
+    title: "Surface Light",
+    subtitle: "Plate 03 · Daylight Frame",
+    art: (
+      <PlateImage
+        alt="Daylight underwater sculpture plate"
+        src="/brand/dive-hero-still-light.jpg"
+      />
+    ),
     description:
-      "Rings left by a single stone, printed as eight hairlines around one accent dot.",
+      "Daylight exposure just beneath the water line, tuned for Dive UI's restrained light mode.",
     specs: [
-      { label: "Size", value: "A3" },
-      { label: "Paper", value: "White 120g" },
-      { label: "Edition", value: "of 80" },
+      { label: "Depth", value: "6m" },
+      { label: "Stock", value: "Delta 100" },
+      { label: "Surface", value: "Light" },
     ],
-    price: "$40",
   },
   {
-    id: "night-market",
-    title: "Night Market",
-    subtitle: "Print 04 · Giclée",
-    art: <NightArt />,
+    id: "dive-emblem",
+    title: "Dive Emblem",
+    subtitle: "Plate 04 · @dive Registry",
+    art: <EmblemPlate />,
     description:
-      "A block of windows after closing time. Three are still lit; the rest have gone home.",
+      "Base UI-only React primitives and AI UI blocks distributed as copy-paste source with Tailwind CSS v4 tokens.",
     specs: [
-      { label: "Size", value: "40 × 50" },
-      { label: "Paper", value: "Cotton 310g" },
-      { label: "Edition", value: "Open" },
+      { label: "Primitives", value: "87" },
+      { label: "Runtime", value: "Base UI" },
+      { label: "CLI", value: "@dive" },
     ],
-    price: "$56",
-  },
-  {
-    id: "salt-flats",
-    title: "Salt Flats",
-    subtitle: "Print 05 · Screen print",
-    art: <SaltArt />,
-    description:
-      "One marker post and its shadow across a dry lake bed. Mostly empty, which is the point.",
-    specs: [
-      { label: "Size", value: "50 × 70" },
-      { label: "Paper", value: "Bright 300g" },
-      { label: "Edition", value: "of 25" },
-    ],
-    price: "$64",
   },
 ];
