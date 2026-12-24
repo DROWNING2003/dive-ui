@@ -6385,7 +6385,8 @@
       "title": "Bottom Nav",
       "description": "Responsive bottom navigation bar with floating double-bezel dock, full-width safe-area docked, and minimal variants.",
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "motion"
       ],
       "registryDependencies": [
         "@dive/utils"

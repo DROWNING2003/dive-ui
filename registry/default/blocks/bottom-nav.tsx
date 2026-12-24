@@ -1,5 +1,11 @@
 "use client";
 
+import {
+  AnimatePresence,
+  LayoutGroup,
+  MotionConfig,
+  motion,
+} from "motion/react";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
@@ -39,6 +45,22 @@ export interface BottomNavProps {
   className?: string;
 }
 
+const INDICATOR_SPRING = {
+  type: "spring",
+  stiffness: 460,
+  damping: 36,
+  mass: 0.75,
+} as const;
+
+const LAYOUT_SPRING = {
+  type: "spring",
+  stiffness: 420,
+  damping: 34,
+  mass: 0.8,
+} as const;
+
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
 export function BottomNav({
   items,
   activeId,
@@ -50,6 +72,7 @@ export function BottomNav({
   ariaLabel = "Bottom navigation",
   className,
 }: BottomNavProps) {
+  const groupId = React.useId();
   const [internalActive, setInternalActive] = React.useState(
     defaultActiveId ?? items[0]?.id ?? "",
   );
@@ -70,7 +93,7 @@ export function BottomNav({
         <span
           aria-hidden="true"
           className={cn(
-            "absolute top-0.5 right-0.5 size-1.5 rounded-full",
+            "absolute top-0.5 right-0.5 size-1.5 rounded-full transition-colors duration-200",
             active && variant === "floating"
               ? "bg-background"
               : "bg-foreground",
@@ -81,7 +104,7 @@ export function BottomNav({
     return (
       <span
         className={cn(
-          "absolute -top-1 -right-2 inline-flex min-w-4 items-center justify-center rounded-full px-1 font-mono text-[9px] font-medium leading-4 tabular-nums",
+          "absolute -top-1 -right-2 inline-flex min-w-4 items-center justify-center rounded-full px-1 font-mono text-[9px] font-medium leading-4 tabular-nums transition-colors duration-200",
           active && variant === "floating"
             ? "bg-background text-foreground"
             : "bg-foreground text-background",
@@ -98,14 +121,15 @@ export function BottomNav({
       showLabels === "always" || (showLabels === "active" && active);
 
     const itemClassName = cn(
-      "group relative inline-flex select-none items-center justify-center outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring",
+      "group relative inline-flex select-none items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-ring",
+      "active:scale-[0.96] transition-[color,transform] duration-150 ease-out",
       item.disabled && "pointer-events-none opacity-40",
       variant === "floating" &&
         cn(
-          "h-10 gap-2 rounded-full px-3.5 text-xs font-medium",
+          "h-10 rounded-full px-3.5 text-xs font-medium",
           active
-            ? "bg-foreground text-background"
-            : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
+            ? "text-background"
+            : "text-muted-foreground hover:text-foreground",
         ),
       variant === "docked" &&
         cn(
@@ -118,25 +142,77 @@ export function BottomNav({
         cn(
           "h-10 flex-col gap-1 rounded-xl px-3 text-[11px] font-medium",
           active
-            ? "bg-muted text-foreground"
-            : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
+            ? "text-foreground"
+            : "text-muted-foreground hover:text-foreground",
         ),
     );
 
     const content = (
       <>
-        {variant === "docked" && active ? (
-          <span
+        {active && variant === "floating" ? (
+          <motion.span
+            layoutId={`${groupId}-pill`}
             aria-hidden="true"
-            className="absolute top-0 inset-x-6 h-0.5 rounded-full bg-foreground"
+            className="pointer-events-none absolute inset-0 rounded-full bg-foreground"
+            transition={INDICATOR_SPRING}
           />
         ) : null}
-        <span className="relative inline-flex shrink-0 items-center justify-center [&_svg]:size-4">
+
+        {active && variant === "docked" ? (
+          <motion.span
+            layoutId={`${groupId}-bar`}
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 inset-x-5 h-0.5 rounded-full bg-foreground"
+            transition={INDICATOR_SPRING}
+          />
+        ) : null}
+
+        {active && variant === "minimal" ? (
+          <motion.span
+            layoutId={`${groupId}-tile`}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-xl bg-muted"
+            transition={INDICATOR_SPRING}
+          />
+        ) : null}
+
+        <motion.span
+          layout="position"
+          transition={LAYOUT_SPRING}
+          className="relative z-10 inline-flex shrink-0 items-center justify-center [&_svg]:size-4"
+        >
           {item.icon}
           {renderBadge(item.badge, active)}
-        </span>
-        {labelVisible ? (
-          <span className="truncate leading-none">{item.label}</span>
+        </motion.span>
+
+        {variant === "floating" && showLabels === "active" ? (
+          <AnimatePresence initial={false} mode="popLayout">
+            {labelVisible ? (
+              <motion.span
+                key={`${item.id}-label`}
+                initial={{ opacity: 0, width: 0, marginLeft: 0, filter: "blur(3px)" }}
+                animate={{ opacity: 1, width: "auto", marginLeft: 8, filter: "blur(0px)" }}
+                exit={{ opacity: 0, width: 0, marginLeft: 0, filter: "blur(3px)" }}
+                transition={{ duration: 0.22, ease: EASE_OUT }}
+                className="relative z-10 overflow-hidden whitespace-nowrap leading-none"
+              >
+                {item.label}
+              </motion.span>
+            ) : (
+              <span className="sr-only">{item.label}</span>
+            )}
+          </AnimatePresence>
+        ) : labelVisible ? (
+          <motion.span
+            layout="position"
+            transition={LAYOUT_SPRING}
+            className={cn(
+              "relative z-10 truncate leading-none",
+              variant === "floating" && "ml-2",
+            )}
+          >
+            {item.label}
+          </motion.span>
         ) : (
           <span className="sr-only">{item.label}</span>
         )}
@@ -145,16 +221,23 @@ export function BottomNav({
 
     if (renderLink && item.href) {
       return (
-        <React.Fragment key={item.id}>
+        <motion.div
+          key={item.id}
+          layout
+          transition={LAYOUT_SPRING}
+          className={cn(variant === "docked" && "flex flex-1")}
+        >
           {renderLink(item, itemClassName, content, () => handleSelect(item))}
-        </React.Fragment>
+        </motion.div>
       );
     }
 
     if (item.href) {
       return (
-        <a
+        <motion.a
           key={item.id}
+          layout
+          transition={LAYOUT_SPRING}
           href={item.href}
           aria-current={active ? "page" : undefined}
           onClick={(e) => {
@@ -166,13 +249,15 @@ export function BottomNav({
           className={itemClassName}
         >
           {content}
-        </a>
+        </motion.a>
       );
     }
 
     return (
-      <button
+      <motion.button
         key={item.id}
+        layout
+        transition={LAYOUT_SPRING}
         type="button"
         disabled={item.disabled}
         aria-current={active ? "page" : undefined}
@@ -180,12 +265,14 @@ export function BottomNav({
         className={itemClassName}
       >
         {content}
-      </button>
+      </motion.button>
     );
   };
 
+  let body: React.ReactNode;
+
   if (variant === "floating") {
-    return (
+    body = (
       <nav
         aria-label={ariaLabel}
         data-slot="bottom-nav"
@@ -195,15 +282,17 @@ export function BottomNav({
           className,
         )}
       >
-        <div className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-card/95 p-1 shadow-lg shadow-black/10 dark:shadow-black/40">
+        <motion.div
+          layout
+          transition={LAYOUT_SPRING}
+          className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-card/95 p-1 shadow-lg shadow-black/10 dark:shadow-black/40"
+        >
           {items.map(renderItem)}
-        </div>
+        </motion.div>
       </nav>
     );
-  }
-
-  if (variant === "docked") {
-    return (
+  } else if (variant === "docked") {
+    body = (
       <nav
         aria-label={ariaLabel}
         data-slot="bottom-nav"
@@ -218,20 +307,26 @@ export function BottomNav({
         </div>
       </nav>
     );
+  } else {
+    body = (
+      <nav
+        aria-label={ariaLabel}
+        data-slot="bottom-nav"
+        data-variant="minimal"
+        className={cn(
+          "inline-flex items-center gap-1 rounded-2xl border border-border/70 bg-card p-1.5",
+          className,
+        )}
+      >
+        {items.map(renderItem)}
+      </nav>
+    );
   }
 
   return (
-    <nav
-      aria-label={ariaLabel}
-      data-slot="bottom-nav"
-      data-variant="minimal"
-      className={cn(
-        "inline-flex items-center gap-1 rounded-2xl border border-border/70 bg-card p-1.5",
-        className,
-      )}
-    >
-      {items.map(renderItem)}
-    </nav>
+    <MotionConfig reducedMotion="user">
+      <LayoutGroup id={groupId}>{body}</LayoutGroup>
+    </MotionConfig>
   );
 }
 
