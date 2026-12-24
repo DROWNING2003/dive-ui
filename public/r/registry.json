@@ -4851,13 +4851,16 @@
     {
       "name": "mcp-server-panel",
       "type": "registry:component",
-      "title": "Mcp Server Panel",
-      "description": "Mcp Server Panel component built on Dive UI primitives.",
+      "title": "MCP Server Panel",
+      "description": "Expandable MCP server connection panel with companion McpConfigDialog (Form + JSON) and overflow menu actions built on Base UI primitives.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
-        "@dive/ai-surfaces",
+        "@dive/button",
+        "@dive/collapsible",
+        "@dive/dialog",
+        "@dive/menu",
         "@dive/utils"
       ],
       "files": [

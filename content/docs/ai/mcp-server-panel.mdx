@@ -1,6 +1,6 @@
 ---
-title: Mcp Server Panel
-description: Mcp Server Panel component built on Dive UI primitives.
+title: MCP Server Panel
+description: Expandable MCP server connection panel built on Base UI Collapsible with variants, sizing, reconnect/auth actions, and extensible slots.
 ---
 
 <ComponentPreview name="mcp-server-panel" />
@@ -8,3 +8,95 @@ description: Mcp Server Panel component built on Dive UI primitives.
 ## Installation
 
 <InstallCommand name="@dive/mcp-server-panel" />
+
+## Usage
+
+```tsx
+import { McpServerPanel, type McpServer } from "@/components/blocks/mcp-server-panel";
+
+const servers: McpServer[] = [
+  {
+    id: "github",
+    name: "github-mcp",
+    transport: "streamable-http",
+    status: "connected",
+    latencyMs: 38,
+    tools: ["list_issues", "create_pr", "get_diff"],
+  },
+];
+
+export function Example() {
+  return <McpServerPanel defaultExpandedId="github" servers={servers} />;
+}
+```
+
+## Variants
+
+`McpServerPanel` supports three visual variants aligned with Dive UI's surface hierarchy:
+
+- `tray` *(default)* — Double-bezel tactile container with subtle outer recess.
+- `surface` — Single-layer bordered card suited for settings panels and dashboards.
+- `minimal` — Lightweight hairline list for inline drawers and sidebars.
+
+<ComponentPreview
+  name="mcp-server-panel"
+  demo="mcp-server-panel-variants"
+  demoFile="src/components/docs/demos/mcp-server-panel-variants-demo.tsx"
+/>
+
+## Sizing
+
+Adjust row spacing and typography density with `size` (`sm`, `default`, `lg`):
+
+<ComponentPreview
+  name="mcp-server-panel"
+  demo="mcp-server-panel-sizing"
+  demoFile="src/components/docs/demos/mcp-server-panel-sizing-demo.tsx"
+/>
+
+## Slots
+
+Extend the panel without forking its source using `header`, `headerAction`, `renderServerActions`, and `footer`, paired with the exported `McpServerAction` button primitive:
+
+<ComponentPreview
+  name="mcp-server-panel"
+  demo="mcp-server-panel-slots"
+  demoFile="src/components/docs/demos/mcp-server-panel-slots-demo.tsx"
+/>
+
+## API Reference
+
+### McpServerPanel
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `servers` | `readonly McpServer[]` | — | List of MCP server entries to display. |
+| `variant` | `"tray" \| "surface" \| "minimal"` | `"tray"` | Visual frame style of the panel. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Padding and typography density. |
+| `title` | `ReactNode` | `"Servers"` | Header title when `header` slot is omitted. |
+| `expandedId` | `string` | — | Controlled expanded server id. |
+| `defaultExpandedId` | `string` | `""` | Uncontrolled initial expanded server id. |
+| `onToggle` | `(id: string) => void` | — | Called when a server row is expanded or collapsed. |
+| `onToggleEnabled` | `(id: string, enabled: boolean) => void` | — | Adds `Connect / Disconnect` to the row `···` menu. |
+| `onAdd` | `(draft: McpServerDraft) => void` | — | Adds the header `+` button that opens `McpConfigDialog` (Form + JSON). |
+| `onRemove` | `(id: string) => void` | — | Adds `Remove` to the row `···` menu. |
+| `onAuthorize` | `(id: string) => void` | — | Adds `Authorize` to the row `···` menu for `needs-auth` servers. |
+| `onReconnect` | `(id: string) => void` | — | Adds `Retry` to the row `···` menu for `failed` servers. |
+| `header` | `ReactNode` | — | Replaces the default header bar. |
+| `headerAction` | `ReactNode` | — | Right-aligned action in the default header bar. |
+| `renderServerActions` | `(server: McpServer) => ReactNode` | — | Extra actions inside each expanded server drawer. |
+| `footer` | `ReactNode` | — | Footer bar rendered below the server list. |
+| `emptyState` | `ReactNode` | `"No MCP servers configured."` | Rendered when `servers` is empty. |
+
+### McpServerAction
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `"default" \| "primary" \| "warning" \| "danger"` | `"default"` | Visual emphasis of the inline pill button. |
+
+### Exported Sub-Primitives
+
+- `McpServerPanel` *(and default export)*
+- `McpConfigDialog` *(standalone `@dive/dialog` modal with Form & JSON modes)*
+- `McpServerAction`
+- `McpServerStatusDot`
