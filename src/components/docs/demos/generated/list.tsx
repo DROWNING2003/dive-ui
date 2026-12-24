@@ -25,7 +25,7 @@ const users = Array.from({ length: 4 })
   .map(() => ({
     id: faker.string.uuid(),
     name: faker.person.fullName(),
-    image: faker.image.avatar(),
+    image: "/brand/dive-helmet-dark.png",
   }));
 
 const exampleFeatures = Array.from({ length: 20 })

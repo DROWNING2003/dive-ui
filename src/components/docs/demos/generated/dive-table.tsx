@@ -32,7 +32,7 @@ const users = Array.from({ length: 4 })
   .map(() => ({
     id: faker.string.uuid(),
     name: faker.person.fullName(),
-    image: faker.image.avatar(),
+    image: "/brand/dive-helmet-dark.png",
   }));
 
 const exampleGroups = Array.from({ length: 6 })
@@ -88,8 +88,12 @@ const Example = () => {
       cell: ({ row }) => (
         <div className="flex items-center gap-2">
           <div className="relative">
-            <Avatar className="size-6">
-              <AvatarImage src={row.original.owner.image} />
+            <Avatar className="size-6 bg-zinc-900 dark:bg-muted">
+              <AvatarImage
+                alt={row.original.owner.name}
+                className="object-contain p-0.5"
+                src={row.original.owner.image}
+              />
               <AvatarFallback>
                 {row.original.owner.name?.slice(0, 2)}
               </AvatarFallback>
