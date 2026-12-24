@@ -17,7 +17,7 @@ const Example = () => (
     <Pill>
       <PillAvatar
         fallback="HB"
-        src="/demo/avatars/avatar-1.svg"
+        src="/brand/dive-helmet-dark.png"
       />
       @haydenbleasel
     </Pill>
@@ -62,15 +62,15 @@ const Example = () => (
       <PillAvatarGroup>
         <PillAvatar
           fallback="HB"
-          src="/demo/avatars/avatar-2.svg"
+          src="/brand/dive-helmet-dark.png"
         />
         <PillAvatar
           fallback="SC"
-          src="/demo/avatars/avatar-3.svg"
+          src="/brand/dive-helmet-dark.png"
         />
         <PillAvatar
           fallback="LR"
-          src="/demo/avatars/avatar-4.svg"
+          src="/brand/dive-helmet-dark.png"
         />
       </PillAvatarGroup>
       Loved by millions

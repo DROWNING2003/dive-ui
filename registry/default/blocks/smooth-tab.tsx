@@ -34,7 +34,7 @@ import { cn } from "@/lib/utils";
  * over the initials, so they still show if the image can't load.
  */
 const face = (name: string) =>
-  `url(/demo/avatars/avatar-${(Math.abs(name.split("").reduce((a, c) => a + c.charCodeAt(0), 0)) % 6) + 1}.svg)`;
+  `url(/brand/dive-helmet-dark.png)`;
 
 export interface SwipeTabItem {
   id: string;

@@ -16,7 +16,7 @@ const users = [
     fallback: "SJ",
     followers: "15k",
     image:
-      "/demo/avatars/avatar-1.svg",
+      "/brand/dive-helmet-dark.png",
     name: "Sarah Johnson",
     role: "Design Engineer",
   },
@@ -25,7 +25,7 @@ const users = [
     fallback: "MA",
     followers: "8k",
     image:
-      "/demo/avatars/avatar-2.svg",
+      "/brand/dive-helmet-dark.png",
     name: "Mark Bennett Andersson",
     role: "Product Designer",
   },
@@ -34,7 +34,7 @@ const users = [
     fallback: "AR",
     followers: "12k",
     image:
-      "/demo/avatars/avatar-3.svg",
+      "/brand/dive-helmet-dark.png",
     name: "Alex Rivera",
     role: "UI/UX Designer",
   },

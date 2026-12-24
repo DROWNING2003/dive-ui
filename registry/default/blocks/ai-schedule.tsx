@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
  * over the initials, so they still show if the image can't load.
  */
 const face = (name: string) =>
-  `url(/demo/avatars/avatar-${(Math.abs(name.split("").reduce((a, c) => a + c.charCodeAt(0), 0)) % 6) + 1}.svg)`;
+  `url(/brand/dive-helmet-dark.png)`;
 
 /** A span of hours in the day, e.g. [9.5, 11] for 9:30 to 11:00. */
 type Span = [number, number];

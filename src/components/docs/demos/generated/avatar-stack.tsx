@@ -6,19 +6,19 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/registry/default/ui/avata
 const Example = () => (
   <AvatarStack>
     <Avatar>
-      <AvatarImage src="/demo/avatars/avatar-1.svg" />
+      <AvatarImage src="/brand/dive-helmet-dark.png" />
       <AvatarFallback>HB</AvatarFallback>
     </Avatar>
     <Avatar>
-      <AvatarImage src="/demo/avatars/avatar-2.svg" />
+      <AvatarImage src="/brand/dive-helmet-dark.png" />
       <AvatarFallback>CN</AvatarFallback>
     </Avatar>
     <Avatar>
-      <AvatarImage src="/demo/avatars/avatar-3.svg" />
+      <AvatarImage src="/brand/dive-helmet-dark.png" />
       <AvatarFallback>LR</AvatarFallback>
     </Avatar>
     <Avatar>
-      <AvatarImage src="/demo/avatars/avatar-4.svg" />
+      <AvatarImage src="/brand/dive-helmet-dark.png" />
       <AvatarFallback>SC</AvatarFallback>
     </Avatar>
   </AvatarStack>

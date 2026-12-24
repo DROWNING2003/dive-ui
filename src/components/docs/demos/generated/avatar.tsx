@@ -11,7 +11,7 @@ export default function Particle() {
     <Avatar>
       <AvatarImage
         alt="Luke Tracy"
-        src="/demo/avatars/avatar-4.svg"
+        src="/brand/dive-helmet-dark.png"
       />
       <AvatarFallback>LT</AvatarFallback>
     </Avatar>

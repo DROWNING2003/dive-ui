@@ -23,7 +23,7 @@ const users = [
     name: "Alex Johnson",
     email: "alex@example.com",
     avatar:
-      "/demo/avatars/avatar-1.svg",
+      "/brand/dive-helmet-dark.png",
     initials: "AJ",
   },
   {
@@ -31,7 +31,7 @@ const users = [
     name: "Sarah Chen",
     email: "sarah@example.com",
     avatar:
-      "/demo/avatars/avatar-2.svg",
+      "/brand/dive-helmet-dark.png",
     initials: "SC",
   },
   {
@@ -39,7 +39,7 @@ const users = [
     name: "Michael Rodriguez",
     email: "michael@example.com",
     avatar:
-      "/demo/avatars/avatar-3.svg",
+      "/brand/dive-helmet-dark.png",
     initials: "MR",
   },
   {
@@ -47,7 +47,7 @@ const users = [
     name: "Emma Wilson",
     email: "emma@example.com",
     avatar:
-      "/demo/avatars/avatar-4.svg",
+      "/brand/dive-helmet-dark.png",
     initials: "EW",
   },
   {
@@ -55,7 +55,7 @@ const users = [
     name: "David Kim",
     email: "david@example.com",
     avatar:
-      "/demo/avatars/avatar-5.svg",
+      "/brand/dive-helmet-dark.png",
     initials: "DK",
   },
   {
@@ -63,7 +63,7 @@ const users = [
     name: "Aron Thompson",
     email: "lisa@example.com",
     avatar:
-      "/demo/avatars/avatar-6.svg",
+      "/brand/dive-helmet-dark.png",
     initials: "LT",
   },
   {
@@ -71,7 +71,7 @@ const users = [
     name: "James Brown",
     email: "james@example.com",
     avatar:
-      "/demo/avatars/avatar-1.svg",
+      "/brand/dive-helmet-dark.png",
     initials: "JB",
   },
   {
@@ -79,7 +79,7 @@ const users = [
     name: "Maria Garcia",
     email: "maria@example.com",
     avatar:
-      "/demo/avatars/avatar-2.svg",
+      "/brand/dive-helmet-dark.png",
     initials: "MG",
   },
   {
@@ -87,7 +87,7 @@ const users = [
     name: "Nick Johnson",
     email: "nick@example.com",
     avatar:
-      "/demo/avatars/avatar-3.svg",
+      "/brand/dive-helmet-dark.png",
     initials: "NJ",
   },
   {
@@ -95,7 +95,7 @@ const users = [
     name: "Liam Thompson",
     email: "liam@example.com",
     avatar:
-      "/demo/avatars/avatar-4.svg",
+      "/brand/dive-helmet-dark.png",
     initials: "LT",
   },
 ]

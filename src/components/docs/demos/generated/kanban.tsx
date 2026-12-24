@@ -151,7 +151,7 @@ export default function Pattern() {
         priority: "high",
         assignee: "Alex Johnson",
         assigneeAvatar:
-          "/demo/avatars/avatar-1.svg",
+          "/brand/dive-helmet-dark.png",
         dueDate: "Jan 10, 2025",
       },
       {
@@ -160,7 +160,7 @@ export default function Pattern() {
         priority: "medium",
         assignee: "Sarah Chen",
         assigneeAvatar:
-          "/demo/avatars/avatar-2.svg",
+          "/brand/dive-helmet-dark.png",
         dueDate: "Jan 15, 2025",
       },
       {
@@ -169,7 +169,7 @@ export default function Pattern() {
         priority: "low",
         assignee: "Michael Rodriguez",
         assigneeAvatar:
-          "/demo/avatars/avatar-3.svg",
+          "/brand/dive-helmet-dark.png",
         dueDate: "Jan 20, 2025",
       },
     ],
@@ -180,7 +180,7 @@ export default function Pattern() {
         priority: "high",
         assignee: "Emma Wilson",
         assigneeAvatar:
-          "/demo/avatars/avatar-4.svg",
+          "/brand/dive-helmet-dark.png",
         dueDate: "Aug 25, 2025",
       },
       {
@@ -189,7 +189,7 @@ export default function Pattern() {
         priority: "medium",
         assignee: "David Kim",
         assigneeAvatar:
-          "/demo/avatars/avatar-5.svg",
+          "/brand/dive-helmet-dark.png",
         dueDate: "Aug 25, 2025",
       },
     ],
@@ -200,7 +200,7 @@ export default function Pattern() {
         priority: "high",
         assignee: "Aron Thompson",
         assigneeAvatar:
-          "/demo/avatars/avatar-6.svg",
+          "/brand/dive-helmet-dark.png",
         dueDate: "Sep 25, 2025",
       },
       {
@@ -209,7 +209,7 @@ export default function Pattern() {
         priority: "low",
         assignee: "James Brown",
         assigneeAvatar:
-          "/demo/avatars/avatar-1.svg",
+          "/brand/dive-helmet-dark.png",
         dueDate: "Sep 20, 2025",
       },
     ],

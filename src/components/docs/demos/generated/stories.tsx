@@ -16,7 +16,7 @@ const stories = [
     id: 1,
     author: "Alex Johnson",
     avatar:
-      "/demo/avatars/avatar-1.svg",
+      "/brand/dive-helmet-dark.png",
     fallback: "AJ",
     video:
       "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4#t=20",
@@ -25,7 +25,7 @@ const stories = [
     id: 2,
     author: "Sarah Chen",
     avatar:
-      "/demo/avatars/avatar-2.svg",
+      "/brand/dive-helmet-dark.png",
     fallback: "SC",
     video:
       "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4#t=20",
@@ -34,7 +34,7 @@ const stories = [
     id: 3,
     author: "Mike Rodriguez",
     avatar:
-      "/demo/avatars/avatar-3.svg",
+      "/brand/dive-helmet-dark.png",
     fallback: "MR",
     video:
       "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
@@ -43,7 +43,7 @@ const stories = [
     id: 4,
     author: "Emma Wilson",
     avatar:
-      "/demo/avatars/avatar-4.svg",
+      "/brand/dive-helmet-dark.png",
     fallback: "EW",
     video:
       "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
@@ -52,7 +52,7 @@ const stories = [
     id: 5,
     author: "David Kim",
     avatar:
-      "/demo/avatars/avatar-5.svg",
+      "/brand/dive-helmet-dark.png",
     fallback: "DK",
     video:
       "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
