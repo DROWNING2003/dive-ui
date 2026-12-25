@@ -32,6 +32,9 @@ importers:
       '@dnd-kit/utilities':
         specifier: ^3.2.2
         version: 3.2.2(react@19.3.1)
+      '@drowning2003/dock-react':
+        specifier: file:vendor/drowning2003-dock-react-0.1.3.tgz
+        version: file:vendor/drowning2003-dock-react-0.1.3.tgz(react@19.3.1)
       '@headless-tree/core':
         specifier: ^1.8.1
         version: 1.8.1
@@ -573,6 +576,12 @@ packages:
 
   '@dotenvx/primitives@0.8.0':
     resolution: {integrity: sha512-VYJy0uhFm9zTJ1TxBaW/pA8bjbOM/OttaNMwZ1RHG4JKyRG7DhSdiqD1ipQoAyoD22olUtxbP78W9xY3Wd11bg==}
+
+  '@drowning2003/dock-react@file:vendor/drowning2003-dock-react-0.1.3.tgz':
+    resolution: {integrity: sha512-A05Lpm5ksjAiJJ9jbi5E4WUc9fzk5NhJYgARd9P1A4AV29FEa9a2YZl5tIhgSA6lfoKNjwpjDUMHBQo1/ObM0w==, tarball: file:vendor/drowning2003-dock-react-0.1.3.tgz}
+    version: 0.1.3
+    peerDependencies:
+      react: '>=18'
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
@@ -4705,6 +4714,10 @@ snapshots:
       yocto-spinner: 1.2.2
 
   '@dotenvx/primitives@0.8.0': {}
+
+  '@drowning2003/dock-react@file:vendor/drowning2003-dock-react-0.1.3.tgz(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
 
   '@emnapi/runtime@1.11.3':
     dependencies:
