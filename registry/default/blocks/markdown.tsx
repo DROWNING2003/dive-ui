@@ -32,7 +32,7 @@ function MarkdownComponent({
       )}
       components={components}
       isAnimating={isAnimating}
-      mode={isAnimating ? "streaming" : "static"}
+      mode="streaming"
       parseIncompleteMarkdown
     >
       {children}
