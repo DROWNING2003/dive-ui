@@ -31,6 +31,7 @@ import AI_Prompt, {
   type PromptCommand,
   type PromptModel,
 } from "@/registry/default/blocks/ai-prompt";
+import { Markdown } from "@/registry/default/blocks/markdown";
 import {
   ScrollAreaPrimitive,
   ScrollBar,
@@ -591,9 +592,13 @@ function Reply({
       <span className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground/70 uppercase tabular-nums">
         {String(index).padStart(2, "0")} · RESPONSE
       </span>
-      <div className="text-pretty text-[14px] leading-7 text-foreground/90">
-        <StreamedText streaming={streaming} text={message.text} />
-      </div>
+      <Markdown
+        animated={streaming}
+        className="text-pretty text-[14px] leading-7 text-foreground/90"
+        isAnimating={streaming}
+      >
+        {message.text}
+      </Markdown>
       {message.ui && !streaming ? (
         <div className="pt-1">{message.ui}</div>
       ) : null}
