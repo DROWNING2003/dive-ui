@@ -33,8 +33,8 @@ importers:
         specifier: ^3.2.2
         version: 3.2.2(react@19.3.1)
       '@drowning2003/dock-react':
-        specifier: file:vendor/drowning2003-dock-react-0.1.3.tgz
-        version: file:vendor/drowning2003-dock-react-0.1.3.tgz(react@19.3.1)
+        specifier: file:vendor/drowning2003-dock-react-0.1.4.tgz
+        version: file:vendor/drowning2003-dock-react-0.1.4.tgz(react@19.3.1)
       '@headless-tree/core':
         specifier: ^1.8.1
         version: 1.8.1
@@ -577,9 +577,9 @@ packages:
   '@dotenvx/primitives@0.8.0':
     resolution: {integrity: sha512-VYJy0uhFm9zTJ1TxBaW/pA8bjbOM/OttaNMwZ1RHG4JKyRG7DhSdiqD1ipQoAyoD22olUtxbP78W9xY3Wd11bg==}
 
-  '@drowning2003/dock-react@file:vendor/drowning2003-dock-react-0.1.3.tgz':
-    resolution: {integrity: sha512-A05Lpm5ksjAiJJ9jbi5E4WUc9fzk5NhJYgARd9P1A4AV29FEa9a2YZl5tIhgSA6lfoKNjwpjDUMHBQo1/ObM0w==, tarball: file:vendor/drowning2003-dock-react-0.1.3.tgz}
-    version: 0.1.3
+  '@drowning2003/dock-react@file:vendor/drowning2003-dock-react-0.1.4.tgz':
+    resolution: {integrity: sha512-CXpILEo5jQTtwQffdfebeU+O1ZVVfQUZbAaSkxTEGPfLA5Nx3fszS/tNJ3leLKH3379Fmj0cAjeH9OZD0MkqrA==, tarball: file:vendor/drowning2003-dock-react-0.1.4.tgz}
+    version: 0.1.4
     peerDependencies:
       react: '>=18'
 
@@ -4715,7 +4715,7 @@ snapshots:
 
   '@dotenvx/primitives@0.8.0': {}
 
-  '@drowning2003/dock-react@file:vendor/drowning2003-dock-react-0.1.3.tgz(react@19.3.1)':
+  '@drowning2003/dock-react@file:vendor/drowning2003-dock-react-0.1.4.tgz(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
