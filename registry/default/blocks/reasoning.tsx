@@ -126,54 +126,32 @@ function ReasoningContent({
   markdown = false,
   ...props
 }: ReasoningContentProps) {
-  const contentRef = useRef<HTMLDivElement>(null)
-  const innerRef = useRef<HTMLDivElement>(null)
   const { isOpen } = useReasoningContext()
 
-  useEffect(() => {
-    if (!contentRef.current || !innerRef.current) return
-
-    const observer = new ResizeObserver(() => {
-      if (contentRef.current && innerRef.current && isOpen) {
-        contentRef.current.style.maxHeight = `${innerRef.current.scrollHeight}px`
-      }
-    })
-
-    observer.observe(innerRef.current)
-
-    if (isOpen) {
-      contentRef.current.style.maxHeight = `${innerRef.current.scrollHeight}px`
-    }
-
-    return () => observer.disconnect()
-  }, [isOpen])
-
   const content = markdown ? (
-    <Markdown>{children as string}</Markdown>
+    <Markdown isAnimating={isOpen}>{children as string}</Markdown>
   ) : (
     children
   )
 
   return (
     <div
-      ref={contentRef}
       className={cn(
-        "overflow-hidden transition-[max-height] duration-150 ease-out",
+        "grid transition-[grid-template-rows,opacity] duration-150 ease-out",
+        isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
         className
       )}
-      style={{
-        maxHeight: isOpen ? contentRef.current?.scrollHeight : "0px",
-      }}
       {...props}
     >
-      <div
-        ref={innerRef}
-        className={cn(
-          "text-muted-foreground prose prose-sm dark:prose-invert",
-          contentClassName
-        )}
-      >
-        {content}
+      <div className="overflow-hidden">
+        <div
+          className={cn(
+            "text-muted-foreground prose prose-sm dark:prose-invert",
+            contentClassName
+          )}
+        >
+          {content}
+        </div>
       </div>
     </div>
   )
